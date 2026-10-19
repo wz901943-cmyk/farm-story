@@ -1,0 +1,16 @@
+# Godot generated/editor cache — future Godot project only
+.godot/
+.import/
+.export/
+*.tmp
+*.bak
+# OS and editor debris
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# Local secrets, not for repository
+.env
+.env.*
+!.env.example

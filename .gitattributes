@@ -1,0 +1,18 @@
+# Keep documentation diffs consistent across Windows and other systems
+* text=auto
+*.md text eol=lf
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+# Typical image and sound assets are binary; LFS policy remains pending
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
