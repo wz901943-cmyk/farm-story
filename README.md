@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 已合并，物品/库存数据层已入 main。P1-06 手动工具选择与快捷栏已实现并通过适用技术验证，[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 待审、未合并，见[任务](docs/plans/P1-06_TOOL_HOTBAR.md)和[验证](docs/verification/P1-06_TOOL_HOTBAR_CHECKS.md)。仅选择与显示，不执行农业。
+> 当前状态：[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 已合并，物品/库存数据层已入 main。P1-06 手动工具选择与快捷栏已实现并通过适用技术验证，[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 技术评审通过、用户总体试玩已认可，并获仅本 PR 条件合并授权；实际合并状态见 PR 页面，见[任务](docs/plans/P1-06_TOOL_HOTBAR.md)和[验证](docs/verification/P1-06_TOOL_HOTBAR_CHECKS.md)。仅选择与显示，不执行农业。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅实施 P1-06 手动工具选择与快捷栏及适用验证/待审 PR，完成后停止；人工验收和新 PR 合并 pending，农业/拾取/存档/Steam/CI 不在本轮范围。
+- 当前仅按用户总体试玩认可及条件授权收尾 PR #7，合并后停止。总体认可不推断为逐项操作清单，农业/拾取/存档/Steam/CI 和其他 PR 不在本轮范围。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 

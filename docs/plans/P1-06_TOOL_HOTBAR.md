@@ -1,6 +1,6 @@
 # P1-06｜手动工具选择与快捷栏界面
 
-- 日期：2026-10-19；状态：review（实现与适用技术验证完成，[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 待审、未合并）；分支 `feat/p1-06-tool-hotbar`。
+- 日期：2026-10-19；状态：review（实现与适用技术验证完成，[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 技术评审通过、用户总体试玩认可及条件合并授权已确认；合并前记录，实际状态见 PR 页面）；分支 `feat/p1-06-tool-hotbar`。
 - 基线：[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 已合并，main `050e1479ae97213eeddd87cc8c4fe04337e55c33`。P1-05 独立人工验收没有因合并被补签。
 - 用户在下一项明确后回复“继续下一步吧”，另行选择“采用这组临时设置（推荐）”。授权本任务实现、适用验证、文档、独立构建和待审 PR；完成后停止，不合并新 PR。
 
@@ -39,6 +39,10 @@
 
 本次新界面接入生产 Inventory，因此独立窗口的真实选择与显示验证可证明模型已进入独立程序的实际操作；不把这等同于所有模型边界契约已在标准模板里逐项重跑。测试与文档不随包交付。
 
-完成适用验证与待审 PR 后停止，用户另行试玩；本次人工验收与新 PR 合并授权 pending。真实结果见 [验证](../verification/P1-06_TOOL_HOTBAR_CHECKS.md)。
+原实施在适用验证与待审 PR 完成后停止；用户现已认可总体试玩，并单独授权审核后合并 PR #7。当前无阻塞则合并后停止。真实结果见 [验证](../verification/P1-06_TOOL_HOTBAR_CHECKS.md)。
 
 依据：[GDD](../gdd/GDD_V0.7.1.md)、[P0](../prototype/P0_V1.0.md)、[ADR-T0-03](../decisions/ADR-T0-03.md)、[T0-05](../decisions/ADR-T0-05.md)、[T0-06](../decisions/ADR-T0-06.md)。核对官方 API：[Control 输入](https://docs.godotengine.org/en/4.7/classes/class_control.html)、[BaseButton](https://docs.godotengine.org/en/4.7/classes/class_basebutton.html)、[Node 事件分发](https://docs.godotengine.org/en/4.7/classes/class_node.html)。
+
+## PR #7 总体试玩认可与条件合并（2026-10-19）
+
+用户在本聊天表示“试玩后感觉还行，下一步吧，审核完就可以合并了”。据此仅记录 P1-06 总体试玩认可，并在技术评审无阻塞时合并 PR #7，合并后停止；不推断逐项按键/缩放操作清单，不追溯补签历史验收，不扩展后续农业或其他 PR。
