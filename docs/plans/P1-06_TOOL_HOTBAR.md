@@ -1,6 +1,6 @@
 # P1-06｜手动工具选择与快捷栏界面
 
-- 日期：2026-10-19；状态：review（实现与适用技术验证完成）；分支 `feat/p1-06-tool-hotbar`。
+- 日期：2026-10-19；状态：review（实现与适用技术验证完成，[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 待审、未合并）；分支 `feat/p1-06-tool-hotbar`。
 - 基线：[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 已合并，main `050e1479ae97213eeddd87cc8c4fe04337e55c33`。P1-05 独立人工验收没有因合并被补签。
 - 用户在下一项明确后回复“继续下一步吧”，另行选择“采用这组临时设置（推荐）”。授权本任务实现、适用验证、文档、独立构建和待审 PR；完成后停止，不合并新 PR。
 

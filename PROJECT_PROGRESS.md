@@ -24,7 +24,7 @@
 - [x] Debug/Release 导出，各 PCK 由同版本编辑器执行 58 项模型和 49 项场景检查通过；包内各 33 个生产资源，无 tests/docs。
 - [x] 独立 Debug/Release 各 40 项原生键鼠/缩放检查，共 80 项通过；4 次启动与正常关闭退出 0；三图助手复核通过。
 - [x] 两 ZIP 完整，34 项受测输入、12 项产物与 334 份旧证据/7 份 TXT 保护审计通过；24 项变更在范围内、115 个相对链接有效。
-- [ ] 待审 PR。
+- [x] [PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 已提交，open / unmerged；本轮在待审阶段停止。
 - [ ] 用户本次独立人工验收。
 
 首轮数字键 1 动作名称误字符导致一项失败和 ERROR，修正后完整重跑通过，失败日志保留。原 P1-04 未确证根因记录、P1-05 漏依赖旧包/日志及历史验收缺口不改写。历史验证：[P1-05](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)、[P1-04](docs/verification/P1-04_GRID_CHECKS.md)。
