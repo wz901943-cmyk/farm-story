@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #5](https://github.com/wz901943-cmyk/farm-story/pull/5) 已合并，P1-04 已获用户总体试玩认可。P1-05 最小物品/背包/工具数据模型已实现并通过适用技术验证，当前待审、未合并，见[任务](docs/plans/P1-05_ITEM_MODEL.md)及[验证](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)。模型尚未接入操作界面，窗口继续显示已验收的选格房间。
+> 当前状态：[PR #5](https://github.com/wz901943-cmyk/farm-story/pull/5) 已合并，P1-04 已获用户总体试玩认可。P1-05 最小物品/背包/工具数据模型已实现并通过适用技术验证，[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 待审、未合并，见[任务](docs/plans/P1-05_ITEM_MODEL.md)及[验证](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)。模型尚未接入操作界面，窗口继续显示已验收的选格房间。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
