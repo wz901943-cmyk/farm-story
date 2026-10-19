@@ -2,6 +2,7 @@ extends SceneTree
 ## Actual pickup entry, normal GUI input and shared agricultural inventory.
 
 const ROOM = preload("res://scenes/prototype/pickup.tscn")
+var scene: PackedScene = ROOM
 var room: Node2D
 var pickups: Node2D
 var inventory: RefCounted
@@ -62,15 +63,25 @@ func _total() -> int:
 
 
 func _run() -> void:
+	var expected_main := "res://scenes/prototype/pickup.tscn"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--expected-main="):
+			expected_main = argument.trim_prefix("--expected-main=")
+		elif argument.begins_with("--scene="):
+			scene = load(argument.trim_prefix("--scene=")) as PackedScene
+	if scene == null:
+		push_error("Integration scene could not be loaded")
+		quit(1)
+		return
 	root.size = Vector2i(1280,720)
-	room = ROOM.instantiate()
+	room = scene.instantiate()
 	root.add_child(room)
 	await _frames(5)
 	pickups = room.get_node("Pickups")
 	inventory = room.get_node("ToolSelection").inventory
 	hotbar = room.get_node("HUD/Hotbar")
 	player = room.get_node("Player")
-	_check("main_entry_is_pickup",ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/prototype/pickup.tscn")
+	_check("main_entry_matches_expected",ProjectSettings.get_setting("application/run/main_scene") == expected_main)
 	_check("pickup_input_action_present",InputMap.has_action(&"pickup_item"))
 	_check("approved_three_piles_ready",pickups.ready_for_pickup and pickups.model.get_items(&"prototype_farm").size() == 3 and pickups.model.get_item(&"seed_pile_b").quantity == 380)
 	_check("initial_shared_inventory_unchanged",_total() == 10 and inventory.get_selection().slot_index == -1)
@@ -145,7 +156,7 @@ func _run() -> void:
 	root.canvas_transform = Transform2D.IDENTITY
 	room.queue_free()
 	await _frames()
-	var fresh: Node2D = ROOM.instantiate()
+	var fresh: Node2D = scene.instantiate()
 	root.add_child(fresh)
 	await _frames(5)
 	_check("restart_recreates_ground_without_save",fresh.get_node("Pickups").model.get_items(&"prototype_farm").size() == 3 and fresh.get_node("ToolSelection").inventory.get_slot(2).quantity == 10 and fresh.get_node("ToolSelection").inventory.get_selection().slot_index == -1)

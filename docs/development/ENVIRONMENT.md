@@ -231,3 +231,29 @@ $FarmOutput = 'D:/farm/artifacts/P1-08-20261019-01/build3'
 用户在本聊天明确表示“试玩后感觉可以，你审核后就合并吧”。据此记录P1-08总体试玩认可（reviewer=本聊天用户，reviewed_at=2026-10-19，仅日期精度，approval_evidence=该原话），并单独授权技术审核无阻塞后合并PR #9。只记录总体认可，不推断逐项键鼠/缩放清单，不追溯补签历史验收；合并后停止，不开始下一项。
 
 本轮只复核并收尾合并，受测生产工程、测试、构建和工具不改，不重新导入、构建或运行；按哈希关联已保存真实证据。
+
+## P1-09 当前环境与复现（2026-10-19）
+
+基线main f7b7867b6cf38b5218da22db918c45fbba06c73d，分支feat/p1-09-hud-integration；沿用Godot 4.7.2.stable.official.ed1daf0bf标准版/GDScript/Compatibility与Windows x86_64模板，无新增依赖。新入口hud.tscn，版本0.0.8-p1-09，导出0.0.8.0。生产脚本全不改，旧pickup_scene_test仅参数化期待入口/实际场景，其余旧测试原字节不改。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+# 以下是已有证据目录；复现请换新目录，为每次命令另设 --log-file。
+$FarmOutput = 'D:/farm/artifacts/P1-09-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/pickup_scene_test.gd -- --expected-main=res://scenes/prototype/hud.tscn --scene=res://scenes/prototype/hud.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/pickup_scene_test.gd -- --expected-main=res://scenes/prototype/hud.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/pickup_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farm_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farming_scene_test.gd -- --expected-main=res://scenes/prototype/hud.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/tool_hotbar_test.gd -- --expected-main=res://scenes/prototype/hud.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/item_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --script "$FarmRepoPath/tests/pickup_scene_test.gd" -- --expected-main=res://scenes/prototype/hud.tscn --scene=res://scenes/prototype/hud.tscn
+~~~
+
+末条是同版本编辑器加载PCK运行包外入口，Release同理；标准独立exe不支持--script覆盖，不以该方式虚报通过。独立程序另行验证真实键鼠、缩放与正常关闭。本轮只提交待审PR，人工体验、新PR合并与P0整体人工验收pending；具体状态见 [验证](../verification/P1-09_HUD_INTEGRATION_CHECKS.md)。

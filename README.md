@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已实际合并，农业原型进入main。P1-08地面拾取/堆叠/背包满反馈已实现并通过适用技术验证，[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)待审且未合并；用户已认可本次总体试玩并单独授权审核后合并PR #9，技术评审通过；实际合并状态见PR页面。见 [任务](docs/plans/P1-08_PICKUP.md)和[验证](docs/verification/P1-08_PICKUP_CHECKS.md)。
+> 当前状态：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已实际合并，拾取/堆叠进入main。P1-09 HUD占位与集成验证完成，待审PR；本次用户体验、新PR合并及P0整体人工验收pending。见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)和[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅按本轮用户总体试玩认可及条件授权收尾PR #9，审核无阻塞后合并并停止；不推断逐项验收，不启动丢弃/拖放/生长/收获/存档/Steam/CI或下一项。
+- 当前仅执行P1-09 HUD与集成验证、待审PR，完成后停止；本轮体验/合并及P0整体验收pending，不沿用PR #9授权，不启动后续经营、生长/收获/存档/Steam/CI。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
@@ -64,10 +64,18 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 - [P1-06 快捷栏任务](docs/plans/P1-06_TOOL_HOTBAR.md) / [验证](docs/verification/P1-06_TOOL_HOTBAR_CHECKS.md)
 - [P1-07 农业任务](docs/plans/P1-07_FARMING.md) / [验证](docs/verification/P1-07_FARMING_CHECKS.md)
 
-## P1-08 当前试玩方法
+## P1-08 历史试玩方法
 
 运行新pickup.tscn主入口，或解压本次Windows包，保持exe/pck同目录后运行FarmStory.exe。移动、手动选工具、近距左键农业继续有效；靠近紫色种子包，按E拾取最近的一整堆，按住不连发。顶部显示目标数量/距离与成功或空间不足反馈，底部直接显示共享库存。
 
 本次三堆为5、380、5粒测试种子。初始未先播种时，按此顺序拾取前两堆后，种子共395（99/99/99/98），余1空位无法整堆装入最后5粒，物品会留地；播种4格腾出空间后再按E可成功拾取，四堆均99。380仅为跨槽/背包满测试量。鼠标仍用于农业，地面包不碰撞，不做丢弃、拖放、生长/收获或存档，重启恢复初始内容。
 
 - [P1-08 拾取任务](docs/plans/P1-08_PICKUP.md) / [验证](docs/verification/P1-08_PICKUP_CHECKS.md)
+
+## P1-09 当前试玩方法
+
+运行hud.tscn主入口，或解压本次Windows包并保持exe/pck同目录，运行FarmStory.exe。WASD移动、Shift奔跑，数字键1–6/点击切槽；1锄头开垦、3种子播种、2水壶浇水，左键近距使用；E拾取附近最近整堆。绿色/红色/灰色表示近距可选/超距/障碍，农业与拾取各有一行状态反馈。
+
+右上日期、金币、体力的“—”表示尚未启用，不代表可花费资源或时间进度。底部显示当前库存与选中槽位；三堆5/380/5粒及背包满重试步骤沿用上一节。没有新增操作规则、生长、收获或存档，重启恢复原始测试内容。
+
+- [P1-09 HUD任务](docs/plans/P1-09_HUD_INTEGRATION.md) / [验证及P0 AT-01～AT-07映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)
