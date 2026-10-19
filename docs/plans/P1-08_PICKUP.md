@@ -3,6 +3,7 @@
 - 日期：2026-10-19；分支feat/p1-08-pickup；基线main 114760758774690c260155f4eeff7eaa05ed931a，PR #8已合并且上一停止点完成。
 - 用户“开始下一项吧”授权本项，并选择“采用这组临时规则（推荐）”；实现、适用验证、文档、双构建和待审PR后停止，不自动合并。
 - 本次用户体验验收pending，reviewer=null、reviewed_at=null、approval_evidence=null；新PR合并授权pending，不沿用农业原型总体认可或PR #8授权。
+- 当前状态review：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已提交且未合并，本轮停止。
 
 ## 已确认的临时规则
 
