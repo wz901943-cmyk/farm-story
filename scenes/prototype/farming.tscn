@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prototype/tool_selection.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototype/farming.gd" id="2_farm"]
+[ext_resource type="Script" path="res://scripts/prototype/farm_tiles.gd" id="3_tiles"]
+
+[node name="FarmingPrototype" instance=ExtResource("1_base")]
+
+[node name="Title" parent="HUD" index="1"]
+text = "Farm Story  /  开垦、播种与浇水原型"
+
+[node name="Instructions" parent="HUD" index="2"]
+text = "WASD / Shift 移动与奔跑  ·  1 锄头开垦  ·  2 水壶浇水  ·  3 种子播种  ·  左键近距使用"
+
+[node name="FarmTiles" type="Node2D" parent="GridSelection"]
+script = ExtResource("3_tiles")
+
+[node name="Farming" type="Node" parent="."]
+script = ExtResource("2_farm")

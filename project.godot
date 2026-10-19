@@ -2,10 +2,10 @@
 config_version=5
 
 [application]
-config/name="Farm Story - P1-06"
-run/main_scene="res://scenes/prototype/tool_selection.tscn"
+config/name="Farm Story - P1-07"
+run/main_scene="res://scenes/prototype/farming.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="0.0.5-p1-06"
+config/version="0.0.6-p1-07"
 
 [display]
 window/size/viewport_width=1280

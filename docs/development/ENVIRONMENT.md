@@ -170,3 +170,33 @@ $FarmOutput = 'D:/farm/artifacts/P1-06-20261019-01'
 用户在本聊天表示“试玩后感觉还行，下一步吧，审核完就可以合并了”。据此仅记录 P1-06 总体试玩认可，并在技术评审无阻塞时合并 PR #7，合并后停止；不推断逐项按键/缩放操作清单，不追溯补签历史验收，不扩展后续农业或其他 PR。
 
 本轮仅评审并收尾合并，受测工程、原有构建/测试/产物和工具不变；不重新导入、构建或运行测试，按哈希关联既有证据。前述 pending/不合并描述为历史阶段快照。
+
+## P1-07 当前环境与复现（2026-10-19）
+
+基线 main 55c54354c5190ab91498e5d7a868f2dc24f058b2；分支 feat/p1-07-farming。沿用 Godot 4.7.2.stable.official.ed1daf0bf 标准版/GDScript/Compatibility 与 Windows x86_64 模板，无新增依赖。入口 farming.tscn，版本0.0.6-p1-07；原 Inventory 新增通知批处理，hotbar测试允许指定新入口，其余原生产脚本/测试不改。先前范围描述均为各轮历史快照。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+# 以下输出路径为已有证据；复现请改为新目录，并为每次命令另设 --log-file。
+$FarmOutput = 'D:/farm/artifacts/P1-07-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farm_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farming_scene_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/tool_hotbar_test.gd -- --expected-main=res://scenes/prototype/farming.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/item_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --script "$FarmRepoPath/tests/farm_model_test.gd"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --script "$FarmRepoPath/tests/farming_scene_test.gd"
+~~~
+
+末两条是同版本编辑器加载PCK的包外入口，Release同理；标准独立exe禁用脚本覆盖入口，不把包内契约冒充模板逐项执行。独立构建实际键鼠、缩放与关闭另记，结果及失败见 [P1-07验证](../verification/P1-07_FARMING_CHECKS.md)。保护原证据，完成待审PR后停止，人工验收/新PR合并pending。
+
+## PR #8 总体试玩认可与合并授权（2026-10-19）
+
+用户在本聊天明确表示“试玩后可以，可以合并了”。据此记录 P1-07 总体试玩认可（reviewer=本聊天用户，reviewed_at=2026-10-19，仅日期精度，approval_evidence=该原话），并单独授权合并 PR #8。只记录总体认可，不推断逐项键鼠/缩放验收，不补签历史验收；合并后停止，不开始下一项。
+
+本轮只复核并收尾合并，生产工程/测试/构建/便携工具不改，不重跑引擎导入、构建或运行，按哈希关联已存真实证据。

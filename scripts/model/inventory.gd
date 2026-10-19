@@ -8,6 +8,8 @@ const Catalog = preload("res://scripts/model/item_catalog.gd")
 var _catalog: RefCounted
 var _slots: Array[Dictionary] = []
 var _selected_slot: int = -1
+var _batch_open: bool = false
+var _pending_change: bool = false
 
 
 func configure(definitions: Array, slot_count: int) -> Dictionary:
@@ -73,7 +75,7 @@ func try_add(item_id: StringName, quantity: int) -> Dictionary:
 	if remaining > 0:
 		return _result(false, &"insufficient_space")
 	_slots = candidate
-	changed.emit()
+	_notify_changed()
 	return _result(true)
 
 
@@ -91,7 +93,7 @@ func try_remove(index: int, quantity: int) -> Dictionary:
 	if candidate[index].quantity == 0:
 		candidate[index] = _empty_slot()
 	_slots = candidate
-	changed.emit()
+	_notify_changed()
 	return _result(true)
 
 
@@ -102,7 +104,7 @@ func select_slot(index: int) -> Dictionary:
 		return _result(false, &"invalid_slot")
 	if index != _selected_slot:
 		_selected_slot = index
-		changed.emit()
+		_notify_changed()
 	return _result(true)
 
 
@@ -122,6 +124,36 @@ func get_selected_action() -> StringName:
 
 func _valid_slot(index: int) -> bool:
 	return index >= 0 and index < _slots.size()
+
+
+func begin_batch() -> StringName:
+	# Notification batching only. The caller validates and commits related state
+	# synchronously before end_batch; this is not a general rollback mechanism.
+	if _catalog == null:
+		return &"not_configured"
+	if _batch_open:
+		return &"batch_already_open"
+	_batch_open = true
+	_pending_change = false
+	return &""
+
+
+func end_batch() -> StringName:
+	if not _batch_open:
+		return &"no_open_batch"
+	_batch_open = false
+	var notify := _pending_change
+	_pending_change = false
+	if notify:
+		changed.emit()
+	return &""
+
+
+func _notify_changed() -> void:
+	if _batch_open:
+		_pending_change = true
+	else:
+		changed.emit()
 
 
 func _empty_slot() -> Dictionary:
