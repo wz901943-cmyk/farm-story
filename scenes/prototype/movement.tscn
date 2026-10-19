@@ -1,0 +1,131 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype/movement.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/prototype/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="Wall_horizontal"]
+size = Vector2(1216, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall_vertical"]
+size = Vector2(32, 480)
+
+[sub_resource type="RectangleShape2D" id="Block_large"]
+size = Vector2(160, 100)
+
+[sub_resource type="RectangleShape2D" id="Block_small"]
+size = Vector2(120, 80)
+
+[sub_resource type="StyleBoxFlat" id="Panel_header"]
+bg_color = Color(0.095, 0.14, 0.12, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="MovementPrototype" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Floor" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(48, 168, 1232, 168, 1232, 648, 48, 648)
+color = Color(0.19, 0.28, 0.23, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 152)
+shape = SubResource("Wall_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 664)
+shape = SubResource("Wall_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(32, 408)
+shape = SubResource("Wall_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1248, 408)
+shape = SubResource("Wall_vertical")
+
+[node name="TopEdge" type="Polygon2D" parent="Walls"]
+polygon = PackedVector2Array(32, 160, 1248, 160, 1248, 168, 32, 168)
+color = Color(0.42, 0.54, 0.43, 1)
+
+[node name="BottomEdge" type="Polygon2D" parent="Walls"]
+polygon = PackedVector2Array(32, 648, 1248, 648, 1248, 656, 32, 656)
+color = Color(0.42, 0.54, 0.43, 1)
+
+[node name="LeftEdge" type="Polygon2D" parent="Walls"]
+polygon = PackedVector2Array(40, 168, 48, 168, 48, 648, 40, 648)
+color = Color(0.42, 0.54, 0.43, 1)
+
+[node name="RightEdge" type="Polygon2D" parent="Walls"]
+polygon = PackedVector2Array(1232, 168, 1240, 168, 1240, 648, 1232, 648)
+color = Color(0.42, 0.54, 0.43, 1)
+
+[node name="LargeBlock" type="StaticBody2D" parent="."]
+position = Vector2(700, 340)
+
+[node name="Collision" type="CollisionShape2D" parent="LargeBlock"]
+shape = SubResource("Block_large")
+
+[node name="Visual" type="Polygon2D" parent="LargeBlock"]
+polygon = PackedVector2Array(-80, -50, 80, -50, 80, 50, -80, 50)
+color = Color(0.73, 0.57, 0.32, 1)
+
+[node name="Top" type="Polygon2D" parent="LargeBlock"]
+polygon = PackedVector2Array(-80, -50, 80, -50, 80, -42, -80, -42)
+color = Color(0.88, 0.73, 0.44, 1)
+
+[node name="SmallBlock" type="StaticBody2D" parent="."]
+position = Vector2(930, 500)
+
+[node name="Collision" type="CollisionShape2D" parent="SmallBlock"]
+shape = SubResource("Block_small")
+
+[node name="Visual" type="Polygon2D" parent="SmallBlock"]
+polygon = PackedVector2Array(-60, -40, 60, -40, 60, 40, -60, 40)
+color = Color(0.73, 0.57, 0.32, 1)
+
+[node name="Top" type="Polygon2D" parent="SmallBlock"]
+polygon = PackedVector2Array(-60, -40, 60, -40, 60, -32, -60, -32)
+color = Color(0.88, 0.73, 0.44, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(300, 420)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Header" type="Panel" parent="HUD"]
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 1240.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel_header")
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 64.0
+offset_top = 36.0
+offset_right = 1200.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.89, 0.93, 0.85, 1)
+theme_override_font_sizes/font_size = 28
+text = "Farm Story  /  角色移动与碰撞原型"
+
+[node name="Instructions" type="Label" parent="HUD"]
+offset_left = 64.0
+offset_top = 80.0
+offset_right = 1200.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 20
+text = "WASD 移动    ·    按住 Shift 奔跑    ·    试试沿障碍边缘行走"
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 64.0
+offset_top = 670.0
+offset_right = 1216.0
+offset_bottom = 704.0
+theme_override_colors/font_color = Color(0.73, 0.82, 0.73, 1)
+theme_override_font_sizes/font_size = 18
+text = "状态：静止"
