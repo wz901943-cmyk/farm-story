@@ -2,7 +2,7 @@
 
 - 日期：2026-10-19；分支 feat/p1-07-farming；状态 review，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已提交且未合并，本轮停止。
 - 基线：PR #7 已实际合并，main 55c54354c5190ab91498e5d7a868f2dc24f058b2。用户随后“下一步吧”授权本项，并选择“采用这组临时规则（推荐）”。
-- 本次用户体验验收 pending、reviewer=null、reviewed_at=null、approval_evidence=null；新 PR 合并授权 pending。PR #7 总体认可不沿用为农业验收。
+- 本次用户总体体验已认可，reviewer=本聊天用户、reviewed_at=2026-10-19（日期精度）、approval_evidence=“试玩后可以，可以合并了”；仅 PR #8 合并已明确授权。不推断逐项操作验收，不沿用 PR #7 反馈。
 
 ## 已确认的临时规则
 
@@ -34,3 +34,9 @@ FarmTiles 只读模型，以棕色耕地/沟纹、黄色种粒、湿润深色与
 执行资源导入、新模型53项/场景30项、旧模型58/快捷栏49/选格38/移动35项回归；导出双构建，包内契约由同版本编辑器加载PCK运行，独立程序另以原生输入验证实际玩法、缩放、重启和正常关闭。最终结果见 [验证](../verification/P1-07_FARMING_CHECKS.md)。助手验证不代替用户体验认可，完成待审 PR 后停止，不自动合并或推进下一项。
 
 依据：[P0](../prototype/P0_V1.0.md)、[GDD](../gdd/GDD_V0.7.1.md)、[ADR-T0-02](../decisions/ADR-T0-02.md)、[ADR-T0-03](../decisions/ADR-T0-03.md)、[T0-05](../decisions/ADR-T0-05.md)、[T0-06](../decisions/ADR-T0-06.md)。同步通知依据官方 [Signal](https://docs.godotengine.org/en/4.7/classes/class_signal.html) / [Object](https://docs.godotengine.org/en/4.7/classes/class_object.html) API，本任务 API 不是永久格式决定。
+
+## PR #8 总体试玩认可与合并授权（2026-10-19）
+
+用户在本聊天明确表示“试玩后可以，可以合并了”。据此记录 P1-07 总体试玩认可（reviewer=本聊天用户，reviewed_at=2026-10-19，仅日期精度，approval_evidence=该原话），并单独授权合并 PR #8。只记录总体认可，不推断逐项键鼠/缩放验收，不补签历史验收；合并后停止，不开始下一项。
+
+上文待审停止点为原始实施阶段记录；当前技术评审通过，本轮仅合并 PR #8 后停止，不扩展后续玩法。

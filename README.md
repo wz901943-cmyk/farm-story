@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 已实际合并。P1-07 近距开垦/播种/浇水已实现并通过适用技术验证，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 待审且未合并；本次用户试玩验收和新 PR 合并授权均 pending。见 [任务](docs/plans/P1-07_FARMING.md)和[验证](docs/verification/P1-07_FARMING_CHECKS.md)。
+> 当前状态：[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 已实际合并。P1-07 近距开垦/播种/浇水已实现并通过适用技术验证，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 待审且未合并；本次用户已认可总体试玩并单独授权合并 PR #8，技术评审通过；实际合并状态见 PR 页面。见 [任务](docs/plans/P1-07_FARMING.md)和[验证](docs/verification/P1-07_FARMING_CHECKS.md)。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前 P1-07 仅按另行授权实施开垦/播种/浇水与验证、待审 PR，完成后停止。新 PR 合并与本次人工体验验收不沿用 PR #7；无生长/收获/拾取/存档/Steam/CI。
+- 当前仅按用户本轮总体试玩认可及单独授权收尾 PR #8，合并后停止；不推断逐项验收，不启动生长/收获/拾取/存档/Steam/CI。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
