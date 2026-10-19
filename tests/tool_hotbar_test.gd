@@ -71,7 +71,11 @@ func _run() -> void:
 	hotbar = room.get_node("HUD/Hotbar")
 	grid = room.get_node("GridSelection")
 	grid.selection_confirmed.connect(func(_cell: Vector2i): confirmations += 1)
-	_check("main_scene_is_tool_prototype", ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/prototype/tool_selection.tscn")
+	var expected_main := "res://scenes/prototype/tool_selection.tscn"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--expected-main="):
+			expected_main = argument.trim_prefix("--expected-main=")
+	_check("main_scene_matches_expected_entry", ProjectSettings.get_setting("application/run/main_scene") == expected_main)
 	_check("six_slots_from_shared_model", inventory.capacity() == 6 and hotbar.buttons.size() == 6)
 	_check("approved_initial_loadout", inventory.get_slot(0) == {"item_id": &"prototype_hoe", "quantity": 1} and inventory.get_slot(1).item_id == &"prototype_watering_can" and inventory.get_slot(2) == {"item_id": &"prototype_seed", "quantity": 10})
 	_check("approved_stack_limits", inventory.get_definition(&"prototype_hoe").max_stack == 1 and inventory.get_definition(&"prototype_watering_can").max_stack == 1 and inventory.get_definition(&"prototype_seed").max_stack == 99)
