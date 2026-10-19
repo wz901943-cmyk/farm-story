@@ -6,7 +6,7 @@
 
 P1-04 已通过技术评审和用户总体试玩认可，[PR #5](https://github.com/wz901943-cmyk/farm-story/pull/5) 已实际合并，上一停止点完成。当前任务基线 main：c621b541ba532d1522caea0f29f1c0953401d9e4。
 
-用户在助手明确下一项后回复“开始下一步吧”，当前 **P1-05 最小物品、背包与工具数据模型已实现，适用技术验证通过，review / 未合并**；独立分支 feat/p1-05-item-model。任务与局部 API 见 [P1-05](docs/plans/P1-05_ITEM_MODEL.md)，实际验证见 [记录](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)。
+用户在助手明确下一项后回复“开始下一步吧”，当前 **P1-05 最小物品、背包与工具数据模型已实现，适用技术验证和 PR #6 技术评审通过，等待人工确认 / 未合并**；独立分支 feat/p1-05-item-model。任务与局部 API 见 [P1-05](docs/plans/P1-05_ITEM_MODEL.md)，实际验证及本轮评审见 [记录](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)。
 
 ## 范围与门禁
 
@@ -26,7 +26,9 @@ P1-04 已通过技术评审和用户总体试玩认可，[PR #5](https://github.
 - [x] 独立 Debug/Release 原生窗口回归 40 项、4 次启动/正常关闭，以及三张截图助手复核通过。
 - [x] 两份 ZIP 完整性、24 项受测源码/12 项交付物、228 份旧证据/产物与 7 份原始 TXT 审计通过；22 项变更在范围内、101 个相对链接有效。
 - [x] [PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 已提交，open / unmerged；本轮在待审阶段停止。
+- [x] 用户随后回复“下一步吧”，本轮完成 PR #6 技术评审及证据复核，未发现阻塞问题；未重新构建或运行测试，依据受测源码/产物哈希关联原证据。
 - [ ] 用户独立人工验收（pending）。
+- [ ] PR #6 单独合并授权（pending）；不将本轮“下一步吧”或技术评审结论写为人工验收/合并批准。
 
 ## 后续与历史
 

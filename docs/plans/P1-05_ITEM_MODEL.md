@@ -1,6 +1,6 @@
 # P1-05｜最小物品、背包与工具数据模型
 
-- 日期：2026-10-19；状态：review（实现及适用技术验证完成，[PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 待审、未合并）；分支 `feat/p1-05-item-model`。
+- 日期：2026-10-19；状态：review（实现、适用技术验证及 [PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 技术评审完成，等待人工确认、未合并）；分支 `feat/p1-05-item-model`。
 - 基线：PR #5 已合并，main `c621b541ba532d1522caea0f29f1c0953401d9e4`。
 - 用户在助手明确下一项为“P1-05：最小物品、背包与工具数据模型”后回复“开始下一步吧”。本轮实施、适用验证、文档与待审 PR 获授权；新 PR 人工验收和合并不沿用 PR #5 授权。
 
@@ -44,5 +44,7 @@
 验证定义错误、重复 ID、配置失败不残留、Resource/读视图隔离、整数边界、数量与空间不足的整笔回滚、手动选择及耗尽、通知时机，并进行固定种子连续操作的数量守恒/上限检查。同版本编辑器加载导出 PCK，通过包外入口检查包中模型，测试与夹具本身不入包；独立程序另行检查保留的窗口交互。标准导出模板禁用外部脚本入口，包内模型检查不冒充独立模板里的模型执行证据。
 
 完成适用验证与待审 PR 后停止，不合并，不启动手动工具界面或农业。人工验收保持 pending。真实结果见 [验证](../verification/P1-05_ITEM_MODEL_CHECKS.md)。
+
+用户在提交后回复“下一步吧”，本轮已据此完成 PR #6 技术评审，未发现阻塞问题。原受测源码与构建保持不变，依据哈希及既有证据复核，不将旧测试写成本轮重跑。当前人工验收和单独合并授权仍 pending，不提前实现界面或农业。
 
 依据：[ADR-T0-03](../decisions/ADR-T0-03.md)、[P0](../prototype/P0_V1.0.md)、[T0-05](../decisions/ADR-T0-05.md)、[T0-06](../decisions/ADR-T0-06.md)。核对的官方 API：[Resource](https://docs.godotengine.org/en/4.7/tutorials/scripting/resources.html)、[Dictionary 复制](https://docs.godotengine.org/en/4.7/classes/class_dictionary.html)、[命令行](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html)。
