@@ -63,7 +63,11 @@ func _run() -> void:
 	actor = room.get_node("Farming")
 	inventory = room.get_node("ToolSelection").inventory
 	hotbar = room.get_node("HUD/Hotbar")
-	_check("main_entry_is_farming",ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/prototype/farming.tscn")
+	var expected_main := "res://scenes/prototype/farming.tscn"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--expected-main="):
+			expected_main = argument.trim_prefix("--expected-main=")
+	_check("main_entry_matches_expected",ProjectSettings.get_setting("application/run/main_scene") == expected_main)
 	_check("farm_ready_after_collision_snapshot",actor.ready_for_actions and grid.blocked_cells.size() == 24)
 	_check("initial_inventory_and_plots",inventory.get_slot(2).quantity == 10 and actor.farm.get_plots(actor.map_id).is_empty() and inventory.get_selection().slot_index == -1)
 	await _click(NEAR)
