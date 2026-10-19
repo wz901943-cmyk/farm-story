@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #3](https://github.com/wz901943-cmyk/farm-story/pull/3) 已合并最小工程。P1-03 角色移动与碰撞原型已通过技术评审，用户本人已认可总体试玩；本轮已授权无阻塞则合并 [PR #4](https://github.com/wz901943-cmyk/farm-story/pull/4)，实际合并状态以该页面为准，合并后停止。尚无农田、工具或背包玩法。
+> 当前状态：P1-03 移动与碰撞及用户总体试玩认可已通过 [PR #4](https://github.com/wz901943-cmyk/farm-story/pull/4) 合入 main。P1-04 正交网格与近距离鼠标选格已实现并通过本次技术检查，用户已认可本次总体试玩；PR #5 技术评审和本轮原生输入复核通过，已获本 PR 收尾确认。[实际合并状态](https://github.com/wz901943-cmyk/farm-story/pull/5)以 GitHub 为准，合并后停止。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -27,6 +27,8 @@
 - [P1-02 工程验证](docs/verification/P1-02_ENGINEERING_CHECKS.md)
 - [P1-03 移动与碰撞任务](docs/plans/P1-03_MOVEMENT_PROTOTYPE.md)
 - [P1-03 验证](docs/verification/P1-03_MOVEMENT_CHECKS.md)
+- [P1-04 选格任务](docs/plans/P1-04_GRID_SELECTION.md)
+- [P1-04 验证](docs/verification/P1-04_GRID_CHECKS.md)
 - [本次文档核验](docs/verification/P1-01_DOCUMENT_CHECKS.md)
 - [素材授权登记](docs/assets/ASSET_LICENSE_REGISTER.md)
 
@@ -35,10 +37,14 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅收尾 P1-03：记录用户总体试玩认可、技术评审并按本轮条件授权合并 PR #4 后停止。网格、农业、背包、存档、CI 和 Steam 接入需后续独立任务；本轮授权不延伸至其他 PR。
+- 当前仅收尾 P1-04：记录用户总体试玩认可、技术评审并合并本 PR #5 后停止。工具、农业、背包、存档、CI、Steam 接入和其他 PR 合并仍须另行授权。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
 ## 试玩移动原型
 
 Godot 4.7.2 标准版导入 project.godot 后运行主场景。WASD 移动，按住 Shift 奔跑；青绿色角色与黄色障碍、房间边界碰撞。原型暂用行走 180、奔跑 300 像素/秒，脚底圆形碰撞半径 10 像素。构建包解压后保持 exe/pck 同目录，通过 FarmStory.exe 启动；游戏中没有存档。
+
+## P1-04 当前试玩方法
+
+主入口已改为选格原型，沿用 WASD/Shift。绿色框表示近距可选、红框表示超距、灰框表示障碍占用；左键确认后显示金色边框及坐标。48×48 像素格、脚底到格中心距离 ≤96 像素为本次可调试玩设置。超距需自行靠近，鼠标确认不执行农业操作。构建包解压后保持 exe/pck 同目录，运行 FarmStory.exe。

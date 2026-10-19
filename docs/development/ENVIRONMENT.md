@@ -92,3 +92,28 @@ $FarmOutput = 'D:/farm/artifacts/P1-03-20261019-01'
 用户在本聊天表示“可以，我试玩过了，下一步是什么”，随后在助手已明确本轮下一步为“记录本次试玩验收，评审 PR #4，无阻塞则合并，合并后停止”后，回复“我试玩后觉得可以，下一步吧”。本轮据此记录 P1-03 的总体试玩认可，并执行 PR #4 技术评审及条件合并；不把用户回复改写为逐项按键验收清单或 P1-04 授权。
 
 上文 P1-03 原始停止点、人工验收 pending 及未获新 PR 合并授权的描述保留为提交阶段快照；当前状态以本节和项目进度/验证记录为准。受测工程输入保持不变，本轮不重跑构建或窗口操作，技术结论依据源码哈希与既有真实验证记录。合并后停止，不启动选格或其他玩法。
+
+## P1-04 当前环境与复现（2026-10-19）
+
+PR #4 已合并；本次沿用同一 Godot 4.7.2 标准版/GDScript/Compatibility 及 Windows x86_64 模板，无新增依赖/插件。分支 feat/p1-04-grid-selection，基线为 PR #4 合并提交。主入口 scenes/prototype/grid_selection.tscn 继承原 movement.tscn；原角色/移动场景/测试保持原样。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+$FarmOutput = 'D:/farm/artifacts/P1-04-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+~~~
+
+逐项使用独立 log-file 并核对结果标记与 ERROR，不能仅看退出码。真实输入通过本地辅助脚本只操作本次 PID 对应窗口；正常焦点权限下执行，按键前核对前台，异常释放模拟输入。窗口截图仅最终成功轮次用于图像复核。输出/日志/截图使用仓库外新 P1-04 版本目录，不覆盖 P1-03 或更早产物。详情见 [验证](../verification/P1-04_GRID_CHECKS.md)。完成待审 PR 后停止，不合并。
+
+## PR #5 本轮试玩认可与收尾授权（2026-10-19）
+
+用户在本聊天表示“可以，我试玩后感觉还行，进行下一步吧”。助手随后明确本轮按上一阶段收尾顺序，仅记录 P1-04 总体试玩认可、评审 PR #5，无阻塞则合并并停止；用户随后回复“继续”。本轮据此仅收尾 PR #5，不扩展为 P1-05、工具/农业/背包或其他 PR 授权；不把总体反馈改写为逐项操作验收。
+
+本轮技术评审 PASS，无未解决的合并阻塞问题。重新运行原有 Debug/Release（没有重建）：各 20 项原生输入/缩放检查通过，共 40 项；各两次启动与正常关闭，4 次退出均 0，日志无 ERROR/SCRIPT ERROR。历史首次窗口断言未在本轮复现，原失败记录及未确证根因仍保留；不把本轮通过当作根因已经定位。资源导入、38/35 项逻辑测试与构建没有在本轮重跑，依据受测源码/产物哈希关联既有证据。
+
+上方 P1-04 的 pending/不合并描述是原始提交阶段快照；最新总体试玩认可和仅本 PR 的收尾确认以本节为准。合并后停止，未启动后续玩法。
