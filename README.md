@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：P1-03 移动与碰撞及用户总体试玩认可已通过 [PR #4](https://github.com/wz901943-cmyk/farm-story/pull/4) 合入 main。P1-04 正交网格与近距离鼠标选格已实现并通过本次技术检查，用户已认可本次总体试玩；PR #5 技术评审和本轮原生输入复核通过，已获本 PR 收尾确认。[实际合并状态](https://github.com/wz901943-cmyk/farm-story/pull/5)以 GitHub 为准，合并后停止。
+> 当前状态：[PR #5](https://github.com/wz901943-cmyk/farm-story/pull/5) 已合并，P1-04 已获用户总体试玩认可。P1-05 最小物品/背包/工具数据模型已实现，通过适用技术验证与 [PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 技术评审；已获本 PR 单独合并授权，实际合并状态见 PR 页面，见[任务](docs/plans/P1-05_ITEM_MODEL.md)及[验证](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)。模型尚未接入操作界面，窗口继续显示已验收的选格房间。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -29,6 +29,8 @@
 - [P1-03 验证](docs/verification/P1-03_MOVEMENT_CHECKS.md)
 - [P1-04 选格任务](docs/plans/P1-04_GRID_SELECTION.md)
 - [P1-04 验证](docs/verification/P1-04_GRID_CHECKS.md)
+- [P1-05 物品/库存数据模型](docs/plans/P1-05_ITEM_MODEL.md)
+- [P1-05 验证](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)
 - [本次文档核验](docs/verification/P1-01_DOCUMENT_CHECKS.md)
 - [素材授权登记](docs/assets/ASSET_LICENSE_REGISTER.md)
 
@@ -37,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅收尾 P1-04：记录用户总体试玩认可、技术评审并合并本 PR #5 后停止。工具、农业、背包、存档、CI、Steam 接入和其他 PR 合并仍须另行授权。
+- 当前仅按用户单独授权收尾 PR #6，合并后停止；独立人工验收仍 pending。操作界面、农业、拾取、存档、CI、Steam 接入和其他 PR 合并不在本轮授权。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
