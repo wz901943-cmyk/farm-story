@@ -2,10 +2,10 @@
 config_version=5
 
 [application]
-config/name="Farm Story - P1-07"
-run/main_scene="res://scenes/prototype/farming.tscn"
+config/name="Farm Story - P1-08"
+run/main_scene="res://scenes/prototype/pickup.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="0.0.6-p1-07"
+config/version="0.0.7-p1-08"
 
 [display]
 window/size/viewport_width=1280
@@ -66,6 +66,11 @@ select_slot_5={
 select_slot_6={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":54)]
+}
+
+pickup_item={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":69)]
 }
 
 [rendering]

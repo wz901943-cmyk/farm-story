@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 已实际合并。P1-07 近距开垦/播种/浇水已实现并通过适用技术验证，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 待审且未合并；本次用户已认可总体试玩并单独授权合并 PR #8，技术评审通过；实际合并状态见 PR 页面。见 [任务](docs/plans/P1-07_FARMING.md)和[验证](docs/verification/P1-07_FARMING_CHECKS.md)。
+> 当前状态：[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已实际合并，农业原型进入main。P1-08地面拾取/堆叠/背包满反馈已实现并通过适用技术验证，待审PR；本次用户试玩和新PR合并授权pending。见 [任务](docs/plans/P1-08_PICKUP.md)和[验证](docs/verification/P1-08_PICKUP_CHECKS.md)。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅按用户本轮总体试玩认可及单独授权收尾 PR #8，合并后停止；不推断逐项验收，不启动生长/收获/拾取/存档/Steam/CI。
+- 当前仅实施P1-08拾取/堆叠/背包满反馈与验证、待审PR，完成后停止；本次试玩和合并授权pending，不沿用PR #8。无丢弃/拖放/生长/收获/存档/Steam/CI。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
@@ -55,7 +55,7 @@ Godot 4.7.2 标准版导入 project.godot 后运行主场景。WASD 移动，按
 
 启动时未选中；数字键 1–6 或左键点击底部槽位切换，金框为当前槽位，左侧显示当前物品及数量。初始锄头/水壶各 1、测试种子 10，其余空；六槽与上限仅本次可调试玩值。WASD/Shift 与近距左键确认目标继续有效。当前选择不执行工具或农业，不扣除物品。
 
-## P1-07 当前试玩方法
+## P1-07 历史试玩方法
 
 Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保持 exe/pck 同目录，运行 FarmStory.exe。WASD/Shift 移动；启动未选择工具，数字键1选锄头后左键近处非障碍格开垦，3选测试种子播种，2选水壶浇水，也可点击底部槽位。
 
@@ -63,3 +63,11 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 
 - [P1-06 快捷栏任务](docs/plans/P1-06_TOOL_HOTBAR.md) / [验证](docs/verification/P1-06_TOOL_HOTBAR_CHECKS.md)
 - [P1-07 农业任务](docs/plans/P1-07_FARMING.md) / [验证](docs/verification/P1-07_FARMING_CHECKS.md)
+
+## P1-08 当前试玩方法
+
+运行新pickup.tscn主入口，或解压本次Windows包，保持exe/pck同目录后运行FarmStory.exe。移动、手动选工具、近距左键农业继续有效；靠近紫色种子包，按E拾取最近的一整堆，按住不连发。顶部显示目标数量/距离与成功或空间不足反馈，底部直接显示共享库存。
+
+本次三堆为5、380、5粒测试种子。初始未先播种时，按此顺序拾取前两堆后，种子共395（99/99/99/98），余1空位无法整堆装入最后5粒，物品会留地；播种4格腾出空间后再按E可成功拾取，四堆均99。380仅为跨槽/背包满测试量。鼠标仍用于农业，地面包不碰撞，不做丢弃、拖放、生长/收获或存档，重启恢复初始内容。
+
+- [P1-08 拾取任务](docs/plans/P1-08_PICKUP.md) / [验证](docs/verification/P1-08_PICKUP_CHECKS.md)

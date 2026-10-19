@@ -200,3 +200,28 @@ $FarmOutput = 'D:/farm/artifacts/P1-07-20261019-01'
 用户在本聊天明确表示“试玩后可以，可以合并了”。据此记录 P1-07 总体试玩认可（reviewer=本聊天用户，reviewed_at=2026-10-19，仅日期精度，approval_evidence=该原话），并单独授权合并 PR #8。只记录总体认可，不推断逐项键鼠/缩放验收，不补签历史验收；合并后停止，不开始下一项。
 
 本轮只复核并收尾合并，生产工程/测试/构建/便携工具不改，不重跑引擎导入、构建或运行，按哈希关联已存真实证据。
+
+## P1-08 当前环境与复现（2026-10-19）
+
+基线main 114760758774690c260155f4eeff7eaa05ed931a；分支feat/p1-08-pickup。沿用Godot 4.7.2.stable.official.ed1daf0bf标准版/GDScript/Compatibility与Windows x86_64模板，无新增依赖。新入口pickup.tscn，版本0.0.7-p1-08，导出产品0.0.7.0。旧生产代码不改，旧农业场景测试仅参数化入口期待值。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+# 以下为既有证据位置；复现须换新目录，并为每次命令单独 --log-file。
+$FarmOutput = 'D:/farm/artifacts/P1-08-20261019-01/build3'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/pickup_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/pickup_scene_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farm_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/farming_scene_test.gd -- --expected-main=res://scenes/prototype/pickup.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/tool_hotbar_test.gd -- --expected-main=res://scenes/prototype/pickup.tscn
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/item_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --script "$FarmRepoPath/tests/pickup_scene_test.gd"
+~~~
+
+末条为同版本编辑器加载PCK运行包外测试，Release同理；模型/农业/快捷栏包内测试参数见前节，入口期待改为pickup.tscn。标准独立exe禁用--script覆盖，独立原生输入另外验证。初始debug/release、build2和失败日志保留，最终交付只来自build3；结果见 [P1-08验证](../verification/P1-08_PICKUP_CHECKS.md)。当前只完成待审PR，不自动合并。
