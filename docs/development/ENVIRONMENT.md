@@ -144,3 +144,29 @@ $FarmOutput = 'D:/farm/artifacts/P1-05-20261019-01'
 用户在助手明确询问“是否授权合并 PR #6，并在合并后停止”后，本聊天回复“授权合并”。本次仅授权收尾 PR #6；不等同于独立人工体验验收，不扩展为工具界面、农业或其他 PR 授权。
 
 本轮仅收尾合并，受测工程、原有构建/测试/产物和便携工具不变，不重新运行构建或测试。前述待授权描述为历史快照。
+
+## P1-06 当前环境与复现（2026-10-19）
+
+沿用 Godot 4.7.2 标准版/GDScript/Compatibility 与 Windows x86_64 模板，无新增依赖。任务基线 main 050e1479ae97213eeddd87cc8c4fe04337e55c33，分支 feat/p1-06-tool-hotbar；新入口 tool_selection.tscn 继承原选格场景。原移动/选格、数据模型与旧测试保持原字节。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+$FarmOutput = 'D:/farm/artifacts/P1-06-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/tool_hotbar_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/item_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --fixed-fps 60 --script "$FarmRepoPath/tests/tool_hotbar_test.gd"
+~~~
+
+最后一条为编辑器加载导出包运行外部场景测试，Release 同理；原模型测试的包外 .tres 夹具参数沿用上节。独立 exe 另做真实键鼠和窗口验证，标准模板不使用 --script 覆盖。输出目录须新建、独立 log-file，不覆盖历史证据；真实失败与最终结果见 [P1-06 验证](../verification/P1-06_TOOL_HOTBAR_CHECKS.md)。完成待审 PR 后停止，不合并。
+
+## PR #7 总体试玩认可与条件合并（2026-10-19）
+
+用户在本聊天表示“试玩后感觉还行，下一步吧，审核完就可以合并了”。据此仅记录 P1-06 总体试玩认可，并在技术评审无阻塞时合并 PR #7，合并后停止；不推断逐项按键/缩放操作清单，不追溯补签历史验收，不扩展后续农业或其他 PR。
+
+本轮仅评审并收尾合并，受测工程、原有构建/测试/产物和工具不变；不重新导入、构建或运行测试，按哈希关联既有证据。前述 pending/不合并描述为历史阶段快照。

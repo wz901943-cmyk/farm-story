@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prototype/grid_selection.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/prototype/tool_selection.gd" id="2_setup"]
+[ext_resource type="Script" path="res://scripts/ui/tool_hotbar.gd" id="3_ui"]
+[ext_resource type="Resource" path="res://resources/prototype/hoe.tres" id="4_hoe"]
+[ext_resource type="Resource" path="res://resources/prototype/watering_can.tres" id="5_water"]
+[ext_resource type="Resource" path="res://resources/prototype/test_seed.tres" id="6_seed"]
+
+[sub_resource type="StyleBoxFlat" id="Panel_hotbar"]
+bg_color = Color(0.095, 0.14, 0.12, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[node name="ToolSelectionPrototype" instance=ExtResource("1_base")]
+
+[node name="Title" parent="HUD" index="1"]
+text = "Farm Story  /  手动工具与快捷栏原型"
+
+[node name="Instructions" parent="HUD" index="2"]
+text = "WASD / Shift 移动与奔跑  ·  1–6 或点击快捷栏切换  ·  左键确认近距格子"
+
+[node name="Status" parent="HUD" index="3"]
+visible = false
+
+[node name="Hotbar" type="PanelContainer" parent="HUD"]
+offset_left = 40.0
+offset_top = 660.0
+offset_right = 1240.0
+offset_bottom = 716.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Panel_hotbar")
+script = ExtResource("3_ui")
+slot_actions = Array[StringName]([&"select_slot_1", &"select_slot_2", &"select_slot_3", &"select_slot_4", &"select_slot_5", &"select_slot_6"])
+
+[node name="Margin" type="MarginContainer" parent="HUD/Hotbar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="HUD/Hotbar/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Details" type="VBoxContainer" parent="HUD/Hotbar/Margin/Row"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Current" type="Label" parent="HUD/Hotbar/Margin/Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+text = "当前：未选择"
+
+[node name="Hint" type="Label" parent="HUD/Hotbar/Margin/Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.73, 0.82, 0.73, 1)
+theme_override_font_sizes/font_size = 13
+text = "1–6 / 点击切换  ·  金框为当前槽位"
+
+[node name="Slots" type="HBoxContainer" parent="HUD/Hotbar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ToolSelection" type="Node" parent="."]
+script = ExtResource("2_setup")
+definitions = Array[Resource]([ExtResource("4_hoe"), ExtResource("5_water"), ExtResource("6_seed")])
+slot_count = 6
+starting_items = {
+&"prototype_hoe": 1,
+&"prototype_watering_can": 1,
+&"prototype_seed": 10
+}
