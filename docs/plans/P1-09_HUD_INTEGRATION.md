@@ -3,6 +3,7 @@
 - 日期：2026-10-19；分支feat/p1-09-hud-integration；基线main f7b7867b6cf38b5218da22db918c45fbba06c73d，PR #9已实际合并并完成停止点。
 - 用户随后回复“开始下一项吧”。本轮推进P0剩余PC HUD/输入反馈和集成验证，包含实现、适用验证、文档、Windows双构建及待审PR；完成后停止，不自动合并。
 - 本次用户体验pending，reviewer=null、reviewed_at=null、approval_evidence=null；新PR合并授权与P0整体人工验收均pending，不沿用P1-08总体认可/PR #9授权。
+- 当前review：[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)已提交且未合并，本轮停止。
 
 ## 范围与呈现
 

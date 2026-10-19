@@ -6,7 +6,7 @@
 
 [PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。P1-08总体试玩认可保留，不推断逐项或P0整体验收。
 
-用户随后“开始下一项吧”，当前 **P1-09已补齐HUD占位、完成适用集成验证，待审PR；本次用户体验、新PR合并及P0整体人工验收均pending**。分支feat/p1-09-hud-integration，见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)与[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。完成待审PR后停止。
+用户随后“开始下一项吧”，当前 **P1-09已补齐HUD占位、完成适用集成验证，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)已提交且未合并；本次用户体验、新PR合并及P0整体人工验收均pending**。分支feat/p1-09-hud-integration，见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)与[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。本轮在待审阶段停止。
 
 ## 本轮范围
 
@@ -23,6 +23,7 @@
 - [x] 独立程序各72项键鼠/缩放，共144项通过；6次启动/正常关闭退出0；四图助手复核，角落均为“—”。
 - [x] 两ZIP各5文件，55项受测输入、12项交付物及776份历史证据/7份TXT保护审计完成；真实边界见验证和收据。
 - [x] P0 AT-01～AT-07技术证据映射完成，本轮人工确认列均pending。
+- [x] PR #10已提交，open/unmerged；15项变更、93文件树与173个相对链接核对通过。
 - [ ] 本轮用户体验认可、新PR单独合并授权及P0整体人工验收。
 
 本轮实际执行未观察到失败。既有P1-04未确证根因、P1-05漏依赖/无效入口、P1-06/07首轮错误、P1-08层级/颜色测量失败均保留，不改写历史。
