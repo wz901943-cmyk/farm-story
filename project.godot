@@ -2,10 +2,10 @@
 config_version=5
 
 [application]
-config/name="Farm Story - P1-03"
-run/main_scene="res://scenes/prototype/movement.tscn"
+config/name="Farm Story - P1-04"
+run/main_scene="res://scenes/prototype/grid_selection.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="0.0.2-p1-03"
+config/version="0.0.3-p1-04"
 
 [display]
 window/size/viewport_width=1280
