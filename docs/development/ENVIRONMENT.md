@@ -117,3 +117,24 @@ $FarmOutput = 'D:/farm/artifacts/P1-04-20261019-01'
 本轮技术评审 PASS，无未解决的合并阻塞问题。重新运行原有 Debug/Release（没有重建）：各 20 项原生输入/缩放检查通过，共 40 项；各两次启动与正常关闭，4 次退出均 0，日志无 ERROR/SCRIPT ERROR。历史首次窗口断言未在本轮复现，原失败记录及未确证根因仍保留；不把本轮通过当作根因已经定位。资源导入、38/35 项逻辑测试与构建没有在本轮重跑，依据受测源码/产物哈希关联既有证据。
 
 上方 P1-04 的 pending/不合并描述是原始提交阶段快照；最新总体试玩认可和仅本 PR 的收尾确认以本节为准。合并后停止，未启动后续玩法。
+
+## P1-05 当前环境与复现（2026-10-19）
+
+PR #5 已合并；本次 main 基线 c621b541ba532d1522caea0f29f1c0953401d9e4，独立分支 feat/p1-05-item-model。沿用 Godot 4.7.2 标准版/GDScript/Compatibility 和现有 Windows x86_64 模板，无新增框架/插件。主场景仍为 grid_selection.tscn，所有原移动/选格场景脚本和回归测试保持原字节；只更新工程版本与显式导出三份新模型脚本。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+$FarmOutput = 'D:/farm/artifacts/P1-05-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --script res://tests/item_model_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/grid_selection_test.gd
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+& $FarmGodotExe --headless --path "$FarmOutput/debug" --main-pack "$FarmOutput/debug/FarmStory.pck" --script "$FarmRepoPath/tests/item_model_test.gd" -- "--fixture=$FarmRepoPath/tests/fixtures/item_definition.tres"
+~~~
+
+最后一条用编辑器加载 Debug 包运行包外测试；Release 同理，不称为独立模板模型测试。标准导出模板禁用 --script 覆盖入口；直接向独立 exe 传该参数不能作为通过证据。独立 exe 另行做实际图形窗口输入/缩放与正常关闭检查。
+
+复现须新建输出目录并使用独立 log-file，不覆盖已有证据；首轮导出漏脚本依赖的失败与修复见 [验证](../verification/P1-05_ITEM_MODEL_CHECKS.md)。完成待审 PR 后停止；人工验收和新 PR 合并 pending。
