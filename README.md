@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已实际合并，农业原型进入main。P1-08地面拾取/堆叠/背包满反馈已实现并通过适用技术验证，[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)待审且未合并；本次用户试玩和新PR合并授权pending。见 [任务](docs/plans/P1-08_PICKUP.md)和[验证](docs/verification/P1-08_PICKUP_CHECKS.md)。
+> 当前状态：[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已实际合并，农业原型进入main。P1-08地面拾取/堆叠/背包满反馈已实现并通过适用技术验证，[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)待审且未合并；用户已认可本次总体试玩并单独授权审核后合并PR #9，技术评审通过；实际合并状态见PR页面。见 [任务](docs/plans/P1-08_PICKUP.md)和[验证](docs/verification/P1-08_PICKUP_CHECKS.md)。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅实施P1-08拾取/堆叠/背包满反馈与验证、待审PR，完成后停止；本次试玩和合并授权pending，不沿用PR #8。无丢弃/拖放/生长/收获/存档/Steam/CI。
+- 当前仅按本轮用户总体试玩认可及条件授权收尾PR #9，审核无阻塞后合并并停止；不推断逐项验收，不启动丢弃/拖放/生长/收获/存档/Steam/CI或下一项。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
