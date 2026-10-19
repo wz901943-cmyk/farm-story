@@ -66,3 +66,29 @@ $FarmOutput = 'D:/farm/artifacts/P1-02-20261019-01'
 2026-10-19 用户另行明确授权：“帮我评审 PR #3，没有阻塞问题就合并，合并后停止，不开始后续开发。”
 本轮技术评审 PASS：工程/导出配置符合限定范围，已核对原始运行证据、交付物和受测源文件哈希。当前授权只允许在无阻塞问题时合并 PR #3；合并后停止，不开始移动或其他后续原型任务，不合并其他 PR。
 原始“暂不合并”条款保留为历史授权；独立人工体验验收仍未由助手代签。
+
+## P1-03 当前工程与复现（2026-10-19）
+
+本文件前述内容为 P1-02 历史。PR #3 已合并；用户新授权 [P1-03](../plans/P1-03_MOVEMENT_PROTOTYPE.md)，沿用同一已核实编辑器和模板，不新增插件/框架。当前入口 scenes/prototype/movement.tscn，角色和房间脚本位于 scripts/prototype；原 bootstrap 场景保持原样。分支 feat/p1-03-movement，任务基线为 PR #3 合并提交。
+
+用户明确确认本次行走 180、奔跑 300 像素/秒及脚底圆形碰撞半径 10 像素，仅可调试玩值。适用验证命令如下，实际状态/限制见 [P1-03 验证](../verification/P1-03_MOVEMENT_CHECKS.md)。输出使用仓库外新的 P1-03 版本目录，不覆盖 P1-02。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+$FarmOutput = 'D:/farm/artifacts/P1-03-20261019-01'
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --fixed-fps 60 --script res://tests/movement_test.gd -- --tick-rate=60
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+~~~
+
+测试同时将 fixed-fps 与 tick-rate 改为 30、120 可复现另外两组；每次使用独立 log-file，检查日志没有 ERROR/SCRIPT ERROR 且结果标记 PASS，不能只看退出码。正式导出只包含生产场景及递归依赖；测试脚本不随包交付。Windows 运行验证使用独立 exe/pck，而非编辑器运行结果。
+
+本次完成实现、验证与待审 PR 后停止，独立人工体验验收 pending，不合并或开始其他玩法。
+
+## PR #4 本轮试玩确认与条件合并（2026-10-19）
+
+用户在本聊天表示“可以，我试玩过了，下一步是什么”，随后在助手已明确本轮下一步为“记录本次试玩验收，评审 PR #4，无阻塞则合并，合并后停止”后，回复“我试玩后觉得可以，下一步吧”。本轮据此记录 P1-03 的总体试玩认可，并执行 PR #4 技术评审及条件合并；不把用户回复改写为逐项按键验收清单或 P1-04 授权。
+
+上文 P1-03 原始停止点、人工验收 pending 及未获新 PR 合并授权的描述保留为提交阶段快照；当前状态以本节和项目进度/验证记录为准。受测工程输入保持不变，本轮不重跑构建或窗口操作，技术结论依据源码哈希与既有真实验证记录。合并后停止，不启动选格或其他玩法。
