@@ -6,7 +6,7 @@
 
 [PR #7](https://github.com/wz901943-cmyk/farm-story/pull/7) 已按用户单独授权普通合并，main 55c54354c5190ab91498e5d7a868f2dc24f058b2，上一停止点已完成。P1-06 用户总体试玩认可保留，不改写为逐项清单，不追溯补签历史验收。
 
-用户随后回复“下一步吧”，并另行确认推荐的临时农业规则。当前 **P1-07 已实现，适用技术验证通过，待审 PR；本次用户试玩验收与新 PR 合并授权均 pending**。分支 feat/p1-07-farming，见 [任务](docs/plans/P1-07_FARMING.md)和[验证](docs/verification/P1-07_FARMING_CHECKS.md)。完成待审 PR 后停止。
+用户随后回复“下一步吧”，并另行确认推荐的临时农业规则。当前 **P1-07 已实现，适用技术验证通过，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已提交且未合并；本次用户试玩验收与新 PR 合并授权均 pending**。分支 feat/p1-07-farming，见 [任务](docs/plans/P1-07_FARMING.md)和[验证](docs/verification/P1-07_FARMING_CHECKS.md)。本轮在待审 PR 停止。
 
 ## 范围与门禁
 
@@ -24,6 +24,7 @@
 - [x] 独立 Debug/Release 导出；各 PCK 由同版本编辑器执行58+49+53+30项通过，包内各41个生产资源，无 tests/docs/bootstrap。
 - [x] 两独立程序各56项原生输入/缩放，共112项通过；四次启动与正常关闭退出0，重启无保存状态；三图助手复核通过。
 - [x] 两个ZIP各五文件，45项受测输入、12项交付物及423份历史证据/7份TXT保护审计完成，详见验证与仓库外收据。
+- [x] PR #8 已提交，open / unmerged；27项变更、79文件树和136个相对链接核对通过。
 - [ ] 用户本人本次农业试玩认可；不沿用 P1-06 反馈。
 - [ ] 新 PR 单独评审/合并授权；不沿用 PR #7 授权。
 

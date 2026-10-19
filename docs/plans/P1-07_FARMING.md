@@ -1,6 +1,6 @@
 # P1-07｜近距开垦、播种与浇水
 
-- 日期：2026-10-19；分支 feat/p1-07-farming；状态 review，待审 PR，完成后停止。
+- 日期：2026-10-19；分支 feat/p1-07-farming；状态 review，[PR #8](https://github.com/wz901943-cmyk/farm-story/pull/8) 已提交且未合并，本轮停止。
 - 基线：PR #7 已实际合并，main 55c54354c5190ab91498e5d7a868f2dc24f058b2。用户随后“下一步吧”授权本项，并选择“采用这组临时规则（推荐）”。
 - 本次用户体验验收 pending、reviewer=null、reviewed_at=null、approval_evidence=null；新 PR 合并授权 pending。PR #7 总体认可不沿用为农业验收。
 
