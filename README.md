@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：文档基线导入待人工验收。**未创建 Godot 游戏工程，未开始编码。**
+> 当前状态：P1-00 文档已通过 PR #1 合入 main；P1-01 状态同步与工程初始化方案已完成技术复核并获条件合并授权，实际合并状态见 [PR #2](https://github.com/wz901943-cmyk/farm-story/pull/2)。P1-00 独立人工验收记录尚待核实。**未创建 Godot 游戏工程，未开始编码。**
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -22,12 +22,15 @@
 - [未决问题](docs/registers/OPEN_QUESTIONS.md)
 - [执行规范](AGENTS.md)
 - [项目进度](PROJECT_PROGRESS.md)
+- [工程初始化方案 V0.1（待审）](docs/plans/P1-01_ENGINEERING_PREPARATION.md)
+- [本次文档核验](docs/verification/P1-01_DOCUMENT_CHECKS.md)
 - [素材授权登记](docs/assets/ASSET_LICENSE_REGISTER.md)
 
 ## 仓库协作
 - main 为稳定分支；正式变更使用独立分支及 PR。
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
-- 本次 P1-00 PR **仅导入文档及轻量治理文件**；不得合并或自行启动 Godot、游戏编码、CI、Steam 接入。
+- P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
+- 当前 P1-01 已授权状态同步、只读技术核验、方案及技术评审；用户明确授权技术评审通过后合并 PR #2。引擎/渲染器建议待确认；工程创建、游戏编码、CI、Steam 接入及其他 PR 合并均未授权。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。

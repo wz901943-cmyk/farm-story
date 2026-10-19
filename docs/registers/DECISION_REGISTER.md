@@ -1,6 +1,6 @@
 # 决策登记表｜Decision Register
 
-规则：`approved` 表示用户明确确认；`principle_approved` 为用户原则批准；`conditional_pass` 为有条件通过；`pending` 为待决；`superseded` 为被后续批准决定取代。本登记随 P1-00 文档导入 PR 提交，只有合并后才成为 main 的权威记录。
+规则：`approved` 表示用户明确确认；`principle_approved` 为用户原则批准；`conditional_pass` 为有条件通过；`proposed` 为待审建议；`pending` 为待决；`superseded` 为被后续批准决定取代。原始登记已随 P1-00 PR #1 合入 main；本次 P1-01 增补经独立 PR #2 技术复核，已获用户条件合并授权；实际合并状态以该 PR 为准。不以任务执行授权代替技术方案批准。
 
 | 编号/基线 | 状态 | 关键信息 | 文档 |
 |---|---|---|---|
@@ -15,6 +15,9 @@
 | T0-05 | principle_approved | 四层测试、Windows构建证据、人工验收；Compatibility仅候选 | [ADR](../decisions/ADR-T0-05.md) |
 | T0-06 | principle_approved | GitHub/Codex任务、分支、PR、许可与人工合并治理 | [ADR](../decisions/ADR-T0-06.md) |
 | T0-GATE-01 | conditional_pass | 六项相容性文档预审通过；允许独立授权 P1-00 | [Gate](../gates/T0-GATE-01.md) |
-| P1-00 V0.1 | approved | farm-story 私有仓库+文档 PR；**不得合并/创建Godot/编码** | [进度](../../PROJECT_PROGRESS.md) |
+| P1-00 V0.1 原始执行范围 | approved | 历史授权为私有仓库+文档待审 PR，不含合并/工程/编码；PR #1 已实际合并，独立验收与历史合并授权记录仍待核实 | [进度](../../PROJECT_PROGRESS.md) |
+| P1-01 当前准备工作范围 | approved | 用户明确授权状态同步、只读技术核验、工程初始化方案及待审 PR；原始准备授权不含最终技术冻结、工程创建/编码/安装/构建或合并；PR #2 的后续条件合并授权单列 | [方案](../plans/P1-01_ENGINEERING_PREPARATION.md) |
+| P1-01 PR #2 条件合并授权 | approved | 用户明确委托助手技术评审，通过后合并 PR #2；不记作独立人工逐项验收，不授权工程实施或其他 PR 合并 | [进度](../../PROJECT_PROGRESS.md) |
+| P1-01 技术与 P1-02 范围建议 | proposed | 4.7.2 标准版+GDScript、Compatibility、最小启动与导出验证建议；待用户评审，不授权实施 | [方案](../plans/P1-01_ENGINEERING_PREPARATION.md) |
 
 未在此登记为已批准的实例数值和技术方案，均依照 [待决问题登记](OPEN_QUESTIONS.md) 管理，不得推断为已冻结。
