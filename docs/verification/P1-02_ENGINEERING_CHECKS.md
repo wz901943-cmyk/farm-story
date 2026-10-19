@@ -2,7 +2,7 @@
 
 日期：2026-10-19（Asia/Shanghai）。
 基线 main：`399263229159c2bb8001bd9640856aa760bf6dc5`；分支：`feat/p1-02-bootstrap`。
-授权：用户确认当前文档基线，批准 4.7.2 标准版＋GDScript＋Compatibility，允许最小工程与匹配模板准备；完成验证并提交 PR 后停止，不合并。
+原始初始化授权：用户确认当前文档基线，批准 4.7.2 标准版＋GDScript＋Compatibility，允许最小工程与匹配模板准备；完成验证并提交 PR 后停止，不合并。
 原始授权、工程范围和复现命令见[环境说明](../development/ENVIRONMENT.md)。
 
 ## 实际环境与来源
@@ -87,4 +87,16 @@ exe 与同目录 pck 需一起保留；ZIP 解压后再启动。包内同时保�
 ## 官方依据与停止点
 
 [稳定版归档](https://godotengine.org/download/archive/4.7.2-stable/)、[4.7 CLI](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html)、[Windows 导出](https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_windows.html)、[数据路径/便携模式](https://docs.godotengine.org/en/4.7/tutorials/io/data_paths.html)用于核对来源与操作方法；项目结果以实际日志和截图为准。
-本次仅当前机器技术验证，不宣称商业兼容性、性能或 P0 可玩原型通过。完成验证并提交待审 PR 后停止；不合并，不启动后续玩法。
+初始化阶段仅当前机器技术验证，不宣称商业兼容性、性能或 P0 可玩原型通过。原始授权在提交 PR 后停止；本轮另行授权 PR #3 条件合并，合并后停止，不启动后续玩法。
+
+## PR #3 本轮技术评审（2026-10-19）
+
+- 用户授权原文：“帮我评审 PR #3，没有阻塞问题就合并，合并后停止，不开始后续开发。”
+- 评审起点 HEAD：`ca8f4f41a47acf54f2f2dc5d45688febfa67bd14`；main 基线：`399263229159c2bb8001bd9640856aa760bf6dc5`。本轮只同步当前授权与评审记录，不修改三份受测工程输入。
+- 工程、主场景、Windows 导出预设与 GDD/P0、限定任务范围一致；没有游戏业务逻辑、插件或其他平台导出。
+- 本轮实际执行 evidence audit：三份受测源文件 SHA256 与构建 manifest 一致；12 项交付物 SHA256 全匹配；两份 ZIP 的 testzip 通过，包内 exe/pck 与对应产物哈希相同；7 份原始 TXT 未变。
+- 原始成功日志重新读取，无 ERROR/SCRIPT ERROR；原窗口记录含 Debug/Release 各两次正常关闭，均为退出码 0。本轮再次查看 Release 客户区及 Debug 缩放截图，文字显示可接受。
+- 本轮没有重跑资源导入、构建或窗口操作；上述运行结果沿用原始记录，并用受测源文件/提交/产物哈希建立对应关系，不把历史测试冒充本轮重跑。
+- 本轮授权/记录修订后，再核对最终文件树、受测源文件、链接、变更范围与合并前状态。CI 未配置，不将无 checks/status/workflow 当作 CI PASS。
+- 结论：助手技术评审 PASS，无未解决的合并阻塞问题。用户已提供条件合并授权，不代表独立人工体验验收已通过；该项仍保持 pending。
+- 受审最终 HEAD 由合并操作的 expected_head_sha 锁定，合并前后证据及本轮 JSON 审计保存在本地 `D:/farm/artifacts/PR3-review-20261019/`；实际合并状态以 GitHub PR #3 为准。
