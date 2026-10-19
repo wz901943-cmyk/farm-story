@@ -35,7 +35,7 @@
 - 禁止无授权 force-push、重写 main、删除关键原件；主分支保护、CI、Git LFS 尚未实际启用，不得虚报。
 
 ## 文档与素材
-- 决策状态：`approved` 已批准；`principle_approved` 原则批准；`proposed` 建议；`pending` 待定；`superseded` 被取代。
+- 决策状态：`approved` 已批准；`principle_approved` 原则批准；`proposed` 建议；`pending` 待定；`conditional_pass` 有条件通过；`superseded` 被取代。批准范围受具体文档约束，不能仅凭 `approved` 推断全部实施授权。
 - 同步更新 `PROJECT_PROGRESS.md` 及受影响的 ADR/GDD/验收标准，用户人工批准事项不得由 Codex 自行标记。
 - 美术、音乐、字体及AI辅助资源需记录来源、许可、作者及用途；不能未经商业许可直接使用。
 - 不提交令牌、密码、个人敏感信息；大型资产和 LFS 配置须单独评估。
