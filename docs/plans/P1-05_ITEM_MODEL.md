@@ -1,6 +1,6 @@
 # P1-05｜最小物品、背包与工具数据模型
 
-- 日期：2026-10-19；状态：review（实现、适用技术验证及 [PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 技术评审完成，等待人工确认、未合并）；分支 `feat/p1-05-item-model`。
+- 日期：2026-10-19；状态：review（实现、适用技术验证及 [PR #6](https://github.com/wz901943-cmyk/farm-story/pull/6) 技术评审完成，已获单独合并授权；合并前记录，实际状态见 PR 页面）；分支 `feat/p1-05-item-model`。
 - 基线：PR #5 已合并，main `c621b541ba532d1522caea0f29f1c0953401d9e4`。
 - 用户在助手明确下一项为“P1-05：最小物品、背包与工具数据模型”后回复“开始下一步吧”。本轮实施、适用验证、文档与待审 PR 获授权；新 PR 人工验收和合并不沿用 PR #5 授权。
 
@@ -48,3 +48,9 @@
 用户在提交后回复“下一步吧”，本轮已据此完成 PR #6 技术评审，未发现阻塞问题。原受测源码与构建保持不变，依据哈希及既有证据复核，不将旧测试写成本轮重跑。当前人工验收和单独合并授权仍 pending，不提前实现界面或农业。
 
 依据：[ADR-T0-03](../decisions/ADR-T0-03.md)、[P0](../prototype/P0_V1.0.md)、[T0-05](../decisions/ADR-T0-05.md)、[T0-06](../decisions/ADR-T0-06.md)。核对的官方 API：[Resource](https://docs.godotengine.org/en/4.7/tutorials/scripting/resources.html)、[Dictionary 复制](https://docs.godotengine.org/en/4.7/classes/class_dictionary.html)、[命令行](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html)。
+
+## PR #6 单独合并授权（2026-10-19）
+
+用户在助手明确询问“是否授权合并 PR #6，并在合并后停止”后，本聊天回复“授权合并”。本次仅授权收尾 PR #6；不等同于独立人工体验验收，不扩展为工具界面、农业或其他 PR 授权。
+
+上文原始不合并/待授权描述保留为实施与评审阶段快照；最新授权仅覆盖本 PR，合并后停止。
