@@ -1,6 +1,6 @@
 # P1-04｜正交网格与近距离鼠标选格
 
-- 日期：2026-10-19；状态：review_ready；独立人工体验验收 pending。
+- 日期：2026-10-19；状态：review；PR #5 已提交待审、未合并，独立人工体验验收 pending。
 - 基线：PR #4 已合并，main `959c8a1fdedf2782e0cfe0af8bcd5229abc63590`。
 - 用户在上轮明确下一项为 P1-04 后授权“下一步吧”，范围为本次实现、适用验证与待审 PR；不包含合并或后续玩法。
 - 用户另行选择“采用这组参数（推荐）”：48×48 像素逻辑格；脚底到格子中心的直线距离 ≤96 像素可选；鼠标左键确认。仅本次可调试玩值，不冻结正式配置。
@@ -30,7 +30,7 @@
 - [x] 选格自动化及移动回归。
 - [x] Windows Debug/Release 导出、真实输入、缩放、正常关闭与助手图像复核。
 - [x] 包与受测源码/历史产物保护审计；真实结果和早期失败限制见 [验证](../verification/P1-04_GRID_CHECKS.md)。
-- [ ] 提交待审 PR。
+- [x] 提交 PR #5，待审、未合并。
 - [ ] 用户独立人工体验验收。
 
 依据：[P0](../prototype/P0_V1.0.md)、[ADR-T0-02](../decisions/ADR-T0-02.md)。API 核对：[输入分发](https://docs.godotengine.org/en/4.7/tutorials/inputs/inputevent.html)、[CanvasItem](https://docs.godotengine.org/en/4.7/classes/class_canvasitem.html)、[物理形状查询](https://docs.godotengine.org/en/4.7/classes/class_physicsshapequeryparameters2d.html)；文档不替代实测。
