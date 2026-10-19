@@ -1,0 +1,68 @@
+# P1-02｜最小工程环境与执行范围
+
+- 日期：2026-10-19（Asia/Shanghai）。
+- 原始初始化授权原文：“确认现有文档基线作为后续开发依据，批准 Godot 4.7.2 标准版＋GDScript＋Compatibility，授权按 P1-02 范围实施，包含准备匹配的导出模板。完成验证并提交 PR 后停止，暂不合并。”
+- 本次基线：main `399263229159c2bb8001bd9640856aa760bf6dc5`，PR #2 已合并。
+- 本地真实 Git 工作副本：`D:/farm/farm-story`；分支：`feat/p1-02-bootstrap`。
+- 用户对当前文档基线的确认从本次生效；不倒填 PR #1 的历史独立人工验收或合并前授权记录。
+
+## 已批准的技术选型
+
+| 项目 | 本任务选型 | 范围 |
+|---|---|---|
+| 编辑器 | Godot 4.7.2 stable 标准版（非 .NET） | 完整版本输出须为 4.7.2.stable.official.ed1daf0bf |
+| 语言 | GDScript | 本次原生场景无需脚本，因此没有 .gd 文件 |
+| 渲染器 | Compatibility / gl_compatibility | 不静默改用其他渲染器；当前机器的运行证据不代表最低硬件验证 |
+| 导出 | Windows Desktop / x86_64 | Debug、Release 独立导出；不承诺全部 Windows 版本或其他架构 |
+| 窗口 | 初始 1280×720，可调整，canvas_items 缩放 | 初始化临时设置，不冻结商业分辨率/性能指标 |
+| 测试方法 | 资源导入、启动入口、独立产物窗口与正常关闭、图像复核 | 无业务逻辑时不凑数编写业务测试；人工最终验收仍由用户完成 |
+
+本次明确批准的版本、语言和渲染器由 ADR-T0-01 记录，覆盖 GDD/T0/P1-01 旧快照中的“候选未冻结”表述；GDD/P0 产品范围及其原文件保持不变。
+第三方测试框架、CI、最低硬件、帧率、玩法数值及正式素材仍未冻结。
+
+## 本机工具与模板
+
+为将编辑器配置/缓存与现有安装分开，本任务使用官方标准版的便携副本：
+
+- 编辑器：`D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64.exe`
+- 命令行入口：同目录 `Godot_v4.7.2-stable_win64_console.exe`
+- 同目录空文件 `_sc_` 启用官方 self-contained 模式，编辑器配置与模板位于 `editor_data/`。
+- 对应模板安装位置：`editor_data/export_templates/4.7.2.stable/`。本任务只准备 Windows x86_64 必需模板及匹配文件；不启用其他平台。
+- 官方包与校验文件放在 `D:/farm/.tools/godot-4.7.2/`，不提交 Git。
+- 游戏/编辑器可能访问正常的用户数据目录；本任务不实现游戏存档。便携编辑器模式不保证导出程序使用便携用户数据路径。
+
+来源与校验结果见[验证记录](../verification/P1-02_ENGINEERING_CHECKS.md)。不修改 `D:/godot` 原始可执行文件。
+初次沙箱内导入因用户目录权限报错；正常目录权限下重跑通过。不得仅依据退出码 0 将包含 ERROR 的日志判为 PASS。
+
+## 工程内容
+
+- `project.godot`：主场景、窗口与渲染设置。
+- `scenes/bootstrap/main.tscn`：Control、VBoxContainer 与三个原生 Label；显示开发代号、“工程启动验证”和当前初始化环境。
+- `export_presets.cfg`：Windows Desktop 预设，只导出选中的启动资源；不含本机模板绝对路径或凭据。
+- 无角色、移动、网格、工具、农田、背包、时间经济、存档、NPC、战斗或其他业务系统；无正式美术/音频、插件、Steam 或移动端构建。
+- 构建结果与证据保存在仓库外 `D:/farm/artifacts/P1-02-20261019-01/`，Debug/Release 分开。
+
+## 复现方法
+
+先使用标准版 4.7.2 编辑器，并安装同版本 Windows x86_64 导出模板；可使用 Godot 默认模板目录或上述便携目录。
+以下路径仅为本机实例，可调整到实际克隆位置；保留相同版本、预设名和输出目录结构。
+
+~~~powershell
+$FarmGodotExe = 'D:/farm/.tools/godot-4.7.2/editor/Godot_v4.7.2-stable_win64_console.exe'
+$FarmRepoPath = 'D:/farm/farm-story'
+$FarmOutput = 'D:/farm/artifacts/P1-02-20261019-01'
+& $FarmGodotExe --version
+& $FarmGodotExe --headless --path $FarmRepoPath --import
+& $FarmGodotExe --headless --path $FarmRepoPath --quit-after 120
+& $FarmGodotExe --headless --path $FarmRepoPath --export-debug 'Windows Desktop' "$FarmOutput/debug/FarmStory.exe"
+& $FarmGodotExe --headless --path $FarmRepoPath --export-release 'Windows Desktop' "$FarmOutput/release/FarmStory.exe"
+~~~
+
+输出目录必须预先创建。逐条检查退出码及日志；导出后分别直接运行 Debug/Release 的 exe，检查文字、调整窗口大小、正常关闭并再次启动。
+不得将 headless 结果代替实际图形验证；助手图像复核也不代替用户人工验收。
+
+## 本轮技术评审与停止点
+
+2026-10-19 用户另行明确授权：“帮我评审 PR #3，没有阻塞问题就合并，合并后停止，不开始后续开发。”
+本轮技术评审 PASS：工程/导出配置符合限定范围，已核对原始运行证据、交付物和受测源文件哈希。当前授权只允许在无阻塞问题时合并 PR #3；合并后停止，不开始移动或其他后续原型任务，不合并其他 PR。
+原始“暂不合并”条款保留为历史授权；独立人工体验验收仍未由助手代签。

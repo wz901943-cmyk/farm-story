@@ -14,3 +14,9 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# Export output and private export credentials
+builds/
+dist/
+.godot/export_credentials.cfg
+export_credentials.cfg
