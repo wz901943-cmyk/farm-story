@@ -1,5 +1,7 @@
 # P1-01｜状态同步与工程初始化方案 V0.1
 
+> **历史准备方案｜不代表当前路线或授权。** 工程初始化和旧 P0 分步已形成历史交付；当前设计、架构和制作顺序分别见 [Demo GDD](../gdd/DEMO_V0.1.md)、[架构衔接](../development/DEMO_V0.1_ARCHITECTURE.md) 与 [Demo 路线图](DEMO_V0.1_ROADMAP.md)。旧商业范围与长期系统已被 [DEMO-BASELINE-01](../decisions/DEMO-BASELINE-01.md) 取代。以下历史正文保留。
+
 - 日期：2026-10-19（Asia/Shanghai）
 - 当前任务：状态同步、只读技术核验、工程初始化方案与待审 PR。
 - 状态：技术建议 proposed；独立人工验收 pending；文档技术复核 PASS；已获条件合并授权，实际结果以 PR #2 为准。

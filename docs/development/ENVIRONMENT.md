@@ -1,5 +1,15 @@
 # P1-02｜最小工程环境与执行范围
 
+## 当前文档任务与环境说明（2026-10-20）
+
+本次 DEMO-BASELINE-01 在 `C:/Users/19857/Documents/ChatGPT/农场物语/farm-story` 新克隆，基于 main `4678a28d22d22c6517f8bbbced4f46c892203f93` 创建 `docs/demo-v0-1-baseline`。没有改动另一处旧检出，没有安装工具、导入工程、构建或运行游戏。
+
+产品基线只以 [Demo V0.1](../gdd/DEMO_V0.1.md) 为准；现有选型仍为 Godot 4.7.2 标准版/GDScript/Compatibility，未重新核验本机引擎或硬件。当前架构输入与未决项见 [Demo 架构衔接](DEMO_V0.1_ARCHITECTURE.md)，本轮授权见 [文档任务](../plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md)。
+
+下文路径、分支、原型范围与“当前/本轮”均是历史环境/复现快照，不是本轮实测；旧玩法及路线已被取代，不把旧 PASS 转记为 Demo 测试通过。P1-09/P0 人工验收保持 pending。
+
+## 历史环境、授权与复现快照
+
 - 日期：2026-10-19（Asia/Shanghai）。
 - 原始初始化授权原文：“确认现有文档基线作为后续开发依据，批准 Godot 4.7.2 标准版＋GDScript＋Compatibility，授权按 P1-02 范围实施，包含准备匹配的导出模板。完成验证并提交 PR 后停止，暂不合并。”
 - 本次基线：main `399263229159c2bb8001bd9640856aa760bf6dc5`，PR #2 已合并。

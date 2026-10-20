@@ -1,10 +1,27 @@
 # 决策登记表｜Decision Register
 
+## 当前生效决定（2026-10-20）
+
+用户明确“旧的不要了，以新的为准”。**下文历史 `approved` 仅表示当时批准，不恢复已被替代的旧玩法。** 当前产品优先级和逐项映射见 [DEMO-BASELINE-01](../decisions/DEMO-BASELINE-01.md)。
+
+| 编号/范围 | 当前状态 | 生效边界 |
+|---|---|---|
+| DEMO-BASELINE-01 / Demo V0.1 | approved | [唯一当前设计](../gdd/DEMO_V0.1.md)：一图、四日、两种作物、猪、荷塘、四菜、最小添色、春夏转换和结尾 |
+| 本次文档任务 | approved | 独立分支更新文档/核验并提交待审 PR；不合并、不实现玩法 |
+| GDD V0.7.1 / 第1～7轮总体旧玩法 | superseded | 不作为当前或默认后续计划，保留原文和提交 |
+| PR #11 GDD V0.8 / 八域全量提案 | superseded | 作为当前依据已被取代；远端仍 open/unmerged，本次不修改/关闭/合并 |
+| P0 V1.0 作为完整 Demo 交付范围 | superseded | 仅保留历史交互/交付/验收用途；旧无生长/无存档不限制新 Demo |
+| P1-09/P0 人工验收 | pending | 不补签，不由新设计批准自动通过；未知人工字段 null |
+| 相容技术与治理 | 保持原状态 | 已有引擎/语言/渲染器、近距交互、一致状态、真实证据、素材许可及单独合并要求继续适用 |
+| Demo 架构/路线、精确参数 | proposed / pending | [架构衔接](../development/DEMO_V0.1_ARCHITECTURE.md)、[路线图](../plans/DEMO_V0.1_ROADMAP.md)为建议；实现需单项授权 |
+
+## 历史登记快照与后续授权记录
+
 规则：`approved` 表示用户明确确认；`principle_approved` 为用户原则批准；`conditional_pass` 为有条件通过；`proposed` 为待审建议；`pending` 为待决；`superseded` 为被后续批准决定取代。原始登记已随 P1-00 PR #1 合入 main；本次 P1-01 增补经独立 PR #2 技术复核，已获用户条件合并授权；实际合并状态以该 PR 为准。不以任务执行授权代替技术方案批准。
 
 | 编号/基线 | 状态 | 关键信息 | 文档 |
 |---|---|---|---|
-| GDD 第1～7轮 | approved | 2D手绘、农场经营、NPC家庭、冒险、建设、收藏、两大卖点等；具体数值未定 | [GDD V0.7.1](../gdd/GDD_V0.7.1.md) |
+| GDD 第1～7轮 | superseded（原 approved） | 2D手绘、农场经营、NPC家庭、冒险、建设、收藏、两大卖点等；具体数值未定 | [GDD V0.7.1](../gdd/GDD_V0.7.1.md) |
 | GDD 旧手机首发计划 | superseded | Android+iOS 原首发不再适用 | [PLAT-01](../decisions/PLAT-01.md) |
 | PLAT-01 | approved | Steam Windows 唯一首发；买断/离线；手机以后视销量评估 | [PLAT-01](../decisions/PLAT-01.md) |
 | P0 V1.0 | approved | WASD/Shift、近距鼠标选格、只开垦播种浇水、无生长、无存档 | [P0](../prototype/P0_V1.0.md) |
