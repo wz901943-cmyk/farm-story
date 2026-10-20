@@ -1,5 +1,13 @@
 # P1-09｜HUD与P0完整操作验证
 
+## 当前补记：基础操作整体认可（2026-10-20）
+
+用户针对“移动、工具切换、开垦/播种/浇水、拾取和背包是否整体认可”的选段明确回复“我认可这个，下一步是什么”。据此记录P1-09/P0现有基础操作整体认可：reviewer=本聊天用户，reviewed_at=2026-10-20（日期精度），approval_evidence=该回复及选段，详见 [P0-ACCEPT-01](P0-ACCEPT-01_OVERALL_CONFIRMATION.md)。不从此推导逐项键鼠/缩放/设备结论或新Demo已完成；AT-01～07人工列维持未逐项确认，游戏测试/构建本轮未重跑。
+
+下文为P1-09实施、技术复核及原人工pending快照，历史正文保留；PR #10及PR #12均已实际合并，当前整体认可已由上述新回复确认。旧pending不再否定这项整体认可，也不重复要求同一确认。
+
+## 历史技术验证与证据边界
+
 日期：2026-10-19；基线main f7b7867b6cf38b5218da22db918c45fbba06c73d；分支feat/p1-09-hud-integration。用户“开始下一项吧”授权本轮，见 [任务](../plans/P1-09_HUD_INTEGRATION.md)。证据为仓库外D:/farm/artifacts/P1-09-20261019-01新目录，未覆盖历史输出。
 
 沿用Godot 4.7.2.stable.official.ed1daf0bf标准版/GDScript/Compatibility与Windows x86_64模板，无新增依赖。命令见 [环境](../development/ENVIRONMENT.md) P1-09节。以下均为本轮实际执行；原阶段认可不替代当前用户体验。
