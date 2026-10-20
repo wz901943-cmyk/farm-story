@@ -1,8 +1,16 @@
 # PROJECT_PROGRESS｜农场物语
 
-更新日期：2026-10-20（P1-09 PR #10技术评审与条件合并收尾）
+更新日期：2026-10-20（GDD-COLOR-01乡村添色文档增补）
 
 ## 当前阶段
+
+PR #10已实际合并至main（4678a28d22d22c6517f8bbbced4f46c892203f93），上一停止点已完成。用户现授权GDD-COLOR-01：将本聊天已确认的乡村添色方向加入GDD，更新相关索引/进度与文档核验，提交独立待审PR后停止。P1-09试玩与P0整体验收仍pending；不实现添色、存档或其他玩法，不自动合并新PR。
+
+本轮分支docs/gdd-color-01-v0-8；[GDD V0.8](docs/gdd/GDD_V0.8.md)为当前分支待审文本，[任务](docs/plans/GDD-COLOR-01_DESIGN_UPDATE.md)和[文档核验](docs/verification/GDD-COLOR-01_DOCUMENT_CHECKS.md)记录范围与真实结果。本轮已从用户分享记录补齐规则原文及来源索引，院落料理冲突按当前用户决定解决；其余具体活动/奖励实现、家庭汇总和存档方案仍待落实，其他旧玩法未自动取消。
+
+[PR #11](https://github.com/wz901943-cmyk/farm-story/pull/11)已提交，open/unmerged。初次8项文档与194个链接检查为上一轮记录；本轮按新来源继续补充同一PR，范围为10项Markdown。游戏代码、P0和旧GDD不变；最新核验见下方来源补齐记录和文档核验。文本人工验收与本PR合并仍pending。
+
+## P1-09实施与合并前记录（历史）
 
 [PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。P1-08总体试玩认可保留，不推断逐项或P0整体验收。
 
@@ -42,3 +50,11 @@
 本轮未重新导入、导出Windows构建或执行原生窗口键鼠测试；历史双PCK契约、144项原生输入及6次正常关闭按产物哈希关联2026-10-19证据，另复核初始与拾取重试两张历史截图。CI未配置，远端checks/statuses为0项，不记作CI PASS。原失败记录和限制保持。
 
 以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。
+
+## 本轮来源补齐与开发前置
+
+用户已明确本轮“先不要开发，先完善GDD”，并说明尚未完成P0整体试玩；本轮仅文档补全，不开始功能任务。
+
+用户要求按[分享记录](https://chatgpt.com/share/6ad6deb5-e508-83ee-90f4-989a57d61a8d)中的规则开发。HTTP200读取并提取可见记录；八域、16条转换、奖励/视觉/里程碑ID、字段语义、计分/去重、提示与联动现有可追溯原文，详见[状态规则](docs/gdd/COLOR_RULES_V0.1.md)和[来源索引](docs/references/COLOR_SOURCE_20261020.md)。当前用户已解决院落淡彩料理入口冲突。25/75及计分是原型参数，JSON示例不是正式存档技术批准。
+
+本次继续PR #11做文档补全，未编写功能。P0整体人工验收仍pending；首次稻作/制茶体验的可达入口、有效活动/奖励清单、固定核心家庭与汇总算法、跨日及安全存档方案仍是切片前置，不能用源文“现有WorldState”宣称本仓库已实现。工程下一项须收尾P0验收并形成可实施的最小切片/存档方案，再验证完整链路。
