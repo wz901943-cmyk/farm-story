@@ -21,6 +21,8 @@ PR #10 已实际合并，main 起点 `4678a28d22d22c6517f8bbbced4f46c892203f93`�
 
 PR #11 仍未合并；其八域旧提案不是当前基线。本次 DEMO-BASELINE-01 只更新文档并提交独立分支待审 PR，不开始玩法实现、不合并任何 PR。旧原型不会因为文档更新自动变成新 Demo。
 
+PR #12文档整理与助手技术复核PASS，未发现纯文档合入的技术阻塞，进入正式待审整理；合并仍待单独授权，P1-09/P0整体人工试玩仍pending。所有本机工作在D盘继续，本次不开始新玩法。
+
 沿用现有 Godot 4.7.2 标准版＋GDScript＋Compatibility。发行方向的相容决定见 [PLAT-01](docs/decisions/PLAT-01.md)；当前 Windows 本地 Demo 不要求 Steam 集成。
 
 ## 当前文档入口

@@ -7,6 +7,7 @@
 - 用户明确“旧的不要了，以新的为准”。产品范围以 [Demo V0.1](docs/gdd/DEMO_V0.1.md) 和 [DEMO-BASELINE-01 替代决定](docs/decisions/DEMO-BASELINE-01.md) 为准；旧 GDD 的深度生活/战斗/多地图等已被取代，不是默认后续开发计划。
 - 开工先读本文件、[项目当前进度](PROJECT_PROGRESS.md)、当前任务、Demo GDD、适用 ADR、[架构衔接](docs/development/DEMO_V0.1_ARCHITECTURE.md) 与 [Demo 路线](docs/plans/DEMO_V0.1_ROADMAP.md)。旧 GDD/P0 仅按历史用途阅读，不得恢复旧玩法。
 - 当前任务：[DEMO-BASELINE-01 文档更新](docs/plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md)。只更新文档/索引/范围与相关核验，独立分支提交待审 PR 后停止；不实现玩法、不修改工程输入、不合并任何 PR。
+- 本轮技术收尾：用户“好，收尾一下吧”后，复核PR #12文档/范围/检查/未决项并整理为正式待审；技术复核不代替独立人工验收。合并仍待用户单独明确授权；P1-09/P0试玩仍pending，本轮不开发、不合并PR #12或其他PR。
 - 远端核验：PR #10 已合并至 main `4678a28d22d22c6517f8bbbced4f46c892203f93`；PR #11 仍 open/unmerged。新分支基于 main，不把 PR #11 全量八域提案带入 Demo，也不自动关闭或合并它。
 - P1-09 试玩、P0 整体人工验收仍 pending，未知 reviewer/reviewed_at/approval_evidence 保持 null。Demo 设计更新不代替这些验收；后续须用户明确处理并单独授权具体实施。
 - 下文历史任务、旧 GDD/P0 范围和旧“当前”描述均为留存记录；当前范围与停止点以本节及项目进度为准。独立分支、真实证据、素材许可与单独合并授权规则继续有效。
