@@ -1,47 +1,46 @@
-# 农场物语 · Farm Story（暂定开发代号）
+# 农场物语 · Farm Story
 
-面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
+以江南临河院落为舞台的 Godot Windows PC 乡村生活 Demo。通过种田、养猪、采集、烹饪与出售，让黑白线稿逐渐恢复色彩；春分到夏至，共四游戏日，目标约 40 分钟。
 
-> 当前状态：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已实际合并，拾取/堆叠进入main。P1-09 HUD占位与集成验证完成，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)技术评审通过，用户已单独授权审核后合并，实际状态见PR；P1-09试玩及P0整体人工验收仍pending。见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)和[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
+> **当前唯一产品基线：[Demo V0.1](docs/gdd/DEMO_V0.1.md)。** 用户已明确“旧的不要了，以新的为准”；旧深度生活/奇幻战斗/大村多地图等方案已被取代，不是默认后续计划。历史文件与提交仅供追溯，见 [替代决定](docs/decisions/DEMO-BASELINE-01.md)。
 
-## 已确认的发行方向
-- 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
-- 后续：macOS/Linux 不属于首发承诺；Android/iOS 仅在 Steam 销售表现满意后评估移植可能，不承诺推出。
-- 当前工程选型：**Godot 4.7.2 标准版＋GDScript＋Compatibility**，由用户在 P1-02 明确批准。
+## Demo 范围
 
-## 玩法定位
-深度农业、动物与宠物、四季天气、自由网格建设、装修、NPC动态生活与家庭、自由选择小镇修复、钓鱼采集、加工贸易、矿洞Boss战斗、分支剧情和丰富收藏。核心特色是「经营与奇幻秘密交织」「有生命力的小镇」。首发商业规模目标约4–5个高密度主要区域，具体内容量未冻结。
+- 同一张紧凑连续院落地图：房屋、院内竹床或躺椅休息点、韭菜/胡萝卜菜地、一个猪圈、河边荷塘、烹饪区、出售点；荠菜就近采集。
+- 4 日：春分两日、夏至两日；在院内休息点睡觉推进日期并保存，无需进屋。竹床/躺椅二选一，造型与位置待定。养猪做基础喂食/成长，猪肉可收集时显示提醒，走近点击猪即可收集，猪保留；不杀猪、不需要屠户。
+- 恰好四菜：春饼、荠菜鲜肉馄饨、凉拌藕片、银耳莲子羹；缺少的非核心原料由初始库存或商贩提供，不强制一天一道。
+- 做菜进入固定第一人称料理台，面前是菜板、食材与工具，用鼠标拖放、切配、组合和搅拌；四菜复用简化动作，操作宽容，无倒计时、评分或复杂火候。后续先做一道菜的小样验证手感。
+- 乡村添色：只有一份院落进度，菜地/灶台院角/荷塘为三组视觉重点；劳动留下局部颜色，首次有效活动贡献加生活里程碑推动线稿→淡彩→完整色彩（0–24/25–74/75–100）。恢复永久、换季换色板，基础经营始终可用；四日结束以菜地→灶台→荷塘的短镜头及初始黑白对照展示成果。
+- 基础交互/背包、作物生长收获、采集、料理/出售、简单养猪、任务/对话/日历、存读档、基础 UI/音频。
 
-## 权威文档导航
-- [完整设计 GDD V0.7.1](docs/gdd/GDD_V0.7.1.md)
-- [PLAT-01 平台决定](docs/decisions/PLAT-01.md)
-- [P0 V1.0 操作原型需求](docs/prototype/P0_V1.0.md)
-- [T0-GATE-01 条件通过](docs/gates/T0-GATE-01.md)
-- [ADR 技术决策](docs/decisions/)
-- [决策登记](docs/registers/DECISION_REGISTER.md)
-- [未决问题](docs/registers/OPEN_QUESTIONS.md)
-- [执行规范](AGENTS.md)
-- [项目进度](PROJECT_PROGRESS.md)
-- [工程初始化方案 V0.1（历史准备）](docs/plans/P1-01_ENGINEERING_PREPARATION.md)
-- [开发环境与复现方法](docs/development/ENVIRONMENT.md)
-- [P1-02 工程验证](docs/verification/P1-02_ENGINEERING_CHECKS.md)
-- [P1-03 移动与碰撞任务](docs/plans/P1-03_MOVEMENT_PROTOTYPE.md)
-- [P1-03 验证](docs/verification/P1-03_MOVEMENT_CHECKS.md)
-- [P1-04 选格任务](docs/plans/P1-04_GRID_SELECTION.md)
-- [P1-04 验证](docs/verification/P1-04_GRID_CHECKS.md)
-- [P1-05 物品/库存数据模型](docs/plans/P1-05_ITEM_MODEL.md)
-- [P1-05 验证](docs/verification/P1-05_ITEM_MODEL_CHECKS.md)
-- [本次文档核验](docs/verification/P1-01_DOCUMENT_CHECKS.md)
-- [素材授权登记](docs/assets/ASSET_LICENSE_REGISTER.md)
+不做全 24 节气、大村多地图、额外作物/动物/食谱、完整丝绸生产、复杂钓鱼/人际关系、繁殖/疾病或全量色域；其他旧玩法同样不自动回到计划。
 
-## 仓库协作
-- main 为稳定分支；正式变更使用独立分支及 PR。
-- 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
-- 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
-- P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅按2026-10-20用户单独授权收尾PR #10，技术审核无阻塞后合并并停止；P1-09试玩和P0整体验收仍pending，不启动乡村添色或其他后续系统。
+## 当前工程和授权状态
 
-所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
+PR #10 已实际合并，main 起点 `4678a28d22d22c6517f8bbbced4f46c892203f93`。仓库已有移动/选格、工具库存、开垦/播种/浇水、拾取和 HUD 原型，**尚未实现四日 Demo**；P1-09 试玩/P0 整体人工验收仍 pending。
+
+PR #11 仍未合并；其八域旧提案不是当前基线。本次 DEMO-BASELINE-01 只更新文档并提交独立分支待审 PR，不开始玩法实现、不合并任何 PR。旧原型不会因为文档更新自动变成新 Demo。
+
+PR #12文档整理与助手技术复核PASS，未发现纯文档合入的技术阻塞，进入正式待审整理；合并仍待单独授权，P1-09/P0整体人工试玩仍pending。所有本机工作在D盘继续，本次不开始新玩法。
+
+沿用现有 Godot 4.7.2 标准版＋GDScript＋Compatibility。发行方向的相容决定见 [PLAT-01](docs/decisions/PLAT-01.md)；当前 Windows 本地 Demo 不要求 Steam 集成。
+
+## 当前文档入口
+
+- [Demo V0.1：权威设计、四菜与四日流程、未来验收](docs/gdd/DEMO_V0.1.md)
+- [DEMO-BASELINE-01：替代与保留清单](docs/decisions/DEMO-BASELINE-01.md)
+- [当前项目进度与停止点](PROJECT_PROGRESS.md)
+- [制作顺序：未授权实施的里程碑建议](docs/plans/DEMO_V0.1_ROADMAP.md)
+- [架构衔接与待评审参数](docs/development/DEMO_V0.1_ARCHITECTURE.md)
+- [本次文档任务](docs/plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md) / [真实核验](docs/verification/DEMO-BASELINE-01_DOCUMENT_CHECKS.md)
+- [决策登记](docs/registers/DECISION_REGISTER.md) / [未决问题](docs/registers/OPEN_QUESTIONS.md)
+- [执行约定](AGENTS.md) / [适用 ADR](docs/decisions/) / [素材许可](docs/assets/ASSET_LICENSE_REGISTER.md)
+
+## 历史材料入口
+
+[GDD V0.7.1（已取代）](docs/gdd/GDD_V0.7.1.md)、[P0 V1.0（历史操作原型）](docs/prototype/P0_V1.0.md)、[旧工程准备方案](docs/plans/P1-01_ENGINEERING_PREPARATION.md)、[历史环境与复现](docs/development/ENVIRONMENT.md)、[P1-09 验证/P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md) 保留历史事实，不能作为新 Demo 的当前产品范围或测试结论。
+
+下文只说明现有历史原型如何操作；没有生长、收获、存档或新 Demo 体验。所有历史“当前/本轮/合并前”文字按对应时间理解，最新状态以上文和 PROJECT_PROGRESS 为准。
 
 ## 试玩移动原型
 

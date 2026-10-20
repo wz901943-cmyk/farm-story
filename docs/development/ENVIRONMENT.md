@@ -1,5 +1,25 @@
 # P1-02｜最小工程环境与执行范围
 
+## 当前本机存储约定与迁移（2026-10-20）
+
+用户明确“以后文档啥的都放在d盘啊，我c盘空间小”。当前活动工程/项目文档统一为 `D:/farm/farm-story`，分支 `docs/demo-v0-1-baseline`；核验辅助 `D:/farm/work`，构建/日志/证据 `D:/farm/artifacts`，过程文档/素材草稿 `D:/farm/设计`。以后按这些位置工作。
+
+迁移前D盘原仓库干净，旧分支 `docs/gdd-color-01-v0-8` 的 `35b430da628eae953685702457b8a0de7efb1f8b` 保留；已切到与C盘最新副本相同的 `e78ad06bb57351f5eef25f04307b52bee6382b80`。99项受版本管理文件在相同提交与Git文本规范化后内容一致；既有D盘文件的换行差异保留，不为迁移重写工程输入。
+
+C盘本轮检出的233个文件（含Git元数据）完整备份到 `D:/farm/review/c-drive-demo-migration-20261020/farm-story-from-c`，逐文件SHA-256/长度匹配后移除原副本；四项本轮核验脚本/收据经哈希核对迁至 `D:/farm/work`。迁移明细 `D:/farm/work/demo-storage-migration-20261020.json`。C盘原有食谱DOCX、spring_recipes等其他任务文件不在本次范围内，保留未动。
+
+首次本地Git传输被沙箱拦截，在获准的外部执行中完成；初次工作区字节比较发现旧D检出的换行差异，随后通过相同提交与干净Git工作区验证语义内容，并另外保留原C副本的完整字节备份。没有游戏导入/构建/运行，不改main或合并PR；本次后续仅同步本机存储文档。
+
+## Demo文档任务初始检出（迁移前快照，2026-10-20）
+
+本次 DEMO-BASELINE-01 在 `C:/Users/19857/Documents/ChatGPT/农场物语/farm-story` 新克隆，基于 main `4678a28d22d22c6517f8bbbced4f46c892203f93` 创建 `docs/demo-v0-1-baseline`。没有改动另一处旧检出，没有安装工具、导入工程、构建或运行游戏。
+
+产品基线只以 [Demo V0.1](../gdd/DEMO_V0.1.md) 为准；现有选型仍为 Godot 4.7.2 标准版/GDScript/Compatibility，未重新核验本机引擎或硬件。当前架构输入与未决项见 [Demo 架构衔接](DEMO_V0.1_ARCHITECTURE.md)，本轮授权见 [文档任务](../plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md)。
+
+下文路径、分支、原型范围与“当前/本轮”均是历史环境/复现快照，不是本轮实测；旧玩法及路线已被取代，不把旧 PASS 转记为 Demo 测试通过。P1-09/P0 人工验收保持 pending。
+
+## 历史环境、授权与复现快照
+
 - 日期：2026-10-19（Asia/Shanghai）。
 - 原始初始化授权原文：“确认现有文档基线作为后续开发依据，批准 Godot 4.7.2 标准版＋GDScript＋Compatibility，授权按 P1-02 范围实施，包含准备匹配的导出模板。完成验证并提交 PR 后停止，暂不合并。”
 - 本次基线：main `399263229159c2bb8001bd9640856aa760bf6dc5`，PR #2 已合并。
