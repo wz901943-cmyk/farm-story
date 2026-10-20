@@ -15,7 +15,9 @@
 | GDD V0.7.1 / 第1～7轮总体旧玩法 | superseded | 不作为当前或默认后续计划，保留原文和提交 |
 | PR #11 GDD V0.8 / 八域全量提案 | superseded | 作为当前依据已被取代；远端仍 open/unmerged，本次不修改/关闭/合并 |
 | P0 V1.0 作为完整 Demo 交付范围 | superseded | 仅保留历史交互/交付/验收用途；旧无生长/无存档不限制新 Demo |
-| P1-09/P0 人工验收 | pending | 不补签，不由新设计批准自动通过；未知人工字段 null |
+| P1-09/P0现有基础操作整体认可 | approved | 用户针对移动/工具切换/开垦播种浇水/拾取/背包选段回复“我认可这个，下一步是什么”；reviewer=本聊天用户，reviewed_at=2026-10-20（日期精度）；见 [确认记录](../verification/P0-ACCEPT-01_OVERALL_CONFIRMATION.md)，不代签逐项测试 |
+| PR #12合并 | approved / merged | 用户“合并吧”单独授权，main为060cd66；历史合并停止点已完成，不延伸至新PR或玩法 |
+| P0-ACCEPT-01 | approved（确认留痕） | 记录本次真实整体认可并同步文档；不批准新参数、编码或本次记录PR合并 |
 | 相容技术与治理 | 保持原状态 | 已有引擎/语言/渲染器、近距交互、一致状态、真实证据、素材许可及单独合并要求继续适用 |
 | Demo 架构/路线、精确参数 | proposed / pending | [架构衔接](../development/DEMO_V0.1_ARCHITECTURE.md)、[路线图](../plans/DEMO_V0.1_ROADMAP.md)为建议；实现需单项授权 |
 
