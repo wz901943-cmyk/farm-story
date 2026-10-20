@@ -1,12 +1,12 @@
 # PROJECT_PROGRESS｜农场物语
 
-更新日期：2026-10-19（P1-09 P0 HUD与集成验证）
+更新日期：2026-10-20（P1-09 PR #10技术评审与条件合并收尾）
 
 ## 当前阶段
 
 [PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。P1-08总体试玩认可保留，不推断逐项或P0整体验收。
 
-用户随后“开始下一项吧”，当前 **P1-09已补齐HUD占位、完成适用集成验证，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)已提交且未合并；本次用户体验、新PR合并及P0整体人工验收均pending**。分支feat/p1-09-hud-integration，见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)与[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。本轮在待审阶段停止。
+用户随后“开始下一项吧”，当前 **P1-09已补齐HUD占位、完成适用集成验证，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)技术评审PASS，用户已单独授权审核后合并；合并前记录，实际状态见PR。P1-09用户体验与P0整体人工验收仍pending**。分支feat/p1-09-hud-integration，见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)与[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。本轮在待审阶段停止。
 
 ## 本轮范围
 
@@ -24,10 +24,21 @@
 - [x] 两ZIP各5文件，55项受测输入、12项交付物及776份历史证据/7份TXT保护审计完成；真实边界见验证和收据。
 - [x] P0 AT-01～AT-07技术证据映射完成，本轮人工确认列均pending。
 - [x] PR #10已提交，open/unmerged；15项变更、93文件树与173个相对链接核对通过。
-- [ ] 本轮用户体验认可、新PR单独合并授权及P0整体人工验收。
+- [x] 用户已在2026-10-20单独授权技术审核无阻塞后合并PR #10并停止。
+- [ ] P1-09用户体验认可及P0整体人工验收。
 
 本轮实际执行未观察到失败。既有P1-04未确证根因、P1-05漏依赖/无效入口、P1-06/07首轮错误、P1-08层级/颜色测量失败均保留，不改写历史。
 
 ## 后续
 
 先试玩/评审P1-09，按单独授权收尾本PR；P0整体人工验收另据用户明确结论记录，不能自动将多次阶段反馈拼成最终批准。核心经营循环等后续范围在P0验收后另审，不在本轮启动。
+
+## PR #10 技术评审与单独合并授权（2026-10-20）
+
+用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
+
+技术评审PASS，未发现本任务范围内的技术合并阻塞。复核15项变更、55项受测输入、12项交付物、两个ZIP、78项范围外基线文件、776份历史证据及7份原始TXT；哈希和文档相对链接检查通过。本轮重新运行物品58/快捷栏49/农田模型53/农业场景30/拾取模型38/旧拾取场景25/选格38/移动35项，均PASS、退出0；另在实际hud.tscn复用同一25项流程通过，不计为新增独立规则。
+
+本轮未重新导入、导出Windows构建或执行原生窗口键鼠测试；历史双PCK契约、144项原生输入及6次正常关闭按产物哈希关联2026-10-19证据，另复核初始与拾取重试两张历史截图。CI未配置，远端checks/statuses为0项，不记作CI PASS。原失败记录和限制保持。
+
+以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。

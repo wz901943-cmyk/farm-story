@@ -257,3 +257,9 @@ $FarmOutput = 'D:/farm/artifacts/P1-09-20261019-01'
 ~~~
 
 末条是同版本编辑器加载PCK运行包外入口，Release同理；标准独立exe不支持--script覆盖，不以该方式虚报通过。独立程序另行验证真实键鼠、缩放与正常关闭。本轮只提交待审PR，人工体验、新PR合并与P0整体人工验收pending；具体状态见 [验证](../verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
+
+## PR #10 技术评审与单独合并授权（2026-10-20）
+
+用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
+
+以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。

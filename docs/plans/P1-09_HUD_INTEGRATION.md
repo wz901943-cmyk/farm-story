@@ -26,3 +26,9 @@ P0已允许日期、金币、体力占位显示；本轮使用“—”表示尚
 不做完整背包/拖放/丢弃/扩容、动态掉落、生长/收获、正式时间经济体力、存档、NPC/战斗、Steam、CI或正式素材。适用验证和待审PR完成后停止，用户另行试玩；本次体验和新PR合并各自pending，不开始P0之后的经营循环。
 
 依据：[P0](../prototype/P0_V1.0.md)、[GDD](../gdd/GDD_V0.7.1.md)、[PLAT-01](../decisions/PLAT-01.md)、[T0-02](../decisions/ADR-T0-02.md)、[T0-05](../decisions/ADR-T0-05.md)、[T0-06](../decisions/ADR-T0-06.md)。真实结果与验收映射见 [验证](../verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
+
+## PR #10 技术评审与单独合并授权（2026-10-20）
+
+用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
+
+以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。

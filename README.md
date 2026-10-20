@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已实际合并，拾取/堆叠进入main。P1-09 HUD占位与集成验证完成，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)待审且未合并；本次用户体验、新PR合并及P0整体人工验收pending。见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)和[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
+> 当前状态：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已实际合并，拾取/堆叠进入main。P1-09 HUD占位与集成验证完成，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)技术评审通过，用户已单独授权审核后合并，实际状态见PR；P1-09试玩及P0整体人工验收仍pending。见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)和[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -39,7 +39,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅执行P1-09 HUD与集成验证、待审PR，完成后停止；本轮体验/合并及P0整体验收pending，不沿用PR #9授权，不启动后续经营、生长/收获/存档/Steam/CI。
+- 当前仅按2026-10-20用户单独授权收尾PR #10，技术审核无阻塞后合并并停止；P1-09试玩和P0整体验收仍pending，不启动乡村添色或其他后续系统。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
@@ -79,3 +79,9 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 右上日期、金币、体力的“—”表示尚未启用，不代表可花费资源或时间进度。底部显示当前库存与选中槽位；三堆5/380/5粒及背包满重试步骤沿用上一节。没有新增操作规则、生长、收获或存档，重启恢复原始测试内容。
 
 - [P1-09 HUD任务](docs/plans/P1-09_HUD_INTEGRATION.md) / [验证及P0 AT-01～AT-07映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)
+
+## PR #10 技术评审与单独合并授权（2026-10-20）
+
+用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
+
+以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。

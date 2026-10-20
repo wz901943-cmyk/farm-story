@@ -128,3 +128,9 @@ PR #8 已按用户单独授权普通合并，main 114760758774690c260155f4eeff7e
 PR #9已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。用户随后“开始下一项吧”，本轮按P0剩余PC HUD/输入反馈与集成验证推进 [P1-09](../plans/P1-09_HUD_INTEGRATION.md)，分支feat/p1-09-hud-integration。补日期/金币/体力占位并整理提示、验证完整操作流程；使用“—”表示未启用，不设置虚构资源数值，不新增时间/经济/体力系统或玩法参数。
 
 本轮只授权该任务、适用验证、文档、独立构建及待审PR，完成后停止。本次用户体验、新PR合并和P0整体人工验收均pending，不沿用PR #9授权，不启动核心经营循环、生长、收获、存档或其他系统。
+
+## PR #10 技术评审与单独合并授权（2026-10-20）
+
+用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
+
+以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。
