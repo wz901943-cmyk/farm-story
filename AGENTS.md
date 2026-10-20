@@ -2,6 +2,8 @@
 
 ## 当前唯一产品基线与本轮授权（2026-10-20）
 
+- 本机存储约定：用户明确要求以后项目文件放D盘。活动工程与项目文档统一位于 `D:/farm/farm-story`，核验辅助在 `D:/farm/work`，构建/日志/证据在 `D:/farm/artifacts`，过程文档与素材草稿在 `D:/farm/设计`；不再在C盘创建本项目的新工作副本或输出。当前Demo分支已从C盘副本迁入此处，旧添色分支历史保留。
+
 - 用户明确“旧的不要了，以新的为准”。产品范围以 [Demo V0.1](docs/gdd/DEMO_V0.1.md) 和 [DEMO-BASELINE-01 替代决定](docs/decisions/DEMO-BASELINE-01.md) 为准；旧 GDD 的深度生活/战斗/多地图等已被取代，不是默认后续开发计划。
 - 开工先读本文件、[项目当前进度](PROJECT_PROGRESS.md)、当前任务、Demo GDD、适用 ADR、[架构衔接](docs/development/DEMO_V0.1_ARCHITECTURE.md) 与 [Demo 路线](docs/plans/DEMO_V0.1_ROADMAP.md)。旧 GDD/P0 仅按历史用途阅读，不得恢复旧玩法。
 - 当前任务：[DEMO-BASELINE-01 文档更新](docs/plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md)。只更新文档/索引/范围与相关核验，独立分支提交待审 PR 后停止；不实现玩法、不修改工程输入、不合并任何 PR。
