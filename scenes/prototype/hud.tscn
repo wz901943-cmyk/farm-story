@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prototype/pickup.tscn" id="1_base"]
+
+[node name="HudPrototype" instance=ExtResource("1_base")]
+
+[node name="Title" parent="HUD" index="1"]
+offset_top = 28.0
+offset_right = 640.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 24
+text = "Farm Story  /  P0 操作原型"
+
+[node name="Instructions" parent="HUD" index="2"]
+offset_top = 60.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 18
+text = "WASD / Shift 移动与奔跑  ·  1–6 / 点击切换  ·  左键近距用工具  ·  E 拾取"
+
+[node name="SelectionStatus" parent="HUD" index="4"]
+offset_top = 85.0
+offset_bottom = 109.0
+theme_override_font_sizes/font_size = 16
+
+[node name="PickupStatus" parent="HUD" index="6"]
+offset_left = 64.0
+offset_top = 110.0
+offset_bottom = 136.0
+autowrap_mode = 0
+
+[node name="StatusSummary" type="Label" parent="HUD"]
+offset_left = 760.0
+offset_top = 30.0
+offset_right = 1200.0
+offset_bottom = 58.0
+mouse_filter = 0
+tooltip_text = "日期、金币和体力在本原型中尚未启用。"
+theme_override_colors/font_color = Color(0.88, 0.90, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+text = "日期 —    金币 —    体力 —"
