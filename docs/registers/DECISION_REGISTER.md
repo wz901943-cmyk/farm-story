@@ -134,3 +134,13 @@ PR #9已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45f
 用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
 
 以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。
+
+## 乡村添色方向与文档增补（2026-10-20）
+
+| 编号 | 状态 | 本次可确认范围 | 边界 |
+|---|---|---|---|
+| COLOR-01玩法方向 | approved | 用户明确确认八大色域、三阶段、色彩值与里程碑共同转换、一致防重复和最小测试田链路 | 仅方向；完整原表尚未核对入库 |
+| GDD-COLOR-01执行范围 | approved | 用户明确授权加入GDD；版本化文档、相关索引/进度/核验与待审PR | 不包含游戏实现、P0人工验收或本PR合并 |
+| GDD V0.8文本 | proposed | 按本聊天可追溯方向形成的增补文本，供用户审阅 | 未自签文本验收，不补造阈值、奖励或ID |
+
+见[GDD V0.8](../gdd/GDD_V0.8.md)、[文档任务](../plans/GDD-COLOR-01_DESIGN_UPDATE.md)和[未决问题](OPEN_QUESTIONS.md)。V0.7.1原文件保留，其他旧玩法如需替换须另行明确。

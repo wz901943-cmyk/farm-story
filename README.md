@@ -2,7 +2,7 @@
 
 面向 **Steam Windows** 首发的原创 2D 俯视斜角、简笔画人物 + 手绘环境的农场经营/生活模拟/轻奇幻冒险游戏。
 
-> 当前状态：[PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已实际合并，拾取/堆叠进入main。P1-09 HUD占位与集成验证完成，[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)技术评审通过，用户已单独授权审核后合并，实际状态见PR；P1-09试玩及P0整体人工验收仍pending。见 [任务](docs/plans/P1-09_HUD_INTEGRATION.md)和[验证及P0映射](docs/verification/P1-09_HUD_INTEGRATION_CHECKS.md)。
+> 当前状态：PR #10已实际合并至main（4678a28d22d22c6517f8bbbced4f46c892203f93），上一停止点已完成。用户现授权GDD-COLOR-01：将本聊天已确认的乡村添色方向加入GDD，更新相关索引/进度与文档核验，提交独立待审PR后停止。P1-09试玩与P0整体验收仍pending；不实现添色、存档或其他玩法，不自动合并新PR。
 
 ## 已确认的发行方向
 - 首发：Steam · **Windows**，买断制、单机离线、英语和简体中文。
@@ -13,7 +13,8 @@
 深度农业、动物与宠物、四季天气、自由网格建设、装修、NPC动态生活与家庭、自由选择小镇修复、钓鱼采集、加工贸易、矿洞Boss战斗、分支剧情和丰富收藏。核心特色是「经营与奇幻秘密交织」「有生命力的小镇」。首发商业规模目标约4–5个高密度主要区域，具体内容量未冻结。
 
 ## 权威文档导航
-- [完整设计 GDD V0.7.1](docs/gdd/GDD_V0.7.1.md)
+- [当前分支 GDD V0.8：乡村添色增补（待审文本）](docs/gdd/GDD_V0.8.md)
+- [历史设计 GDD V0.7.1](docs/gdd/GDD_V0.7.1.md)
 - [PLAT-01 平台决定](docs/decisions/PLAT-01.md)
 - [P0 V1.0 操作原型需求](docs/prototype/P0_V1.0.md)
 - [T0-GATE-01 条件通过](docs/gates/T0-GATE-01.md)
@@ -39,7 +40,7 @@
 - 每次任务先阅读 AGENTS.md、PROJECT_PROGRESS.md、适用 GDD/P0/ADR。
 - 所有检查必须报告真实执行结果；人工验收与 PR 合并需要单独明确授权。
 - P1-00 PR #1 已合并是仓库事实，不自动补足人工验收或历史授权记录。
-- 当前仅按2026-10-20用户单独授权收尾PR #10，技术审核无阻塞后合并并停止；P1-09试玩和P0整体验收仍pending，不启动乡村添色或其他后续系统。
+- 当前仅执行[GDD-COLOR-01文档任务](docs/plans/GDD-COLOR-01_DESIGN_UPDATE.md)，完成待审PR后停止；P0人工验收及新PR合并仍pending，不启动功能实现。
 
 所有未定参数按 pending 管理，文档中示例和建议不自动升级为最终产品决定。
 
@@ -85,3 +86,7 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
 
 以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。
+
+## 乡村添色方向
+
+八大色域按线稿、淡彩、浓彩三阶段成长；色彩值与对应里程碑共同决定转换，奖励、视觉和存档状态一致且防重复。先验证自家院落与稻田最小测试田的“活动→进度→里程碑→显色→睡觉存档→重新加载”。本轮只更新设计，完整原表仍需核对，其他旧玩法的替换未在本次决定。详见[GDD V0.8第18节](docs/gdd/GDD_V0.8.md#18-乡村添色色域成长与世界反馈)。

@@ -1,8 +1,14 @@
 # PROJECT_PROGRESS｜农场物语
 
-更新日期：2026-10-20（P1-09 PR #10技术评审与条件合并收尾）
+更新日期：2026-10-20（GDD-COLOR-01乡村添色文档增补）
 
 ## 当前阶段
+
+PR #10已实际合并至main（4678a28d22d22c6517f8bbbced4f46c892203f93），上一停止点已完成。用户现授权GDD-COLOR-01：将本聊天已确认的乡村添色方向加入GDD，更新相关索引/进度与文档核验，提交独立待审PR后停止。P1-09试玩与P0整体验收仍pending；不实现添色、存档或其他玩法，不自动合并新PR。
+
+本轮分支docs/gdd-color-01-v0-8；[GDD V0.8](docs/gdd/GDD_V0.8.md)为当前分支待审文本，[任务](docs/plans/GDD-COLOR-01_DESIGN_UPDATE.md)和[文档核验](docs/verification/GDD-COLOR-01_DOCUMENT_CHECKS.md)记录范围与真实结果。完整原表待核对，其他旧玩法未取消。
+
+## P1-09实施与合并前记录（历史）
 
 [PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。P1-08总体试玩认可保留，不推断逐项或P0整体验收。
 
