@@ -8,6 +8,8 @@ PR #10已实际合并至main（4678a28d22d22c6517f8bbbced4f46c892203f93），上
 
 本轮分支docs/gdd-color-01-v0-8；[GDD V0.8](docs/gdd/GDD_V0.8.md)为当前分支待审文本，[任务](docs/plans/GDD-COLOR-01_DESIGN_UPDATE.md)和[文档核验](docs/verification/GDD-COLOR-01_DOCUMENT_CHECKS.md)记录范围与真实结果。完整原表待核对，其他旧玩法未取消。
 
+[PR #11](https://github.com/wz901943-cmyk/farm-story/pull/11)已提交，open/unmerged。本轮文档检查、8项范围、194个相对链接/2个新锚点、88项范围外文件及7份原始TXT保护检查通过；无游戏代码变更，未运行游戏测试或构建。完成待审停止点，文本人工验收和本PR合并仍pending。
+
 ## P1-09实施与合并前记录（历史）
 
 [PR #9](https://github.com/wz901943-cmyk/farm-story/pull/9)已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45fbba06c73d，上一停止点已完成。P1-08总体试玩认可保留，不推断逐项或P0整体验收。

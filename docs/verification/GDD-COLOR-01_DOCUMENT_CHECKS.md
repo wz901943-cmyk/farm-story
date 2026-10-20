@@ -26,3 +26,7 @@
 | 本版文本人工验收/新PR合并 | pending / pending | reviewer=null，reviewed_at=null，approval_evidence=null |
 
 检查输出和提交/远端收据保存到上述仓库外目录，不覆盖历史证据。PR提交成功后记录实际编号和HEAD，不预写提交或合并成功。
+
+## 实际提交与停止点
+
+[PR #11](https://github.com/wz901943-cmyk/farm-story/pull/11)已提交，open/unmerged。初始提交0242685dd254fb419dff7a41d1d65e3d865b175c；随后仅补进度与本节的实际PR链接。最终HEAD、远端main/base、8项文件范围与96文件树对应关系由仓库外提交收据记录。完成待审PR后停止，不执行合并，不将文本方向入文当作人工体验或功能完成。
