@@ -19,7 +19,7 @@
 
 PR #12已按用户单独授权合并，当前基线main `060cd66ba7d55ee19dadc749cc87793af90aa795`。仓库已有移动/选格、工具库存、开垦/播种/浇水、拾取和 HUD 原型，**尚未实现四日 Demo**。用户已针对上述基础操作明确整体认可，见 [P0确认记录](docs/verification/P0-ACCEPT-01_OVERALL_CONFIRMATION.md)；不自动补签逐项测试或新Demo验收。
 
-PR #11仍未合并，其八域旧提案不是当前基线。当前P0-ACCEPT-01只记录整体认可并同步文档，不开始玩法实现、不合并新PR。下一步是一天经营闭环的方案准备与参数评审。
+PR #11仍未合并，其八域旧提案不是当前基线。P0认可记录已提交PR #13（Draft/open/unmerged）；当前DEMO-LOOP-01已整理 [一天经营闭环实施方案](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)，三条阶段起点为浇水过夜成熟、院内手动睡觉换日、睡觉保存/读取。具体规则和技术方案待审，不开始编码或合并；方案分支从PR #13头创建，待审PR暂以认可记录分支为目标。
 
 PR #12文档技术复核PASS及合并事实保留；本轮用户整体认可独立记录，不倒填历史逐项人工清单。所有本机工作在D盘继续，生长/睡觉/存读档等新功能仍待具体方案与实施授权。
 
@@ -30,6 +30,7 @@ PR #12文档技术复核PASS及合并事实保留；本轮用户整体认可独�
 - [Demo V0.1：权威设计、四菜与四日流程、未来验收](docs/gdd/DEMO_V0.1.md)
 - [DEMO-BASELINE-01：替代与保留清单](docs/decisions/DEMO-BASELINE-01.md)
 - [当前项目进度与停止点](PROJECT_PROGRESS.md)
+- [一天经营闭环实施方案（待审）](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md) / [本次文档核验](docs/verification/DEMO-LOOP-01_DOCUMENT_CHECKS.md)
 - [制作顺序：未授权实施的里程碑建议](docs/plans/DEMO_V0.1_ROADMAP.md)
 - [架构衔接与待评审参数](docs/development/DEMO_V0.1_ARCHITECTURE.md)
 - [本次文档任务](docs/plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md) / [真实核验](docs/verification/DEMO-BASELINE-01_DOCUMENT_CHECKS.md)

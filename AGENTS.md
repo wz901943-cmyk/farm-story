@@ -6,10 +6,11 @@
 
 - 用户明确“旧的不要了，以新的为准”。产品范围以 [Demo V0.1](docs/gdd/DEMO_V0.1.md) 和 [DEMO-BASELINE-01 替代决定](docs/decisions/DEMO-BASELINE-01.md) 为准；旧 GDD 的深度生活/战斗/多地图等已被取代，不是默认后续开发计划。
 - 开工先读本文件、[项目当前进度](PROJECT_PROGRESS.md)、当前任务、Demo GDD、适用 ADR、[架构衔接](docs/development/DEMO_V0.1_ARCHITECTURE.md) 与 [Demo 路线](docs/plans/DEMO_V0.1_ROADMAP.md)。旧 GDD/P0 仅按历史用途阅读，不得恢复旧玩法。
-- 当前任务：P0-ACCEPT-01，记录用户对现有操作原型的整体认可并同步进度/登记/路线，见 [确认记录](docs/verification/P0-ACCEPT-01_OVERALL_CONFIRMATION.md)。独立文档分支，不修改工程输入、不合并、不开始玩法实现。
+- 当前任务：DEMO-LOOP-01，用户在一天经营闭环方案准备说明后回复“好，下一步吧”；仅准备 [实施方案](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)、同步文档/核验与Draft PR，不修改工程输入、不合并、不开始玩法实现。P0-ACCEPT-01确认留痕已提交PR #13，仍Draft/open/unmerged。
 - PR #12已由用户“合并吧”单独授权并普通合并至main `060cd66ba7d55ee19dadc749cc87793af90aa795`，合并后停止点已执行；PR #11仍未合并，旧八域提案不再是当前依据，不恢复或合并它。
 - 用户针对“移动、工具切换、开垦/播种/浇水、拾取和背包是否整体认可”的选段明确回复“我认可这个，下一步是什么”。据此记录P1-09/P0现有基础操作整体认可为approved，reviewer=本聊天用户、reviewed_at=2026-10-20（日期精度）、approval_evidence=该回复及所指选段；不再将这项整体认可列为待确认，不代签AT-01～07逐项操作/缩放/硬件结果。
-- 下一步为最小一天经营闭环的实施方案准备：生长/收获、院内睡觉换日、保存读取。成熟时间、日结算与存档方案仍待评审；整体认可不自动批准新参数、编码或后续PR合并。
+- 本次以“两作物浇水后过一夜成熟、手动睡觉换日、睡觉保存后读取继续”为阶段可调起点；收获输入/产量/再种、初始配给、两槽JSON/备份等具体建议见方案，仍proposed，不把任务继续回复改写为永久参数冻结或编码授权。三条起点不重复询问。
+- 分支 `docs/demo-loop-01-plan` 从PR #13头 `e289683fefe2c0bfd435b614ae247981dd6d3d11` 创建，Draft PR暂以 `docs/p0-overall-acceptance` 为base；PR #13若合并需重新核对main/差异再调整目标，不自行合并依赖。当前停止点为方案与文档待审PR。
 - 下文历史任务、旧 GDD/P0 范围和旧“当前”描述均为留存记录；当前范围与停止点以本节及项目进度为准。独立分支、真实证据、素材许可与单独合并授权规则继续有效。
 
 ## 历史执行约定与任务记录
