@@ -37,7 +37,7 @@ func _draw() -> void:
 	draw_rect(Rect2(112, 64, 1296, 560), Color("a5b596"))
 	draw_rect(Rules.GATHERING, Color("bfcaad"))
 	# 主路、门外岸路及侧门接路。色块只区分地面，均可正常走动。
-	for road in [Rect2(696, 240, 120, 528), Rect2(112, 432, 1088, 72), Rect2(1104, 264, 432, 96), Rect2(112, 696, 1424, 72), Rect2(1424, 0, 112, 768)]:
+	for road in [Rect2(696, 240, 120, 528), Rules.SERVING_LANE, Rect2(112, 432, 1088, 72), Rect2(1104, 264, 432, 96), Rect2(112, 696, 1424, 72), Rect2(1424, 0, 112, 768)]:
 		draw_rect(road, Color("c5c9af"))
 	for y in range(260, 768, 32):
 		draw_line(Vector2(704, y), Vector2(808, y), Color("b3bca0"), 1)
@@ -66,7 +66,7 @@ func _draw() -> void:
 	draw_rect(Rect2(340, 246, 22, 49), Color("e1d9b6"))
 	_text(Vector2(326, 226), "竹床 · 近处点击休息", 17)
 	draw_rect(Rect2(Rules.ORIGIN, Vector2(Rules.DIMENSIONS) * Rules.CELL_SIZE), Color("a89570"))
-	_text(Vector2(816, 254), "菜地 · 韭菜 / 胡萝卜", 18)
+	_text(Rules.ORIGIN + Vector2(0, -10), "菜地 · 韭菜 / 胡萝卜", 18)
 	_text(Vector2(1025, 128), "灶台 · 占位", 17)
 	_text(Vector2(1236, 138), "猪圈 · 占位", 17)
 	_text(Vector2(174, 163), "鸡圈 · 预留", 17)

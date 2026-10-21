@@ -135,6 +135,21 @@ func _routes() -> void:
 				break
 		_check("physical_walk_reaches_"+id, reached and room.player.position.distance_to(target) < 1)
 		routes.append({"name":id, "physics_ticks":ticks, "simulated_seconds":ticks / 60.0, "reached":reached})
+	# 灶台出发到小聚区：沿田北侧横道、主路及竹床南侧走，不踏入菜地。
+	room.player.position = Rules.APPROACHES.kitchen
+	await _frames()
+	var serving_ticks := 0
+	var serving_clear := true
+	for target in [Vector2(1080, 264), Vector2(768, 264), Vector2(768, 348), Vector2(288, 348), Rules.APPROACHES.gathering]:
+		serving_ticks += await _walk(target)
+		serving_clear = serving_clear and room.player.position.distance_to(target) < 1
+	routes.append({"name":"kitchen_to_gathering_lane", "physics_ticks":serving_ticks, "simulated_seconds":serving_ticks / 60.0, "reached":serving_clear})
+	_check("kitchen_to_gathering_lane_physically_walked", serving_clear)
+	# 新南缘走道从荷塘西侧横穿到主路，不以农田本身可穿行掩盖窄路。
+	room.player.position = Vector2(1152, 600)
+	await _frames()
+	await _walk(Vector2(768, 600))
+	_check("farm_south_lane_physically_walked", room.player.position.distance_to(Vector2(768, 600)) < 1)
 	# 已公开的远端参考折线：用角色连续走，不把坐标长度当物理实走。
 	room.player.position = Vector2(144, 264)
 	await _frames()

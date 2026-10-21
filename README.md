@@ -2,9 +2,11 @@
 
 ## 当前可试玩：院落占位地图（2026-10-21）
 
+最新动线修订：菜地下移半格，屋前及田南侧各留一格通道；可从灶台经田北侧走向小聚区，旧地图存档继续可读。见[修订核验](docs/verification/DEMO-MAP-01_LANE_REVISION.md)。
+
 当前入口为scenes/demo/courtyard_graybox.tscn：1728×864可调院落、6×6菜地、两处门洞、院内荷塘、景观桥/可站码头及固定HUD跟随镜头，接回原韭菜/胡萝卜两日闭环。货郎/村民/灶台/猪鸡/荠菜与荷塘功能只占位，金币/体力仍“—”；夏作/六菜/招待/交易/添色尚未实现。
 
-本机交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v2，优先release/Launch-FarmStory.cmd；存档独立于旧两日包，默认D:/farm/userdata/demo-map-01。只在睡觉保存，Day 2未保存收获重启回到早晨。接口/隔离见[状态与输入](docs/development/DEMO-MAP-01_STATE_AND_INPUT.md)，真实验证/失败/限制见[实施核验](docs/verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)。新地图待用户实走与实现PR评审，未合并，不沿用旧两日认可。以下文档准备/旧入口/开发起点为对应历史快照。
+本机交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v3，优先release/Launch-FarmStory.cmd；存档独立于旧两日包，默认D:/farm/userdata/demo-map-01。只在睡觉保存，Day 2未保存收获重启回到早晨。接口/隔离见[状态与输入](docs/development/DEMO-MAP-01_STATE_AND_INPUT.md)，真实验证/失败/限制见[实施核验](docs/verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)。新地图待用户实走与实现PR评审，未合并，不沿用旧两日认可。以下文档准备/旧入口/开发起点为对应历史快照。
 
 2026-10-21经营补充：[DEMO-HOST-01](docs/decisions/DEMO-HOST-01.md)确认院落招待赚饭钱、物料/动物饲料再投入及每日院门口货郎统一买卖窗口。普通小聚不再仅限Day 4；参数、可选升级具体规格和牲畜购买准入仍待审，本轮只有设计文档，游戏未改。
 

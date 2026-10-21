@@ -1,5 +1,12 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 最新修订：田地下移，留出灶台到小聚动线（2026-10-21）
+
+用户提出田地稍往下挪，为灶台到树下小聚留路。本次仅田地下移24像素（半格）：原点(816,264)→(816,288)，6×6/48像素格保持；主屋南缘到田北缘、田南缘到南墙均留48像素，荷塘西侧仍留96像素。增加屋前可见横道，农田标签随规则原点定位；料理/招待仍只占位。
+
+地图模型89项、实际场景60项通过；新增送餐路线/田南侧实走检查，调整前地图存档隔离副本加载/新位置收获通过。Debug/Release重新导出、独立EXE各两次共4次图形运行，28项操作检查通过；最新本机交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v3。本次是地图动线修订，不表示新地图整体试玩通过；PR #18保持Draft且不自动合并，不启动添色/料理/经营等下一系统。 详见[修订核验](docs/verification/DEMO-MAP-01_LANE_REVISION.md)；下文delivery-v2及旧坐标/旧状态为此前快照。
+
+
 ## 当前阶段：占位院落技术交付完成，待用户实走与实现PR评审（2026-10-21）
 
 用户在助手说明可实走地图/碰撞镜头/原两日玩法/Windows包与待审PR范围后明确“进行下一步吧”。PR #17已单独授权普通合并863bf54，本分支feat/demo-map-01从该main建立，以当前1728×864/6×6候选布局为可调实现起点；范围见[地图方案](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)。本次实施证据D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01。新规则demo_map_01/独立D盘存储，不自动迁入旧档；旧场景/用户档/交付保护。实际新主入口、碰撞/镜头/HUD与原两日闭环已实现；89项地图模型、58项界面/物理/路线及原525项适用回归通过，最终Windows包/保护核验见[实施记录](docs/verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)。交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v2，最终逐项结果以该记录与artifact_manifest_v3.json为准；新地图用户试玩未执行，reviewer/reviewed_at/approval_evidence均null。货郎/采集/猪鸡/料理/小聚只占位，不实现后续系统。交付待审实现PR后停止，未授权其合并。

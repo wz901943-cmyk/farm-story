@@ -6,7 +6,7 @@ const Legacy = preload("res://scripts/demo/loop_rules.gd")
 const ID := "demo_map_01"
 const MAP := &"courtyard"
 const SIZE := Vector2(1728, 864)
-const ORIGIN := Vector2(816, 264)
+const ORIGIN := Vector2(816, 288)
 const DIMENSIONS := Vector2i(6, 6)
 const CELL_SIZE := 48
 const DISTANCE := 96.0
@@ -24,6 +24,8 @@ const CAMERA_BIAS := Vector2(192, -80)
 const DOCK := Rect2(1488, 672, 192, 48)
 const HERBS := Rect2(144, 504, 96, 48)
 const GATHERING := Rect2(144, 312, 336, 168)
+# 菜地向下移半格，屋前留48像素横向通道，菜地下缘到南墙仍留48像素。
+const SERVING_LANE := Rect2(456, 240, 648, 48)
 
 # 门洞是矩形之间的真实缺口；码头从水域中扣除，不放不可见水墙。
 const SOLIDS := {

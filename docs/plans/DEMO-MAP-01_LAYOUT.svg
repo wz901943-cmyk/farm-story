@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120">
 <rect width="100%" height="100%" fill="#fbfaf7"/>
 <text x="70" y="30" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#27382e">农场物语 · 参考布局修订方案</text>
-<text x="70" y="85" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">V3 / 荠菜移至院内左下 · 其余院落布局保持</text>
+<text x="70" y="85" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">V4 / 菜地下移半格 · 留出灶台至小聚区通道</text>
 <text x="70" y="126" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#5b6b60">1728 × 864 世界像素 / 约 2.28 屏 / 院子适当加深；坐标与尺寸仍待审</text>
 <rect x="70.0" y="190.0" width="1296.0" height="648.0" fill="#eceee3" stroke="#657166" stroke-width="2"/>
 <rect x="154.0" y="238.0" width="972.0" height="420.0" fill="#eee9d9" stroke="#b8b7a9" stroke-width="1"/>
@@ -16,12 +16,14 @@
 <polyline points="1312.0,208.0 1312.0,748.0" fill="none" stroke="#8cbac5" stroke-width="1"/>
 <rect x="574.0" y="370.0" width="108.0" height="396.0" fill="#dcd9c8" stroke="#dcd9c8" stroke-width="1"/>
 <rect x="970.0" y="388.0" width="252.0" height="72.0" fill="#dcd9c8" stroke="#dcd9c8" stroke-width="1"/>
+<rect x="412.0" y="370.0" width="486.0" height="36.0" fill="#dcd9c8"/>
 <rect x="178.0" y="424.0" width="252.0" height="126.0" fill="#dbe5cc" stroke="#9dad91" stroke-width="1"/>
 <circle cx="250.0" cy="433.0" r="60.0" fill="#aec69a"/>
 <rect x="232.0" y="442.0" width="36.0" height="36.0" fill="#a49372" stroke="#657166" stroke-width="2"/>
 <rect x="322.0" y="478.0" width="54.0" height="36.0" fill="#c7c9bc" stroke="#657166" stroke-width="2"/>
 <rect x="430.0" y="244.0" width="324.0" height="126.0" fill="#c6c3ba" stroke="#657166" stroke-width="2"/>
 <rect x="322.0" y="370.0" width="90.0" height="48.0" fill="#d3c78c" stroke="#657166" stroke-width="2"/>
+<g transform="translate(0,18)">
 <rect x="682.0" y="388.0" width="216.0" height="216.0" fill="#c4d3ad" stroke="#657166" stroke-width="2"/>
 <polyline points="718.0,388.0 718.0,604.0" fill="none" stroke="#84996e" stroke-width="1"/>
 <polyline points="682.0,424.0 898.0,424.0" fill="none" stroke="#84996e" stroke-width="1"/>
@@ -33,6 +35,7 @@
 <polyline points="682.0,532.0 898.0,532.0" fill="none" stroke="#84996e" stroke-width="1"/>
 <polyline points="862.0,388.0 862.0,604.0" fill="none" stroke="#84996e" stroke-width="1"/>
 <polyline points="682.0,568.0 898.0,568.0" fill="none" stroke="#84996e" stroke-width="1"/>
+</g>
 <rect x="826.0" y="244.0" width="108.0" height="72.0" fill="#ddbea1" stroke="#657166" stroke-width="2"/>
 <rect x="970.0" y="244.0" width="144.0" height="90.0" fill="#cfb3a5" stroke="#657166" stroke-width="2"/>
 <rect x="178.0" y="262.0" width="144.0" height="90.0" fill="#d8cdb1" stroke="#657166" stroke-width="2"/>
@@ -62,7 +65,7 @@
 <rect x="1126.0" y="460.0" width="12.0" height="198.0" fill="#646d65" stroke="#4f5950" stroke-width="1"/>
 <text x="508.0" y="280.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#27382e">主屋 · 不入室</text>
 <text x="323.5" y="383.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#27382e">竹床</text>
-<text x="704.5" y="480.25" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">菜地 6 × 6</text>
+<text x="704.5" y="498.25" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">菜地 6 × 6</text>
 <text x="837.25" y="265.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">灶台</text>
 <text x="999.25" y="271.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">猪圈</text>
 <text x="758.5" y="683.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">收购箱</text>
@@ -87,7 +90,7 @@
 <polyline points="178.0,388.0 178.0,532.0 646.0,532.0 646.0,748.0 1186.0,748.0 1186.0,370.0" fill="none" stroke="#b35340" stroke-width="3" stroke-dasharray="8 6"/>
 <polyline points="310.0,262.0 1270.0,262.0 1270.0,646.0 310.0,646.0 310.0,262.0" fill="none" stroke="#2a7c84" stroke-width="3" stroke-dasharray="8 6"/>
 <text x="70" y="880" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#27382e">深灰实线：低院墙；前门192像素、右侧门96像素；围墙在门洞处断开。</text>
-<text x="70" y="924" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#8f493b">青框：候选首屏；红线：参考动线2328像素，理论步行约12.9秒，尚未实走。</text>
+<text x="70" y="924" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#8f493b">青框：候选首屏；红线：远端参考动线；灶台到小聚走田北侧与竹床南侧。</text>
 <text x="70" y="968" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#27382e">小桥为景观，码头为小型站立平台；鸡圈只预留位置，不设饲料或产蛋参数。</text>
-<text x="70" y="1012" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#56685b">这是原布局方案修订，不是新概念美术；正式场景、碰撞、镜头与实走均未实施。</text>
+<text x="70" y="1012" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#56685b">占位院落修订：屋前通道48像素，田南侧通道48像素；设施功能与正式美术待制作。</text>
 </svg>

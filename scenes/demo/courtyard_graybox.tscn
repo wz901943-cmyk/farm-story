@@ -33,7 +33,7 @@ position_smoothing_enabled = false
 [node name="GridSelection" type="Node2D" parent="."]
 z_index = -1
 script = ExtResource("3_grid")
-grid_origin = Vector2(816, 264)
+grid_origin = Vector2(816, 288)
 grid_dimensions = Vector2i(6, 6)
 pointer_screen_rect = Rect2(0, 112, 1280, 512)
 

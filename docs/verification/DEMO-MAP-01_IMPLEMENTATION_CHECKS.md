@@ -1,5 +1,8 @@
 # DEMO-MAP-01｜占位院落实施与技术核验
 
+2026-10-21追加田地动线修订已完成针对性核验，最新试玩包为delivery-v3；见[修订核验](DEMO-MAP-01_LANE_REVISION.md)与lane-revision/manifest.json。下文build-02/delivery-v2/源码绑定及失败记录保留为初版历史，不表示修订包重跑了所有历史检查。
+
+
 - 日期：2026-10-21（Asia/Shanghai）；基线main863bf543157ee003ff26b31f8f791dc839f291cb，分支feat/demo-map-01。
 - 用户在已说明地图/碰撞镜头/原两日闭环/Windows包与待审PR范围后明确“进行下一步吧”。按[当前布局](../plans/DEMO-MAP-01_LAYOUT_PLAN.md)作为可调实现起点，不倒填永久参数冻结或逐项人工审阅。PR #17已单独授权合并，本实现PR未获合并批准。
 - 全部新产物在D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01；辅助在D:/farm/work，同轮helpers目录保留来源。实际接口见[状态与输入](../development/DEMO-MAP-01_STATE_AND_INPUT.md)。
