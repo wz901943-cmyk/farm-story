@@ -1,5 +1,6 @@
 extends RefCounted
-## One synchronous transfer between ground state and the shared inventory.
+## 管理地面物品与背包的整堆转移，不绘制画面或读取按键。
+## world_id 区分每一堆，item_id 区分物品种类；已用 world_id 保留以防重复注册。
 
 signal changed(map_id: StringName, world_id: StringName)
 
@@ -24,6 +25,7 @@ func configure(inventory: RefCounted, radius: float) -> StringName:
 	return &""
 
 
+# 地面堆可超过单槽上限，入包时由背包分配到多个槽。
 func register_item(world_id: StringName, map_id: StringName, item_id: StringName, quantity: int, world_position: Vector2) -> StringName:
 	if _busy:
 		return &"busy"
@@ -59,7 +61,7 @@ func nearest(map_id: StringName, feet: Vector2) -> Dictionary:
 		return {}
 	var closest: Dictionary = {}
 	var best := _radius
-	# Equal distances keep registration order, including an exact-radius target.
+	# 只找同地图、范围内最近一堆；等距保留先注册目标，距离边界也允许。
 	for item in _items.values():
 		if item.map_id != map_id:
 			continue
@@ -87,7 +89,7 @@ func _pickup(map_id: StringName, feet: Vector2) -> Dictionary:
 		return _result(false, &"no_nearby")
 	if _inventory.begin_batch() != &"":
 		return _result(false, &"inventory_busy")
-	# try_add is all-or-nothing. No callback/await occurs before both writes.
+	# 整堆入包成功才删地面记录，更新两边后才通知；失败留地。
 	var added: Dictionary = _inventory.try_add(target.item_id, target.quantity)
 	if not added.ok:
 		_inventory.end_batch()
@@ -101,3 +103,52 @@ func _pickup(map_id: StringName, feet: Vector2) -> Dictionary:
 
 func _result(ok: bool, reason: StringName) -> Dictionary:
 	return {"ok":ok, "reason":reason}
+
+
+func export_state() -> Dictionary:
+	var items: Array = []
+	for item in _items.values():
+		items.append({"world_id":String(item.world_id), "map_id":String(item.map_id),
+			"item_id":String(item.item_id), "quantity":item.quantity, "position":[item.position.x,item.position.y]})
+	var used: Array = []
+	for world_id in _used_ids:
+		used.append(String(world_id))
+	return {"items":items, "used_ids":used}
+
+
+# 剩余物品和已用 ID 一起恢复；已拾取堆不能因读档重新注册。
+func restore_state(state: Dictionary, map_id: StringName) -> StringName:
+	if _inventory == null or _busy or not state.has_all(["items", "used_ids"]):
+		return &"invalid_pickup_state"
+	if not state.items is Array or not state.used_ids is Array or state.items.size() > 64 or state.used_ids.size() > 256:
+		return &"invalid_pickup_state"
+	var used: Dictionary = {}
+	var items: Dictionary = {}
+	for world_id in state.used_ids:
+		if not world_id is String or world_id.is_empty() or world_id.length() > 80 or used.has(world_id):
+			return &"invalid_pickup_state"
+		used[StringName(world_id)] = true
+	for row in state.items:
+		if not row is Dictionary or not row.has_all(["world_id", "map_id", "item_id", "quantity", "position"]):
+			return &"invalid_pickup_state"
+		if not row.world_id is String or not row.map_id is String or row.map_id != String(map_id) or not row.item_id is String:
+			return &"invalid_pickup_state"
+		if not used.has(StringName(row.world_id)) or items.has(StringName(row.world_id)) or _inventory.get_definition(row.item_id).is_empty():
+			return &"invalid_pickup_state"
+		if not _integer(row.quantity) or row.quantity <= 0 or row.quantity > 1000000:
+			return &"invalid_pickup_state"
+		if not row.position is Array or row.position.size() != 2 or not _number(row.position[0]) or not _number(row.position[1]):
+			return &"invalid_pickup_state"
+		items[StringName(row.world_id)] = {"world_id":StringName(row.world_id), "map_id":map_id,
+			"item_id":StringName(row.item_id), "quantity":int(row.quantity), "position":Vector2(row.position[0],row.position[1])}
+	_items = items
+	_used_ids = used
+	return &""
+
+
+func _integer(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and absf(float(value)) < 2147483647
+
+
+func _number(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value))

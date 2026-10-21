@@ -1,6 +1,8 @@
 # Demo V0.1｜架构衔接与实施边界
 
-日期：2026-10-20；产品依据：[Demo GDD](../gdd/DEMO_V0.1.md)；状态：实施拆分建议 `proposed`，**没有创建新模块或批准永久字段/格式**。
+更新：2026-10-21；产品依据：[Demo GDD](../gdd/DEMO_V0.1.md)；状态：首个两日切片已授权实现，其余总体拆分仍为建议，未冻结永久字段/格式。
+
+最新两日切片：用户已审阅方案并明确授权开发。当前 `feat/demo-loop-01` 基于main e786a49，新增 `scripts/demo/loop_rules/world/store/controller/tiles` 与 `scenes/demo/daily_loop.tscn`，复用Inventory/FarmModel/PickupModel并补足值快照校验；世界日结算先持久提交再发布，UI恢复失败暂停并重新读取。当前JSON schema 1仅用于本切片两个槽，详见 [实际状态/保存接口](DEMO-LOOP-01_STATE_AND_SAVE.md)及 [实现核验](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)。下文“未实施/未批准格式/无新模块”为此前准备快照，不再描述本切片；其余系统职责仍是后续建议，不能扩张本次授权。
 
 当前首个切片已细化为 [DEMO-LOOP-01实施方案](../plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)：两作物浇水过夜成熟、手动睡觉换日、睡觉保存/读取为阶段可调起点；收获与候选世界一致提交、两槽JSON/备份及故障恢复是待审建议，尚无实现。方案仅开放Day 1→Day 2，不代替下述最终四日架构；完整时钟、夏至与结尾恢复点仍后审。本次基于e289683只读核对模型，既有工程输入与main060cd66相同；下文4678a28为此前读取快照。
 

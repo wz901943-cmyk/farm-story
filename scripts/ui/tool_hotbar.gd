@@ -1,5 +1,6 @@
 extends PanelContainer
-## A view of the inventory's slots; selection and quantities live in the model.
+## 快捷栏表现层：按钮/数字键选择同一库存，数量和选中状态不另存一份。
+## 库存发 changed 后统一刷新，反映播种、收获和读档后的真实数据。
 
 const Inventory = preload("res://scripts/model/inventory.gd")
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	_selected = _style(Color(0.28, 0.28, 0.16), Color(0.98, 0.82, 0.36))
 
 
+# 断开旧库存、重建按钮，再监听新库存；睡觉/读档替换模型也走此入口。
 func bind_inventory(model: RefCounted) -> StringName:
 	if not model is Inventory or model.capacity() <= 0 or model.capacity() != slot_actions.size():
 		return &"invalid_inventory"
@@ -54,10 +56,12 @@ func show_configuration_error() -> void:
 	set_process_unhandled_key_input(false)
 
 
+# 只请求模型选槽，不在界面扣物品或执行工具动作。
 func _choose(index: int) -> void:
 	_inventory.select_slot(index)
 
 
+# 数字键与按钮共用 _choose，忽略按住连发和组合键。
 func _unhandled_key_input(event: InputEvent) -> void:
 	if _inventory == null or not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -70,6 +74,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			return
 
 
+# 每次从模型读取数量/选中索引，再更新文字和高亮，避免两份数据失步。
 func _refresh() -> void:
 	var selection: Dictionary = _inventory.get_selection()
 	var selected_index: int = selection.slot_index

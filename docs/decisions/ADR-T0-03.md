@@ -1,5 +1,9 @@
 # ADR-T0-03｜物品、背包及农业状态数据模型
 
+## DEMO-LOOP-01两日切片补记（2026-10-21）
+
+用户审阅并授权 [两日方案](../plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)后，当前复用Inventory/FarmModel/PickupModel并新增严格值快照导出/恢复。FarmModel只在显式配置两作物规则时启用growth与成熟优先收获；原P0默认地块形状/操作保留。收获先整笔检查入包能力，成功后作物与库存同步更新，通知期间重入拒绝；batch仍仅合并通知，不变成通用回滚。睡觉整体候选、发布和文件提交由LoopWorld/LoopStore负责。具体切片参数/实现已获本次确认，不更改下述历史原则状态或扩大到其他农业；[实际接口](../development/DEMO-LOOP-01_STATE_AND_SAVE.md)和 [新验证](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)独立记录，人工试玩pending。
+
 - 日期：2026-10-19
 - 状态：用户原则批准
 - 依赖：GDD V0.7.1、PLAT-01、P0 V1.0、ADR-T0-01/02

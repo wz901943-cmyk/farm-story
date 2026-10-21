@@ -1,5 +1,6 @@
 extends Node2D
-## Movement-only test room. Rectangles are placeholder obstacles, not farm tiles.
+## 最早的移动测试房间：这里只显示状态，实际移动在 player.gd。
+## 场景矩形是碰撞障碍占位，不是农田地块。
 
 @onready var player: CharacterBody2D = $Player
 @onready var status: Label = $HUD/Status

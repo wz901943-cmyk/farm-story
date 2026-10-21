@@ -2,10 +2,13 @@
 config_version=5
 
 [application]
-config/name="Farm Story - P1-09"
-run/main_scene="res://scenes/prototype/hud.tscn"
+config/name="Farm Story - Daily Loop"
+run/main_scene="res://scenes/demo/daily_loop.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="0.0.8-p1-09"
+config/version="0.1.0-loop-01"
+
+[debug]
+file_logging/enable_file_logging=false
 
 [display]
 window/size/viewport_width=1280

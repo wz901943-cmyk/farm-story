@@ -1,5 +1,6 @@
 extends Resource
-## Static authoring data. Zero/empty values are deliberately invalid, not gameplay defaults.
+## .tres 物品静态定义，不记录玩家持有数量；@export 字段可在编辑器检查器中填。
+## 空 ID/零上限用于暴露漏配，不是游戏默认值。
 
 @export var item_id: StringName = &""
 @export var display_name: String = ""
@@ -8,6 +9,7 @@ extends Resource
 @export var tool_action: StringName = &""
 
 
+# 返回配置错误原因；空字符串表示通过，工具还必须指定对应动作。
 func validation_error() -> StringName:
 	if not _valid_id(item_id):
 		return &"invalid_item_id"
@@ -24,6 +26,7 @@ func validation_error() -> StringName:
 	return &""
 
 
+# 复制成纯数据，供目录固定本次运行的物品规则。
 func snapshot() -> Dictionary:
 	return {"item_id": item_id, "display_name": display_name, "kind": kind,
 		"max_stack": max_stack, "tool_action": tool_action}

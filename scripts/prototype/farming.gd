@@ -1,5 +1,6 @@
 extends Node
-## Adapts the existing valid-cell confirmation to authoritative farm operations.
+## 历史农业原型的连接脚本：选格信号 → FarmModel → 中文操作反馈。
+## 当前 Demo 由 loop_controller/loop_world 接管连接，本脚本供旧场景保留使用。
 
 const FarmModel = preload("res://scripts/model/farm_model.gd")
 const FEEDBACK := {
@@ -29,7 +30,7 @@ func _ready() -> void:
 	if error != &"":
 		_fail(error)
 		return
-	# The inherited grid snapshots static collisions in its first physics tick.
+	# 等选格节点缓存障碍，再把同样的地图/距离规则交给农业模型。
 	await get_tree().physics_frame
 	await get_tree().process_frame
 	var blocked: Array[Vector2i] = []
@@ -45,6 +46,7 @@ func _ready() -> void:
 	grid.last_feedback = "先选工具，再点击近处格子"
 
 
+# 调用统一模型，不在此重复农业规则；失败原因转为操作提示。
 func _on_confirmed(cell: Vector2i) -> void:
 	if not ready_for_actions:
 		grid.last_feedback = "农田正在准备"
