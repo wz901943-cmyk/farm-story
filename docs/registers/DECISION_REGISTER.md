@@ -1,5 +1,18 @@
 # 决策登记表｜Decision Register
 
+## 当前补记（2026-10-21）
+
+| 编号/范围 | 当前状态 | 依据与效力 |
+|---|---|---|
+| DEMO-LOOP-01整体体验 | approved_by_user | 用户“我试玩后觉得可以，下一步是什么”；日期2026-10-21、reviewer=本聊天用户；原[确认](../verification/DEMO-LOOP-01_OVERALL_CONFIRMATION.md)保留，不代签逐项或修订包精确构建/设备 |
+| 竹床边角修复 | implemented / 技术验证已记录 | 用户“修正一下吧”授权，修复现已随PR #15入main；[核验](../verification/DEMO-LOOP-01_BED_SLEEP_FIX.md)为既有证据，本轮未重跑 |
+| PR #15合并 | approved / merged | 用户“可以，合并了吧下一步是什么”单独授权，普通Merge至90dc87d；收据D:/farm/artifacts/PR15-merge-20261021-01/merge_receipt.json，本轮核对远端main；不延伸为新PR合并授权 |
+| DEMO-COLOR-01方案准备 | approved（文档任务） | 用户就“先形成可审阅方案、确认后再开发”回复“好，你开始吧”；仅[方案](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)/同步文档/文档核验/Draft PR后停止 |
+| DEMO-COLOR-01具体规则/格式 | proposed | 六类贡献共24、收获里程碑、灰白/局部显色、候选农事与schema 2/独立D盘新目录；未获用户具体确认，不覆盖GDD料理前置与25/75门槛 |
+| DEMO-COLOR-01实施/新体验/本次PR合并 | pending | 本方案审阅reviewer/reviewed_at/approval_evidence均null；不开始编码或代签体验，不自动合并 |
+
+下文原表保留历史状态；两日整体认可、修复及PR #15合并事实以上表为准。
+
 ## 当前生效决定（2026-10-20）
 
 用户明确“旧的不要了，以新的为准”。**下文历史 `approved` 仅表示当时批准，不恢复已被替代的旧玩法。** 当前产品优先级和逐项映射见 [DEMO-BASELINE-01](../decisions/DEMO-BASELINE-01.md)。

@@ -1,5 +1,7 @@
 # Demo V0.1｜架构衔接与实施边界
 
+2026-10-21当前补记：PR #15已普通合并至main `90dc87d`，两日闭环/竹床边角修复已入库且原整体试玩认可有效。当前DEMO-COLOR-01仅[文档方案准备](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)，不改现有模块、格式或运行目录。只读核对发现：LoopWorld的capture/from_snapshot/_publish无添色字段，LoopStore固定schema 1，LoopTiles继承已着色的旧绘制；因此添色候选/原子发布/新版本解码/灰白基底必须在获实施授权后同时衔接，不能直接将UI重绘信号作为计分来源。建议schema 2/独立D盘目录、候选农事及局部记录仍proposed；自然两日不越过料理前置。现有实际格式仍以[两日状态与保存](DEMO-LOOP-01_STATE_AND_SAVE.md)为准，下文开发中/未合并/待试玩为历史快照。
+
 更新：2026-10-21；产品依据：[Demo GDD](../gdd/DEMO_V0.1.md)；状态：首个两日切片已授权实现，其余总体拆分仍为建议，未冻结永久字段/格式。
 
 最新两日切片：用户已审阅方案并明确授权开发。当前 `feat/demo-loop-01` 基于main e786a49，新增 `scripts/demo/loop_rules/world/store/controller/tiles` 与 `scenes/demo/daily_loop.tscn`，复用Inventory/FarmModel/PickupModel并补足值快照校验；世界日结算先持久提交再发布，UI恢复失败暂停并重新读取。当前JSON schema 1仅用于本切片两个槽，详见 [实际状态/保存接口](DEMO-LOOP-01_STATE_AND_SAVE.md)及 [实现核验](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)。下文“未实施/未批准格式/无新模块”为此前准备快照，不再描述本切片；其余系统职责仍是后续建议，不能扩张本次授权。

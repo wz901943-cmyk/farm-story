@@ -1,5 +1,9 @@
 # 农场物语 · Farm Story
 
+## 当前状态补记（2026-10-21）
+
+PR #15已普通合并至main `90dc87d`，两日种植/收获/竹床睡觉存读档及边角修复已合入，原两日整体试玩认可有效。当前独立文档分支`docs/demo-color-01-plan`仅准备[菜地局部添色最小方案](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)和[文档核验](docs/verification/DEMO-COLOR-01_DOCUMENT_CHECKS.md)，待审建议尚未获编码或合并授权；不改游戏或已有存档。自然两日暂不触发需春日料理的淡彩阶段，完整四日Demo仍未交付。最新门禁见[项目进度](PROJECT_PROGRESS.md)；下方此前“待审/未合并/试玩pending”的工程状态为历史快照，不重复索取原认可或PR #15合并授权。
+
 以江南临河院落为舞台的 Godot Windows PC 乡村生活 Demo。通过种田、养猪、采集、烹饪与出售，让黑白线稿逐渐恢复色彩；春分到夏至，共四游戏日，目标约 40 分钟。
 
 > **当前唯一产品基线：[Demo V0.1](docs/gdd/DEMO_V0.1.md)。** 用户已明确“旧的不要了，以新的为准”；旧深度生活/奇幻战斗/大村多地图等方案已被取代，不是默认后续计划。历史文件与提交仅供追溯，见 [替代决定](docs/decisions/DEMO-BASELINE-01.md)。
