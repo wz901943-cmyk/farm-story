@@ -1,5 +1,9 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 最新设计：优先触发事件已增补，细节分列待定（2026-10-21）
+
+用户“好，可以加进去”确认[事件清单](docs/decisions/DEMO-COLOR-02.md)的农事局部、首次收获、首次做菜与三次已定绽放；荠菜/喂猪/莲藕只收录后续候选。当前[方案V3.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)仍只准备现有两日农事局部/首次收获，做菜及后续事件待真实系统接入，不用假事件。首次粒度/覆盖/节奏/重叠和中断/业务完成点/保存技术细节已单列待细化，产品方向不重复询问。本轮只同步文档、[核验](docs/verification/DEMO-COLOR-02_EVENT_CATALOG_CHECKS.md)及原Draft PR更新；未编码/运行/构建/合并，main3e8636a及delivery-v4保持。
+
 ## 当前阶段：事件添色设计已确认，V3技术方案待审（2026-10-21）
 
 用户“可以，按这个新的设计来”确认[DEMO-COLOR-02](docs/decisions/DEMO-COLOR-02.md)；不再将事件方向列为待认可。Demo取消数值门槛，采用农事局部/首次莲子/首次成功招待/Day 4完成收尾小聚的墨洇恢复；世界层仅远景。当前[方案V3](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)移除旧贡献表和数值夹具，首个提案仍是6×6院落农事局部恢复；采集/料理/招待/四日尚未实现，不加假事件。

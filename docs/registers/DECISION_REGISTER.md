@@ -1,5 +1,9 @@
 # 决策登记表｜Decision Register
 
+## DEMO-COLOR-02事件清单增补（2026-10-21）
+
+用户对事件表及精简优先/后续候选建议回复“好，可以加进去”。优先事件方向approved_by_user，reviewer=本聊天用户、日期2026-10-21；[记录](../decisions/DEMO-COLOR-02.md)包含农事局部、首次收获/首次做菜和三次已定绽放。荠菜/喂猪/莲藕只批准收录候选，不标为当前必做或结尾前置。首次粒度/参数/业务提交与保存技术仍pending，执行范围仅文档/原Draft PR更新，不补签编码/新试玩/合并。
+
 ## DEMO-COLOR-02：事件添色设计已批准（2026-10-21）
 
 status=approved_by_user，reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度），approval_evidence=用户在四事件设计建议后回复“可以，按这个新的设计来”。[决定](../decisions/DEMO-COLOR-02.md)取消Demo数值门槛/六类贡献，采用农事局部、首次莲子荷塘、首次成功招待树下、Day 4真实收尾后整体绽放；世界层仅远景。设计不再pending；具体参数/覆盖/schema/技术方案及编码/新试玩/合并仍未批准。下方旧数值设计和整份方案pending只按历史范围理解，不覆盖本次确认。
