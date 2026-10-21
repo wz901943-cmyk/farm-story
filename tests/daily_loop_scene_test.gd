@@ -72,12 +72,15 @@ func _new_room() -> void:
 
 func _run() -> void:
 	test_root = "D:/farm/artifacts/DEMO-LOOP-01-IMPL-20261020-01/scene-" + str(Time.get_ticks_usec())
+	var expected_main := "res://scenes/demo/daily_loop.tscn"
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--test-root="):
 			test_root = argument.trim_prefix("--test-root=")
+		if argument.begins_with("--expected-main="):
+			expected_main = argument.trim_prefix("--expected-main=")
 	root.size = Vector2i(1280,720)
 	await _new_room()
-	_check("main_scene_is_daily_slice", ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/demo/daily_loop.tscn")
+	_check("main_scene_matches_explicit_expected_entry", ProjectSettings.get_setting("application/run/main_scene") == expected_main)
 	_check("menu_requires_explicit_slot_and_disables_world", room.modal_kind == "menu" and room.world == null and not room.player.is_physics_processing())
 	await _button(room.menu_buttons.a_new)
 	_check("new_game_has_no_formal_save_and_manual_selection", room.modal_kind == "" and room.world.day == 1 and room.world.inventory.get_selection().slot_index == -1 and not room.store.inspect_slot("a").exists)

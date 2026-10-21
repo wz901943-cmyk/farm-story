@@ -1,0 +1,176 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/demo/courtyard_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://scenes/prototype/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/prototype/grid_selection.gd" id="3_grid"]
+[ext_resource type="Script" path="res://scripts/demo/loop_tiles.gd" id="4_tiles"]
+[ext_resource type="Script" path="res://scripts/ui/tool_hotbar.gd" id="5_hotbar"]
+[ext_resource type="Script" path="res://scripts/demo/courtyard_rules.gd" id="6_rules"]
+[ext_resource type="Script" path="res://scripts/demo/courtyard_store.gd" id="7_store"]
+[ext_resource type="Script" path="res://scripts/demo/courtyard_visual.gd" id="8_visual"]
+
+[sub_resource type="StyleBoxFlat" id="Panel_hud"]
+bg_color = Color(0.095, 0.14, 0.12, 1)
+
+[node name="CourtyardGraybox" type="Node2D"]
+script = ExtResource("1_controller")
+ruleset = ExtResource("6_rules")
+store_script = ExtResource("7_store")
+menu_title = "农场物语 · 院落占位试玩"
+first_day_guide = "第一天：菜地播种浇水 → 到主屋左侧竹床睡觉保存；可先逛逛院子"
+
+[node name="MapVisual" type="Node2D" parent="."]
+z_index = -3
+script = ExtResource("8_visual")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(768, 432)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 344)
+position_smoothing_enabled = false
+
+[node name="GridSelection" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("3_grid")
+grid_origin = Vector2(816, 336)
+grid_dimensions = Vector2i(6, 6)
+pointer_screen_rect = Rect2(0, 112, 1280, 512)
+
+[node name="Overlay" type="Node2D" parent="GridSelection"]
+z_index = 3
+
+[node name="FarmTiles" type="Node2D" parent="GridSelection"]
+script = ExtResource("4_tiles")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Header" type="Panel" parent="HUD"]
+offset_right = 1280.0
+offset_bottom = 112.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Panel_hud")
+
+[node name="Footer" type="Panel" parent="HUD"]
+offset_top = 624.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Panel_hud")
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 1000.0
+offset_bottom = 35.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 23
+text = "农场物语 / 院落占位试玩"
+
+[node name="DaySummary" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 37.0
+offset_right = 1020.0
+offset_bottom = 61.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+text = "选择存档开始 · 两日试玩"
+
+[node name="Guide" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 1260.0
+offset_bottom = 87.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Instructions" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 91.0
+offset_right = 1260.0
+offset_bottom = 111.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "WASD / Shift 移动 · 1锄头 / 2水壶 / 3韭菜种子 / 4胡萝卜种子 · 左键近距使用/收获 · E拾取 · 其余设施仅占位"
+
+[node name="Message" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 625.0
+offset_right = 1260.0
+offset_bottom = 647.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.9, 0.65, 1)
+
+[node name="SelectionStatus" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 647.0
+offset_right = 1260.0
+offset_bottom = 664.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="MenuButton" type="Button" parent="HUD"]
+offset_left = 1040.0
+offset_top = 14.0
+offset_right = 1164.0
+offset_bottom = 49.0
+focus_mode = 0
+text = "存档菜单"
+
+[node name="QuitButton" type="Button" parent="HUD"]
+offset_left = 1174.0
+offset_top = 14.0
+offset_right = 1260.0
+offset_bottom = 49.0
+focus_mode = 0
+text = "退出"
+
+[node name="Hotbar" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 664.0
+offset_right = 1264.0
+offset_bottom = 720.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("Panel_hud")
+script = ExtResource("5_hotbar")
+slot_actions = Array[StringName]([&"select_slot_1", &"select_slot_2", &"select_slot_3", &"select_slot_4", &"select_slot_5", &"select_slot_6"])
+
+[node name="Margin" type="MarginContainer" parent="HUD/Hotbar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="HUD/Hotbar/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Details" type="VBoxContainer" parent="HUD/Hotbar/Margin/Row"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Current" type="Label" parent="HUD/Hotbar/Margin/Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+text = "当前：未选择"
+
+[node name="Hint" type="Label" parent="HUD/Hotbar/Margin/Row/Details"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.73, 0.82, 0.73, 1)
+theme_override_font_sizes/font_size = 13
+text = "1–6 / 点击切换  ·  金框为当前槽位"
+
+[node name="Slots" type="HBoxContainer" parent="HUD/Hotbar/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8

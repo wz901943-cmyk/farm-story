@@ -2,10 +2,10 @@
 config_version=5
 
 [application]
-config/name="Farm Story - Daily Loop"
-run/main_scene="res://scenes/demo/daily_loop.tscn"
+config/name="Farm Story - Courtyard"
+run/main_scene="res://scenes/demo/courtyard_graybox.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="0.1.0-loop-01"
+config/version="0.1.0-map-01"
 
 [debug]
 file_logging/enable_file_logging=false

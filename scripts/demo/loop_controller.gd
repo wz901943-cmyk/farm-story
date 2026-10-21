@@ -15,6 +15,12 @@ const FEEDBACK := {
 	&"busy":"正在处理，请稍候", &"inventory_busy":"背包正在更新，请稍候",
 }
 
+# 默认仍为原两日场景；院落显式注入几何规则/存储，复用同一份业务流程。
+@export var ruleset: Script = Rules
+@export var store_script: Script = Store
+@export var menu_title: String = "农场物语 · 两日闭环试玩"
+@export var first_day_guide: String = "第一天：两种作物播种并浇水 → 走近右侧竹床睡觉保存"
+
 # world 是当前游戏数据；store 负责文件；modal_kind 非空表示有菜单/弹窗。
 var world: RefCounted
 var store: RefCounted
@@ -44,13 +50,13 @@ var menu_buttons: Dictionary = {}
 # 准备存档目录、连接按钮和格子信号，再显示存档菜单。
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
-	store = Store.new()
-	var directory: String = Rules.SAVE_ROOT
+	store = store_script.new()
+	var directory: String = ruleset.SAVE_ROOT
 	# 启动器/隔离测试可显式指定存档目录，但仍限制在 D:/farm 下。
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--save-root="):
 			directory = argument.trim_prefix("--save-root=")
-	var configured: bool = store.configure(directory, World.from_snapshot)
+	var configured: bool = store.configure(directory, World.from_snapshot.bind(ruleset))
 	_build_modal()
 	grid.selection_confirmed.connect(_on_cell)
 	$HUD/MenuButton.pressed.connect(_request_menu)
@@ -131,7 +137,7 @@ func _button(parent: Node, text: String, action: Callable) -> Button:
 func _show_menu() -> void:
 	_clear_modal()
 	modal_kind = "menu"
-	_label("农场物语 · 两日闭环试玩", 27)
+	_label(menu_title, 27)
 	_label("第一天播种、浇水，在院内竹床睡觉保存。\n第二天收获；继续游戏会回到最近一次睡觉后的早晨。", 18)
 	for slot in ["a", "b"]:
 		var info: Dictionary = store.inspect_slot(slot)
@@ -167,7 +173,7 @@ func _choose_new(slot: String) -> void:
 
 
 func _start_new() -> void:
-	var candidate: RefCounted = World.new_game(_selected_slot)
+	var candidate: RefCounted = World.new_game(_selected_slot, ruleset)
 	candidate.file_token = _slot_info.get("token", "")
 	_enter_world(candidate)
 	message.text = "先用锄头开垦，再分别播种两种种子并浇水。"
@@ -179,7 +185,7 @@ func _choose_continue(slot: String) -> void:
 	if not loaded.ok:
 		_dialog("menu_error", "未能读取存档", "原文件已保留。返回存档菜单可检查是否有有效备份。", "返回存档菜单", "")
 		return
-	var decoded: Dictionary = World.from_snapshot(loaded.world)
+	var decoded: Dictionary = World.from_snapshot(loaded.world, ruleset)
 	if not decoded.ok:
 		_dialog("menu_error", "未能读取存档", "这个存档的内容不适用于当前试玩。原文件已保留。", "返回存档菜单", "")
 		return
@@ -212,10 +218,10 @@ func _refresh_world() -> void:
 			_set_input_enabled(false)
 			return
 		_bound_inventory = world.inventory
-		tiles.bind_farm(world.farm, Rules.MAP)
+		tiles.bind_farm(world.farm, ruleset.MAP)
 	_view_error = false
 	summary.text = "存档 %s  ·  第%d天 · 春分    金币 — / 体力 —" % [world.slot.to_upper(), world.day]
-	guide.text = "第一天：两种作物播种并浇水 → 走近右侧竹床睡觉保存" if world.day == 1 else "第二天：走近金圈作物左键收获；本阶段只开放两天"
+	guide.text = first_day_guide if world.day == 1 else "第二天：走近金圈作物左键收获；本阶段只开放两天"
 	queue_redraw()
 
 
@@ -232,17 +238,23 @@ func _input(event: InputEvent) -> void:
 	if not _ready_for_world or world == null or modal_kind != "":
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if not world_input_allowed(event.position):
+			return
 		var point: Vector2 = get_canvas_transform().affine_inverse() * event.position
-		if Rules.BED_RECT.grow(8).has_point(point):
+		if ruleset.BED_RECT.grow(8).has_point(point):
 			get_viewport().set_input_as_handled()
-			if player.global_position.distance_to(Rules.BED) > Rules.DISTANCE:
+			if player.global_position.distance_to(ruleset.BED) > ruleset.DISTANCE:
 				message.text = "请走近竹床再休息。"
-			elif not Rules.valid_position(player.global_position):
+			elif not ruleset.valid_position(player.global_position):
 				message.text = "请稍微挪开一点，站稳后再点击竹床。"
 			elif world.day >= 2:
 				_dialog("complete", "本阶段体验到此结束", "可以继续在第二天收获、种植。后续将接入夏至、料理和院落添色。", "继续活动", "")
 			else:
 				_dialog("sleep", "睡到明天并保存？", "浇过水的作物会在明天成熟。成功保存后从竹床旁醒来。", "睡觉并保存")
+
+
+func world_input_allowed(_point: Vector2) -> bool:
+	return true
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -393,6 +405,7 @@ func _close_modal() -> void:
 	modal_kind = ""
 	_shade.hide()
 	_set_input_enabled(world != null and world.can_act())
+	grid._refresh_pointer()
 
 
 # 弹窗同时禁用移动、选格、快捷栏；释放旧按键，防止关闭弹窗后继续走。
@@ -410,7 +423,7 @@ func _set_input_enabled(enabled: bool) -> void:
 
 # 同步角色的有效位置到逻辑世界；画面节点本身不直接写存档。
 func _process(_delta: float) -> void:
-	if world != null and modal_kind == "" and world.can_act() and Rules.valid_position(player.global_position):
+	if world != null and modal_kind == "" and world.can_act() and ruleset.valid_position(player.global_position):
 		world.player_position = player.global_position
 
 
@@ -420,14 +433,14 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rules.BED_RECT, Color(0.55, 0.54, 0.39))
+	draw_rect(ruleset.BED_RECT, Color(0.55, 0.54, 0.39))
 	for x in range(886, 1000, 10):
 		draw_line(Vector2(x, 288), Vector2(x, 343), Color(0.76, 0.75, 0.57), 2)
 	draw_rect(Rect2(884, 288, 23, 52), Color(0.83, 0.81, 0.67))
 	draw_string(ThemeDB.fallback_font, Vector2(870, 267), "竹床 · 走近点击休息", HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
 	draw_string(ThemeDB.fallback_font, Vector2(360, 247), "菜地 · 韭菜 / 胡萝卜", HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
 	if world != null:
-		for pile in world.pickups.get_items(Rules.MAP).values():
+		for pile in world.pickups.get_items(ruleset.MAP).values():
 			draw_circle(pile.position, 10, Color(0.75, 0.61, 0.81))
 
 
