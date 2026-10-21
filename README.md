@@ -1,5 +1,7 @@
 # 农场物语 · Farm Story
 
+2026-10-21布局V2：按用户参考图修订[原地图方案与占位图](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)，原Draft PR #17继续待审。主屋居后、左侧树下小聚/竹床、右侧菜地/生活设施、院内荷塘、左上鸡圈预留，外河加小桥/码头；候选加深至1728×864约2.28屏。具体参数/鸡玩法仍待审，未改游戏或试玩；以下旧1.90屏/尺寸为V1快照。
+
 ## 当前状态补记（2026-10-21）
 
 两日闭环及竹床修复已随PR #15合并main90dc87d，原整体试玩认可有效。当前仅准备[小院落占位布局方案](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)/[布局图](docs/plans/DEMO-MAP-01_LAYOUT.svg)/[文档核验](docs/verification/DEMO-MAP-01_DOCUMENT_CHECKS.md)，约1～2屏与短动线为方向，具体1728×720/6×6等仍proposed，尚未修改游戏或进行实走。地图原型先于添色实施；[PR #16添色方案](https://github.com/wz901943-cmyk/farm-story/pull/16)仍Draft待审，本地图文档不依赖它、不合并。最新门禁见[进度](PROJECT_PROGRESS.md)，以下工程/试玩/待合并文字为历史快照。
