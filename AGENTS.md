@@ -1,5 +1,9 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+## 最新视觉要求：动作落点墨洇（2026-10-21）
+
+用户原话“变色时从玩家行动的位置向四周慢慢晕开，像墨在纸上洇开，别一下子整块切换。”明确确认墨洇方向，覆盖方案V2“立即显色”。本轮只同步GDD/[方案V2.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)/治理/登记/核验与原Draft PR #16；不改工程输入、布局或旧证据，不运行/构建/合并。动画从真实动作落点发出，已恢复部分保留；扩散时间/半径/软边/是否跨格仍待审，贡献/格式和整份方案审阅仍pending，不从视觉指定推导编码授权。见[墨洇核验](docs/verification/DEMO-COLOR-01_INK_DOCUMENT_CHECKS.md)。
+
 ## 当前任务：DEMO-COLOR-01对齐新版院落（2026-10-21）
 
 用户在助手明确“把已有添色方案对齐新版院落、只调整方案和文档PR #16，确认后再开发”后回复“好，开始吧”。当前仅授权[添色方案V2](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)、受影响文档与文档核验、原Draft PR #16更新；沿用docs/demo-color-01-plan，以普通分支同步纳入main3e8636a，不force-push、不改main。全部新文件在D盘。不修改代码/场景/测试/资源/配置或布局SVG，不运行游戏/构建，不创建新玩家存档目录。

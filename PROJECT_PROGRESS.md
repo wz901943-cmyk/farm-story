@@ -1,5 +1,9 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 最新设计：添色改为动作落点向外墨洇（2026-10-21）
+
+用户已明确要求颜色从实际行动位置向四周缓慢洇开，像墨在纸上扩散，不整块瞬切。此视觉方向approved_by_user，原“立即显色”建议被替代；具体时长/范围/软边和其余方案仍待审。[方案V2.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)新增连续行动、输入不中断、动画中睡觉/恢复及读档不重播的未来验证要求。本轮仅文档/原Draft PR #16更新，未编码/运行/重打包/合并；delivery-v4仍最新包。见[本轮核验](docs/verification/DEMO-COLOR-01_INK_DOCUMENT_CHECKS.md)。
+
 ## 当前阶段：院落已合并，添色最小方案V2待审（2026-10-21）
 
 PR #18已普通合并main3e8636a，原两日闭环与新版院落整体认可有效；delivery-v4仍为最新可试玩包。合并收据D:/farm/artifacts/PR18-merge-20261021-01/merge_receipt.json。本轮不重跑游戏或构建，不把历史技术结果写成新验证；逐项/精确包及原未复现失败保留。

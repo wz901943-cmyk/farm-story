@@ -1,5 +1,9 @@
 # 决策登记表｜Decision Register
 
+## DEMO-COLOR-01墨洇方向：approved_by_user（2026-10-21）
+
+reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度）。原话“变色时从玩家行动的位置向四周慢慢晕开，像墨在纸上洇开，别一下子整块切换。”据此仅确认从实际行动落点向外缓慢、柔边自然扩散的表现方向，替代“立即显色”。时长/半径/是否跨格等参数仍pending；整份方案reviewer/reviewed_at/approval_evidence仍null，贡献/版本/编码/新体验/合并不补签。本轮同步[方案V2.1](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)、GDD和原Draft PR #16后停止。
+
 ## DEMO-COLOR-01地图对齐：仅文档授权（2026-10-21）
 
 用户原话“好，开始吧”，所指是[方案V2](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)适配当前院落/6×6菜地并更新原Draft PR #16。该文档任务执行授权approved；具体贡献、表现、版本/目录及方案人工审阅仍pending，reviewer/reviewed_at/approval_evidence=null，不转签实施或新体验。本轮不编码/运行/构建/合并。PR #18实际已普通合并main3e8636a，原两日/院落整体认可有效；逐项及已知失败保留，下方旧pending/未合并/不修改PR #16为此前快照。

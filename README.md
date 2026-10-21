@@ -1,5 +1,7 @@
 # 农场物语 · Farm Story
 
+2026-10-21视觉修订：用户指定颜色从真实动作落点向四周缓慢洇开，像墨入纸，不整块瞬切；已纳入[方案V2.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)及GDD，替代立即显色建议。具体参数仍待审，本轮仅文档/原Draft PR #16更新，无新实现/包/合并；旧V2记录按历史理解。
+
 ## 当前进展：院落已合并，添色方案V2待审（2026-10-21）
 
 PR #18已普通合并main3e8636a，地图整体认可有效；最新游戏仍为下方delivery-v4。当前只对齐[菜地添色方案V2](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)并更新原Draft PR #16：当前院落6×6/36格、局部显色/首次活动去重、真实春菜淡彩前置与睡觉存储保护。具体贡献/表现/schema 2和新目录均待审，未编码/运行/重打包/合并。见[文档核验](docs/verification/DEMO-COLOR-01_MAP_ALIGNMENT_CHECKS.md)及[进度](PROJECT_PROGRESS.md)。下方旧未合并/待试玩/当前任务描述为历史快照，不重复索取已完成认可或合并批准。
