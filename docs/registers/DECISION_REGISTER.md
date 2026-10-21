@@ -1,5 +1,9 @@
 # 决策登记表｜Decision Register
 
+## DEMO-COLOR-02：事件添色设计已批准（2026-10-21）
+
+status=approved_by_user，reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度），approval_evidence=用户在四事件设计建议后回复“可以，按这个新的设计来”。[决定](../decisions/DEMO-COLOR-02.md)取消Demo数值门槛/六类贡献，采用农事局部、首次莲子荷塘、首次成功招待树下、Day 4真实收尾后整体绽放；世界层仅远景。设计不再pending；具体参数/覆盖/schema/技术方案及编码/新试玩/合并仍未批准。下方旧数值设计和整份方案pending只按历史范围理解，不覆盖本次确认。
+
 ## DEMO-COLOR-01墨洇方向：approved_by_user（2026-10-21）
 
 reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度）。原话“变色时从玩家行动的位置向四周慢慢晕开，像墨在纸上洇开，别一下子整块切换。”据此仅确认从实际行动落点向外缓慢、柔边自然扩散的表现方向，替代“立即显色”。时长/半径/是否跨格等参数仍pending；整份方案reviewer/reviewed_at/approval_evidence仍null，贡献/版本/编码/新体验/合并不补签。本轮同步[方案V2.1](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)、GDD和原Draft PR #16后停止。
@@ -49,7 +53,7 @@ reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度）。原话“�
 | Demo 院内休息点补充 | approved | 用户指定院子里一张竹床或躺椅作为休息点，承担睡觉/推进日期/存档，无需进屋；具体二选一及造型/摆位待定，不授权实现或合并 |
 | Demo 猪肉直接收集补充 | approved | 用户指定可收集时提醒、走近点击猪直接收集，猪保留；不杀猪、不需要屠户，取代原画面外处理方案；产出条件/间隔/数量待定，不授权实现或合并 |
 | Demo 第一人称料理台补充 | approved | 灶台进入固定手绘第一人称料理台，菜板/食材/工具前以鼠标制作；四菜复用简化动作、宽容操作，无倒计时/评分/复杂火候，后续先单菜小样；动作示例/具体参数与结算中断策略另审，本次只更新文档 |
-| Demo 乡村添色细化 | approved | 一份院落进度/阶段，三组局部视觉；劳动显色、首次有效活动贡献、阈值加生活里程碑，四日节奏/轻提示/永久恢复与结尾黑白对照；基础经营可达，计分/组合/演出参数另审，不授权实现或合并 |
+| Demo 乡村添色细化 | approved_by_user，现按DEMO-COLOR-02 | 一份院落恢复记录；农事局部墨洇、首次莲子荷塘、首次成功招待树下、Day 4真实收尾整体绽放/对照/字幕；取消数值门槛与贡献表，参数/技术审阅及编码/体验/合并分别待定 |
 | 本次文档任务 | approved | 独立分支更新文档/核验并提交待审 PR；不合并、不实现玩法 |
 | GDD V0.7.1 / 第1～7轮总体旧玩法 | superseded | 不作为当前或默认后续计划，保留原文和提交 |
 | PR #11 GDD V0.8 / 八域全量提案 | superseded | 作为当前依据已被取代；远端仍 open/unmerged，本次不修改/关闭/合并 |
@@ -214,7 +218,7 @@ PR #9已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45f
 | 竹床边角修复 | implemented / 技术验证已记录 | 用户“修正一下吧”授权，修复现已随PR #15入main；[核验](../verification/DEMO-LOOP-01_BED_SLEEP_FIX.md)为既有证据，本轮未重跑 |
 | PR #15合并 | approved / merged | 用户“可以，合并了吧下一步是什么”单独授权，普通Merge至90dc87d；收据D:/farm/artifacts/PR15-merge-20261021-01/merge_receipt.json，本轮核对远端main；不延伸为新PR合并授权 |
 | DEMO-COLOR-01方案准备 | approved（文档任务） | 用户就“先形成可审阅方案、确认后再开发”回复“好，你开始吧”；仅[方案](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)/同步文档/文档核验/Draft PR后停止 |
-| DEMO-COLOR-01具体规则/格式 | proposed | 六类贡献共24、收获里程碑、灰白/局部显色、候选农事与schema 2/独立D盘新目录；未获用户具体确认，不覆盖GDD料理前置与25/75门槛 |
+| DEMO-COLOR-01旧数值规则/格式提案 | 数值部分superseded；技术部分pending | 原六类贡献及25/75守卫由DEMO-COLOR-02替代；墨洇参数、候选农事与schema 2/独立D盘目录的具体技术提案仍未冻结，不补签编码/体验/合并 |
 | DEMO-COLOR-01实施/新体验/本次PR合并 | pending | 本方案审阅reviewer/reviewed_at/approval_evidence均null；不开始编码或代签体验，不自动合并 |
 
 下文原表保留历史状态；两日整体认可、修复及PR #15合并事实以上表为准。

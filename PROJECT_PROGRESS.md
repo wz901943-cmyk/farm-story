@@ -1,5 +1,11 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 当前阶段：事件添色设计已确认，V3技术方案待审（2026-10-21）
+
+用户“可以，按这个新的设计来”确认[DEMO-COLOR-02](docs/decisions/DEMO-COLOR-02.md)；不再将事件方向列为待认可。Demo取消数值门槛，采用农事局部/首次莲子/首次成功招待/Day 4完成收尾小聚的墨洇恢复；世界层仅远景。当前[方案V3](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)移除旧贡献表和数值夹具，首个提案仍是6×6院落农事局部恢复；采集/料理/招待/四日尚未实现，不加假事件。
+
+本轮只文档同步、[文档核验](docs/verification/DEMO-COLOR-02_DOCUMENT_CHECKS.md)与原Draft PR #16更新；具体参数/版本/目录和实施授权仍待，未编码/运行/构建/合并。main仍3e8636a，delivery-v4仍最新包，原整体认可有效；下方旧分数/待方向确认是历史快照。
+
 ## 最新设计：添色改为动作落点向外墨洇（2026-10-21）
 
 用户已明确要求颜色从实际行动位置向四周缓慢洇开，像墨在纸上扩散，不整块瞬切。此视觉方向approved_by_user，原“立即显色”建议被替代；具体时长/范围/软边和其余方案仍待审。[方案V2.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)新增连续行动、输入不中断、动画中睡觉/恢复及读档不重播的未来验证要求。本轮仅文档/原Draft PR #16更新，未编码/运行/重打包/合并；delivery-v4仍最新包。见[本轮核验](docs/verification/DEMO-COLOR-01_INK_DOCUMENT_CHECKS.md)。
