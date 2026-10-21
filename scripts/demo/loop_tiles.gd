@@ -1,8 +1,10 @@
 extends "res://scripts/prototype/farm_tiles.gd"
-## Primitive crop markers for this slice, not the village-coloring system.
+## 作物占位画面：沿用原农田绘制，为成熟作物补图形和金色圆圈。
+## 这里只读农业模型，不处理收获，也不是乡村添色系统。
 
 
 func _draw() -> void:
+	# 先画父脚本的耕地/种子/水分，再叠加成熟标记。
 	super._draw()
 	if _farm == null:
 		return

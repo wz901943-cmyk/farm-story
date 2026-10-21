@@ -1,6 +1,7 @@
 extends RefCounted
-## Whole JSON snapshot, staged write, verified backup, same-directory replacement.
-## No claim of power-loss durability or support for concurrent game processes.
+## 快照文件的读写与恢复，不计算成长或修改界面。
+## 保存顺序：临时档写入/校验 → 保留有效旧档为备份 → 同目录替换主档 → 核对结果。
+## 当前不支持多进程同时写同一槽，也不保证断电时的数据耐久性。
 
 const MAX_BYTES := 1048576
 var root_path: String = ""
@@ -8,11 +9,12 @@ var _validator: Callable
 var _busy: bool = false
 
 
+# validator 由世界模块传入，用于检查快照中的日期、背包、农田等业务数据。
 func configure(directory: String, validator: Callable) -> bool:
 	if not root_path.is_empty() or not directory.is_absolute_path() or not directory.replace("\\", "/").to_lower().begins_with("d:/farm/") or not validator.is_valid():
 		return false
 	root_path = directory.simplify_path()
-	# Check after simplification as well; a supplied path cannot escape D:/farm.
+	# 化简路径后再次检查，避免含 ../ 的输入绕出 D:/farm。
 	if not root_path.to_lower().begins_with("d:/farm/"):
 		root_path = ""
 		return false
@@ -24,6 +26,7 @@ func path_for(slot: String, suffix: String = ".json") -> String:
 	return root_path.path_join("slot_" + slot + suffix) if slot in ["a", "b"] and not root_path.is_empty() else ""
 
 
+# 分别检查主档/备份供菜单展示，不自动恢复或改写文件。
 func inspect_slot(slot: String) -> Dictionary:
 	var primary := _read(path_for(slot), slot)
 	var backup := _read(path_for(slot, ".bak.json"), slot)
@@ -46,6 +49,8 @@ func save_world(state: Dictionary, slot: String, expected_token: String) -> Dict
 	return result
 
 
+# token 是文件内容摘要，核对旧档有无变化；commit 是本次写入的唯一编号。
+# 两者都不是游戏日期，也不是防作弊凭据。
 func _save(state: Dictionary, slot: String, expected_token: String) -> Dictionary:
 	if DirAccess.make_dir_recursive_absolute(root_path) != OK:
 		return _failure(&"directory_unavailable")
@@ -64,7 +69,7 @@ func _save(state: Dictionary, slot: String, expected_token: String) -> Dictionar
 	if not staged.ok or staged.commit != commit:
 		return _failure(&"verification_failed")
 	if previous.ok:
-		# The main file stays intact until its validated copy is installed as backup.
+		# 先确认有效旧主档完整装入备份，再替换主档，避免丢掉唯一有效记录。
 		error = _write_verified(path_for(slot, ".bak.tmp.json"), previous.text)
 		if error != &"" or _replace(path_for(slot, ".bak.tmp.json"), path_for(slot, ".bak.json")) != OK:
 			return _failure(&"backup_failed")
@@ -72,12 +77,12 @@ func _save(state: Dictionary, slot: String, expected_token: String) -> Dictionar
 		if not backup.ok or backup.token != previous.token:
 			return _failure(&"backup_failed")
 	elif previous.reason != &"missing":
-		# Explicit new-world overwrite/recovery preserves corrupt bytes as evidence.
+		# 玩家确认覆盖或恢复时，仍先保留损坏原档的字节供追溯。
 		error = _copy_verified(path_for(slot), path_for(slot, ".corrupt-" + commit + ".json"), previous.token)
 		if error != &"":
 			return _failure(&"archive_failed")
 	var replacement_error := _replace(temporary, path_for(slot))
-	# Even an error result may follow an actual replacement: inspect the commit.
+	# 替换报错也可能已写入成功，必须读回核对本次 commit，不能盲目重试。
 	var current := _read_committed(path_for(slot), slot)
 	if current.ok and current.commit == commit:
 		return {"ok":true, "reason":&"saved", "token":current.token, "commit":commit}
@@ -86,6 +91,7 @@ func _save(state: Dictionary, slot: String, expected_token: String) -> Dictionar
 	return {"ok":false, "reason":&"commit_uncertain", "uncertain":true, "commit":commit}
 
 
+# 区分本次已写入、旧档仍在、仍不明确，让世界模块决定是否发布候选。
 func resolve_commit(slot: String, commit: String, previous_token: String) -> Dictionary:
 	var current := _read_committed(path_for(slot), slot)
 	if current.ok and current.commit == commit:
@@ -102,6 +108,7 @@ func recover_backup(slot: String, expected_token: String, expected_backup_token:
 	return save_world(backup.world, slot, expected_token)
 
 
+# 依次检查大小、JSON、版本/槽位、内容摘要和世界规则，通过后才允许加载。
 func _read(path: String, slot: String) -> Dictionary:
 	if path.is_empty():
 		return _failure(&"invalid_slot")
@@ -145,7 +152,7 @@ func _write_verified(path: String, text: String) -> StringName:
 	file.close()
 	if error != OK:
 		return &"write_failed"
-	# close() has no return code; reopening detects truncated/failed closes too.
+	# close 没返回码；重新打开比对内容，以发现截断或关闭时的写入问题。
 	var check := FileAccess.open(path, FileAccess.READ)
 	if check == null:
 		return &"verification_failed"
@@ -165,7 +172,7 @@ func _copy_verified(from: String, to: String, expected_hash: String) -> StringNa
 
 
 func _canonical(value: Variant) -> Variant:
-	# JSON parses numbers as floats. Hash a stable representation across round trips.
+	# JSON 读回可能将数字变为浮点数，先统一整数表示，避免 1 和 1.0 导致摘要不同。
 	if value is Dictionary:
 		var result: Dictionary = {}
 		for key in value:

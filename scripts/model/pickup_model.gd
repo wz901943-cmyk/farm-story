@@ -1,5 +1,6 @@
 extends RefCounted
-## One synchronous transfer between ground state and the shared inventory.
+## 管理地面物品与背包的整堆转移，不绘制画面或读取按键。
+## world_id 区分每一堆，item_id 区分物品种类；已用 world_id 保留以防重复注册。
 
 signal changed(map_id: StringName, world_id: StringName)
 
@@ -24,6 +25,7 @@ func configure(inventory: RefCounted, radius: float) -> StringName:
 	return &""
 
 
+# 地面堆可超过单槽上限，入包时由背包分配到多个槽。
 func register_item(world_id: StringName, map_id: StringName, item_id: StringName, quantity: int, world_position: Vector2) -> StringName:
 	if _busy:
 		return &"busy"
@@ -59,7 +61,7 @@ func nearest(map_id: StringName, feet: Vector2) -> Dictionary:
 		return {}
 	var closest: Dictionary = {}
 	var best := _radius
-	# Equal distances keep registration order, including an exact-radius target.
+	# 只找同地图、范围内最近一堆；等距保留先注册目标，距离边界也允许。
 	for item in _items.values():
 		if item.map_id != map_id:
 			continue
@@ -87,7 +89,7 @@ func _pickup(map_id: StringName, feet: Vector2) -> Dictionary:
 		return _result(false, &"no_nearby")
 	if _inventory.begin_batch() != &"":
 		return _result(false, &"inventory_busy")
-	# try_add is all-or-nothing. No callback/await occurs before both writes.
+	# 整堆入包成功才删地面记录，更新两边后才通知；失败留地。
 	var added: Dictionary = _inventory.try_add(target.item_id, target.quantity)
 	if not added.ok:
 		_inventory.end_batch()
@@ -114,6 +116,7 @@ func export_state() -> Dictionary:
 	return {"items":items, "used_ids":used}
 
 
+# 剩余物品和已用 ID 一起恢复；已拾取堆不能因读档重新注册。
 func restore_state(state: Dictionary, map_id: StringName) -> StringName:
 	if _inventory == null or _busy or not state.has_all(["items", "used_ids"]):
 		return &"invalid_pickup_state"

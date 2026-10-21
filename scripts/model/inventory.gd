@@ -1,5 +1,6 @@
 extends RefCounted
-## In-memory slot model only; no scene/UI, pickup, terrain, or persistence.
+## 背包真实数据：槽位、物品数量、选中槽位由此管理，界面展示同一份数据。
+## 不直接操作地图或文件；存档由世界模块调用导出/恢复接口。
 
 signal changed
 
@@ -33,6 +34,7 @@ func capacity() -> int:
 	return _slots.size()
 
 
+# 返回深拷贝，防止外部绕过增减物品接口直接改库存。
 func get_slots() -> Array[Dictionary]:
 	return _slots.duplicate(true)
 
@@ -57,7 +59,7 @@ func export_state() -> Dictionary:
 
 
 func restore_state(state: Dictionary) -> StringName:
-	# Validate a complete candidate before publishing any slot or notification.
+	# 整份候选的槽数、物品、数量、选择索引全部通过后，才替换并通知。
 	if _catalog == null or _batch_open:
 		return &"inventory_busy"
 	if not state.has_all(["capacity", "slots", "selected"]) or not _integer(state.capacity) or int(state.capacity) != capacity():
@@ -99,7 +101,7 @@ func try_add(item_id: StringName, quantity: int) -> Dictionary:
 	var maximum: int = definition.max_stack
 	var remaining := quantity
 	var candidate: Array[Dictionary] = _slots.duplicate(true)
-	# Fill existing stacks before empty slots; never expose a partial result.
+	# 先补同类堆叠再用空槽，全部放得下才提交；满包不部分入账。
 	for slot in candidate:
 		if slot.item_id == item_id:
 			var added: int = mini(remaining, maximum - int(slot.quantity))
@@ -118,6 +120,7 @@ func try_add(item_id: StringName, quantity: int) -> Dictionary:
 	return _result(true)
 
 
+# 数量不足不变；扣空后清掉物品 ID，但不自动切换选中槽。
 func try_remove(index: int, quantity: int) -> Dictionary:
 	if _catalog == null:
 		return _result(false, &"not_configured")
@@ -166,8 +169,8 @@ func _valid_slot(index: int) -> bool:
 
 
 func begin_batch() -> StringName:
-	# Notification batching only. The caller validates and commits related state
-	# synchronously before end_batch; this is not a general rollback mechanism.
+	# 仅合并通知，不是回滚：数据立即写入，changed 推迟到 end_batch。
+	# 调用方要先校验，同步更新农田/地面等关联状态后再结束批次。
 	if _catalog == null:
 		return &"not_configured"
 	if _batch_open:

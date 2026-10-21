@@ -1,5 +1,6 @@
 extends Node2D
-## Placeholder ground items; keyboard routing and rendering share one model.
+## 历史拾取原型的输入与占位绘制，共用一个 PickupModel 和背包。
+## 当前 Demo 拾取入口在 loop_controller；这里供旧拾取/HUD 场景使用。
 
 const PickupModel = preload("res://scripts/model/pickup_model.gd")
 const FEEDBACK := {
@@ -42,6 +43,7 @@ func _ready() -> void:
 	queue_redraw()
 
 
+# E 键单次按下才拾取，忽略按住连发和组合键，避免重复触发。
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not ready_for_pickup or not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -58,6 +60,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+# 查询最近目标只用于提示/高亮；实际拾取时模型会再次校验距离和空间。
 func _process(_delta: float) -> void:
 	if not ready_for_pickup:
 		return

@@ -1,10 +1,12 @@
 extends Node2D
-## Placeholder furrows, seed kernels and water marks; no growth or collision.
+## 农田表现层：读模型，画耕地、种子、水分占位图，不负责成长或碰撞。
+## Demo 的 loop_tiles 继承本脚本，再叠加成熟作物标记。
 
 var _farm: RefCounted
 var _map_id: StringName
 
 
+# 改绑先断开旧信号；数据变化时只请求重绘，不反过来修改农田。
 func bind_farm(model: RefCounted, map_id: StringName) -> void:
 	if _farm != null and _farm.changed.is_connected(_on_changed):
 		_farm.changed.disconnect(_on_changed)

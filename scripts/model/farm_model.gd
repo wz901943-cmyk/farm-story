@@ -1,5 +1,6 @@
 extends RefCounted
-## Single-main-thread farm operations. State is independent of scene/UI nodes.
+## 农业数据与规则：校验开垦、播种、浇水、收获，独立于场景/界面。
+## 每格组合保存 tilled（开垦）、seed_id（种子）、watered（水分）和可选 growth（成长）。
 
 signal changed(map_id: StringName, cell: Vector2i)
 
@@ -12,7 +13,7 @@ var _crop_rules: Dictionary = {}
 
 
 func configure_growth(rules: Dictionary) -> StringName:
-	# Optional: the original P0 model and plot shape remain unchanged without it.
+	# 生长由 Demo 显式启用；原 P0 不配置时仍保持原来的三属性地块。
 	if _inventory == null or not _maps.is_empty() or not _crop_rules.is_empty() or rules.is_empty():
 		return &"invalid_crop_rules"
 	for seed in rules:
@@ -36,6 +37,7 @@ func configure(inventory: RefCounted) -> StringName:
 	return &""
 
 
+# 用“地图 ID + 格子坐标”定位土地，同时登记障碍、格子尺寸与操作距离。
 func register_map(map_id: StringName, origin: Vector2, cell_size: int, dimensions: Vector2i,
 		blocked_cells: Array[Vector2i], max_distance: float, map_to_world: Transform2D = Transform2D.IDENTITY) -> StringName:
 	if _busy:
@@ -77,6 +79,7 @@ func try_apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
 	return result
 
 
+# 先校验目标再按当前物品决定动作；成熟作物优先收获，无需另选工具。
 func _apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
 	if _inventory == null:
 		return _result(false, &"not_configured")
@@ -121,7 +124,8 @@ func _apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
 			plot.watered = true
 		_:
 			return _result(false, &"unsupported_item")
-	# No awaits or callbacks until BOTH authoritative states have been committed.
+	# 扣种子和写地块同步完成后再通知；中间不能 await 或回调到界面。
+	# begin_batch 暂缓库存通知，避免观察者看到“种子已扣、地块未种”的中间状态。
 	if _inventory.begin_batch() != &"":
 		return _result(false, &"inventory_busy")
 	if action == &"plant":
@@ -150,6 +154,7 @@ func is_mature(plot: Dictionary) -> bool:
 	return _crop_rules.has(plot.get("seed_id", &"")) and int(plot.get("growth", 0)) >= int(_crop_rules[plot.seed_id].nights)
 
 
+# 整份收获物入包成功才清作物；满包时整株留地，成功保留耕地及水分。
 func _harvest(map_id: StringName, cell: Vector2i, plot: Dictionary) -> Dictionary:
 	var produce: StringName = _crop_rules[plot.seed_id].produce
 	if _inventory.begin_batch() != &"":
@@ -166,6 +171,8 @@ func _harvest(map_id: StringName, cell: Vector2i, plot: Dictionary) -> Dictionar
 	return {"ok":true, "reason":&"harvest", "item_id":produce, "quantity":1}
 
 
+# 导出副本；settle_night=true 时只在副本中结算成长/清水，不改今天的田地。
+# 世界模块据此先保存次日候选，失败仍留在今天。
 func export_plots(map_id: StringName, settle_night: bool = false) -> Array:
 	var entries: Array = []
 	for cell in get_plots(map_id):
@@ -178,6 +185,7 @@ func export_plots(map_id: StringName, settle_night: bool = false) -> Array:
 	return entries
 
 
+# 全部格子校验通过（坐标、重复、作物、成长范围）后，再一次替换农田。
 func restore_plots(map_id: StringName, entries: Array) -> StringName:
 	if _busy or not _maps.has(map_id) or _crop_rules.is_empty():
 		return &"invalid_farm_state"

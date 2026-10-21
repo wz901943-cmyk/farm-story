@@ -1,5 +1,6 @@
 extends Node
-## P1-06 setup only. No tool execution or terrain/inventory consumption.
+## 原型背包初始化：按场景配置创建库存、发初始物品、绑定快捷栏，不执行农事。
+## Demo 的统一背包随后由 loop_controller 重新绑定。
 
 const Inventory = preload("res://scripts/model/inventory.gd")
 
@@ -12,6 +13,7 @@ var inventory: RefCounted
 @onready var hotbar: PanelContainer = get_node("../HUD/Hotbar")
 
 
+# 候选背包配置/初始数量全部有效后才对外提供，失败显示配置错误。
 func _ready() -> void:
 	var candidate := Inventory.new()
 	var result: Dictionary = candidate.configure(definitions, slot_count)

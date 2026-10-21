@@ -1,5 +1,6 @@
 extends RefCounted
-## One authoritative world. Sleep stages a detached candidate before disk commit.
+## 统一世界状态：日期、位置、背包、农田、地面物品在此汇合。
+## 普通操作委托给模型；睡觉先算出独立的次日候选，存档成功才替换当前状态。
 
 signal changed
 
@@ -15,10 +16,12 @@ var day: int = 1
 var slot: String = "a"
 var player_position: Vector2 = Rules.START
 var file_token: String = ""
+# 操作或核验提交期间禁止重入，避免重复结算；_pending 留存待核对的候选。
 var _busy: bool = false
 var _pending: Dictionary = {}
 
 
+# 初始配给只在新游戏发放，读档不调用这个入口。
 static func new_game(slot_id: String) -> RefCounted:
 	if slot_id not in ["a", "b"]:
 		return null
@@ -42,12 +45,14 @@ func _initialize_models() -> void:
 	pickups.configure(inventory, Rules.DISTANCE)
 
 
+# 导出纯数据快照，不把场景节点、Resource 或信号写入存档。
 func capture() -> Dictionary:
 	return {"rules":Rules.ID, "slot":slot, "day":day, "map_id":String(Rules.MAP),
 		"player":[player_position.x, player_position.y], "inventory":inventory.export_state(),
 		"plots":farm.export_plots(Rules.MAP), "ground":pickups.export_state()}
 
 
+# 在独立对象里校验完整快照，全部合法才返回候选，避免坏档污染当前游戏。
 static func from_snapshot(state: Variant) -> Dictionary:
 	if not state is Dictionary or not state.has_all(["rules", "slot", "day", "map_id", "player", "inventory", "plots", "ground"]):
 		return {"ok":false, "reason":&"invalid_world"}
@@ -78,6 +83,7 @@ func can_act() -> bool:
 	return not _busy
 
 
+# 农事成功后发 changed，让界面读取最新数据；失败原因交给提示层。
 func apply_farm(cell: Vector2i, feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
@@ -100,6 +106,8 @@ func pickup(feet: Vector2) -> Dictionary:
 	return result
 
 
+# 检查距离/日期 → 候选中换日与成长 → 保存 → 发布候选。
+# 当前只开放第1天到第2天；保存失败不会先改内存里的日期和作物。
 func sleep(store: RefCounted, feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
@@ -121,7 +129,7 @@ func sleep(store: RefCounted, feet: Vector2) -> Dictionary:
 		_publish(prepared.world, result.token)
 	elif result.get("uncertain", false):
 		_pending = {"world":prepared.world, "commit":result.commit}
-		# Remain locked until the same commit is resolved; never resettle blindly.
+		# 结果不明确就保留候选并锁住操作，后续只核对同一次提交。
 		return result
 	_busy = false
 	return result
@@ -141,6 +149,7 @@ func resolve_sleep(store: RefCounted) -> Dictionary:
 	return result
 
 
+# 整套模型一起替换，再通知界面；token 标识文件内容，供下次保存核对旧档。
 func _publish(candidate: RefCounted, token: String) -> void:
 	inventory = candidate.inventory
 	farm = candidate.farm

@@ -1,5 +1,6 @@
 extends Node2D
-## P1-04: selection feedback only. No tool, farmland state, or pathfinding.
+## 鼠标近距离选格：检查越界、障碍和距离，成功后发 selection_confirmed 信号。
+## 这里只选目标，具体农事由监听信号的流程处理。
 
 signal selection_confirmed(cell: Vector2i)
 
@@ -39,7 +40,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	# Query once after the static room has entered the physics world.
+	# 静态障碍进入物理世界后扫描一次并缓存；排除玩家，不把自身当障碍。
 	var shape := RectangleShape2D.new()
 	shape.size = Vector2.ONE * (cell_size - 0.2)
 	var query := PhysicsShapeQueryParameters2D.new()
@@ -58,6 +59,7 @@ func _physics_process(_delta: float) -> void:
 	_redraw()
 
 
+# 世界坐标先转本地坐标再换算行列，支持场景整体移动/变换。
 func cell_at_world(world_point: Vector2) -> Vector2i:
 	var offset := (to_local(world_point) - grid_origin) / cell_size
 	return Vector2i(floori(offset.x), floori(offset.y))
@@ -88,11 +90,12 @@ func _input(event: InputEvent) -> void:
 		_pointer_active = true
 
 
+# 按钮/弹窗先消费点击，剩余事件才操作地图，避免穿透。
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_pointer_viewport = event.position
 		_pointer_active = true
-		# Resolve the click itself, never a potentially stale hover result.
+		# 点击当下重新校验，不沿用旧悬停结果；视口坐标先转世界坐标。
 		var result := classify(get_canvas_transform().affine_inverse() * event.position)
 		if result.state == "valid":
 			selected_cell = result.cell
@@ -104,6 +107,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_redraw()
 
 
+# 玩家移动时，即使鼠标不动，可操作距离也会变化，所以每帧更新提示。
 func _process(_delta: float) -> void:
 	var next_cell := NONE
 	var next_state := "outside"

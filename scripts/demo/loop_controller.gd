@@ -1,5 +1,7 @@
 extends Node2D
-## Two-day slice composition: no extra recipes, animals, coloring or calendars.
+## 两日试玩的流程入口：连接玩家输入、世界数据、存档和界面。
+## 阅读顺序：_ready → 新游戏/继续 → _on_cell（农事）或 _commit_sleep（睡觉）。
+## 这里只组合两日玩法，尚未接入料理、养猪、添色或完整日历。
 
 const Rules = preload("res://scripts/demo/loop_rules.gd")
 const World = preload("res://scripts/demo/loop_world.gd")
@@ -13,6 +15,7 @@ const FEEDBACK := {
 	&"busy":"正在处理，请稍候", &"inventory_busy":"背包正在更新，请稍候",
 }
 
+# world 是当前游戏数据；store 负责文件；modal_kind 非空表示有菜单/弹窗。
 var world: RefCounted
 var store: RefCounted
 var modal_kind: String = ""
@@ -38,11 +41,12 @@ var menu_buttons: Dictionary = {}
 @onready var message: Label = $HUD/Message
 
 
+# 准备存档目录、连接按钮和格子信号，再显示存档菜单。
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	store = Store.new()
 	var directory: String = Rules.SAVE_ROOT
-	# Explicit local QA/launcher override; same D:/farm restriction, no fallback.
+	# 启动器/隔离测试可显式指定存档目录，但仍限制在 D:/farm 下。
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--save-root="):
 			directory = argument.trim_prefix("--save-root=")
@@ -62,6 +66,7 @@ func _ready() -> void:
 	queue_redraw()
 
 
+# 菜单与确认框共用遮罩面板；显示时暂停地图操作。
 func _build_modal() -> void:
 	_shade = ColorRect.new()
 	_shade.name = "Modal"
@@ -151,6 +156,7 @@ func _show_menu() -> void:
 	_button(_content, "退出", _request_quit)
 
 
+# 已有存档先确认；新游戏只创建内存状态，首次睡觉成功才替换旧档。
 func _choose_new(slot: String) -> void:
 	_selected_slot = slot
 	_slot_info = store.inspect_slot(slot)
@@ -167,6 +173,7 @@ func _start_new() -> void:
 	message.text = "先用锄头开垦，再分别播种两种种子并浇水。"
 
 
+# 校验完整快照再进入世界；读档不会再次发种子或结算成长。
 func _choose_continue(slot: String) -> void:
 	var loaded: Dictionary = store.load_world(slot)
 	if not loaded.ok:
@@ -181,6 +188,7 @@ func _choose_continue(slot: String) -> void:
 	message.text = "已回到最近一次成功睡觉后的早晨；没有再次结算成长。"
 
 
+# 先断开旧世界信号，再绑定新数据，避免旧对象继续触发界面刷新。
 func _enter_world(candidate: RefCounted) -> void:
 	if world != null and world.changed.is_connected(_refresh_world):
 		world.changed.disconnect(_refresh_world)
@@ -194,6 +202,7 @@ func _enter_world(candidate: RefCounted) -> void:
 		_close_modal()
 
 
+# 界面展示真实数据；睡觉/读档替换模型后，快捷栏与农田要重新绑定。
 func _refresh_world() -> void:
 	if world == null:
 		return
@@ -210,6 +219,7 @@ func _refresh_world() -> void:
 	queue_redraw()
 
 
+# 有效格子交给世界/农业模型处理，这里只把结果转为提示。
 func _on_cell(cell: Vector2i) -> void:
 	if world == null or modal_kind != "" or not world.can_act():
 		return
@@ -217,6 +227,7 @@ func _on_cell(cell: Vector2i) -> void:
 	message.text = FEEDBACK.get(result.reason, "本次未操作，状态保持原样")
 
 
+# 先接收竹床点击，防止同一次点击继续落到农田；靠近后才弹休息确认。
 func _input(event: InputEvent) -> void:
 	if not _ready_for_world or world == null or modal_kind != "":
 		return
@@ -261,6 +272,7 @@ func _dialog(kind: String, title: String, text: String, confirm: String, cancel:
 		cancel_button.name = "Cancel"
 
 
+# 共用确认按钮按弹窗类型分派；取消不会执行这些业务操作。
 func _confirm() -> void:
 	match modal_kind:
 		"new": _start_new()
@@ -287,6 +299,7 @@ func _cancel() -> void:
 		_close_modal()
 
 
+# 禁用确认按钮，调用结算与保存；成功后才移动到醒来位置并关闭弹窗。
 func _commit_sleep() -> void:
 	primary_button.disabled = true
 	var result: Dictionary = world.sleep(store, player.global_position)
@@ -303,6 +316,7 @@ func _commit_sleep() -> void:
 		_dialog("save_error", "保存未完成，日期没有推进", "当前作物和背包没有变化，原有效存档已保留。请检查D盘存储是否可用，稍后可重新休息。", "返回院子", "")
 
 
+# 核对刚才那次保存，不能直接再睡一次，否则可能重复换日。
 func _resolve_sleep() -> void:
 	var result: Dictionary = world.resolve_sleep(store)
 	if result.ok:
@@ -329,6 +343,7 @@ func _show_view_error() -> void:
 	_dialog("view_error", "画面暂时无法恢复", text, "重新读取存档", "返回存档菜单")
 
 
+# 玩家确认后恢复备份；存档模块保留损坏原件，成功后走普通读档流程。
 func _recover() -> void:
 	var result: Dictionary = store.recover_backup(_selected_slot, _slot_info.token, _slot_info.backup.get("token", ""))
 	if result.ok:
@@ -353,6 +368,7 @@ func _request_menu() -> void:
 		_dialog("return_menu", "返回存档菜单？", "当前没有自动保存。继续游戏将回到最近一次睡觉后的早晨；首次睡觉前的进度不会保留。", "返回存档菜单")
 
 
+# 退出只做确认，不自动保存；正式进度以最近一次成功睡觉为准。
 func _request_quit() -> void:
 	if world == null and modal_kind == "menu":
 		get_tree().quit()
@@ -373,6 +389,7 @@ func _close_modal() -> void:
 	_set_input_enabled(world != null and world.can_act())
 
 
+# 弹窗同时禁用移动、选格、快捷栏；释放旧按键，防止关闭弹窗后继续走。
 func _set_input_enabled(enabled: bool) -> void:
 	enabled = enabled and not _view_error
 	player.set_physics_process(enabled)
@@ -385,6 +402,7 @@ func _set_input_enabled(enabled: bool) -> void:
 		button.disabled = not enabled
 
 
+# 同步角色的有效位置到逻辑世界；画面节点本身不直接写存档。
 func _process(_delta: float) -> void:
 	if world != null and modal_kind == "" and world.can_act() and Rules.valid_position(player.global_position):
 		world.player_position = player.global_position
