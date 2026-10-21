@@ -49,6 +49,45 @@ func get_definition(item_id: StringName) -> Dictionary:
 	return _catalog.get_definition(item_id)
 
 
+func export_state() -> Dictionary:
+	var slots: Array = []
+	for slot in _slots:
+		slots.append({"item_id": String(slot.item_id), "quantity": slot.quantity})
+	return {"capacity": capacity(), "slots": slots, "selected": _selected_slot}
+
+
+func restore_state(state: Dictionary) -> StringName:
+	# Validate a complete candidate before publishing any slot or notification.
+	if _catalog == null or _batch_open:
+		return &"inventory_busy"
+	if not state.has_all(["capacity", "slots", "selected"]) or not _integer(state.capacity) or int(state.capacity) != capacity():
+		return &"invalid_inventory_state"
+	if not state.slots is Array or state.slots.size() != capacity() or not _integer(state.selected):
+		return &"invalid_inventory_state"
+	var selected := int(state.selected)
+	if selected < -1 or selected >= capacity():
+		return &"invalid_inventory_state"
+	var candidate: Array[Dictionary] = []
+	for slot in state.slots:
+		if not slot is Dictionary or not slot.has_all(["item_id", "quantity"]) or not slot.item_id is String or not _integer(slot.quantity):
+			return &"invalid_inventory_state"
+		var quantity := int(slot.quantity)
+		if quantity == 0:
+			if slot.item_id != "":
+				return &"invalid_inventory_state"
+		elif quantity < 0 or get_definition(slot.item_id).is_empty() or quantity > int(get_definition(slot.item_id).max_stack):
+			return &"invalid_inventory_state"
+		candidate.append({"item_id": StringName(slot.item_id), "quantity": quantity})
+	_slots = candidate
+	_selected_slot = selected
+	_notify_changed()
+	return &""
+
+
+func _integer(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and absf(float(value)) < 2147483647
+
+
 func try_add(item_id: StringName, quantity: int) -> Dictionary:
 	if _catalog == null:
 		return _result(false, &"not_configured")

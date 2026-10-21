@@ -101,3 +101,51 @@ func _pickup(map_id: StringName, feet: Vector2) -> Dictionary:
 
 func _result(ok: bool, reason: StringName) -> Dictionary:
 	return {"ok":ok, "reason":reason}
+
+
+func export_state() -> Dictionary:
+	var items: Array = []
+	for item in _items.values():
+		items.append({"world_id":String(item.world_id), "map_id":String(item.map_id),
+			"item_id":String(item.item_id), "quantity":item.quantity, "position":[item.position.x,item.position.y]})
+	var used: Array = []
+	for world_id in _used_ids:
+		used.append(String(world_id))
+	return {"items":items, "used_ids":used}
+
+
+func restore_state(state: Dictionary, map_id: StringName) -> StringName:
+	if _inventory == null or _busy or not state.has_all(["items", "used_ids"]):
+		return &"invalid_pickup_state"
+	if not state.items is Array or not state.used_ids is Array or state.items.size() > 64 or state.used_ids.size() > 256:
+		return &"invalid_pickup_state"
+	var used: Dictionary = {}
+	var items: Dictionary = {}
+	for world_id in state.used_ids:
+		if not world_id is String or world_id.is_empty() or world_id.length() > 80 or used.has(world_id):
+			return &"invalid_pickup_state"
+		used[StringName(world_id)] = true
+	for row in state.items:
+		if not row is Dictionary or not row.has_all(["world_id", "map_id", "item_id", "quantity", "position"]):
+			return &"invalid_pickup_state"
+		if not row.world_id is String or not row.map_id is String or row.map_id != String(map_id) or not row.item_id is String:
+			return &"invalid_pickup_state"
+		if not used.has(StringName(row.world_id)) or items.has(StringName(row.world_id)) or _inventory.get_definition(row.item_id).is_empty():
+			return &"invalid_pickup_state"
+		if not _integer(row.quantity) or row.quantity <= 0 or row.quantity > 1000000:
+			return &"invalid_pickup_state"
+		if not row.position is Array or row.position.size() != 2 or not _number(row.position[0]) or not _number(row.position[1]):
+			return &"invalid_pickup_state"
+		items[StringName(row.world_id)] = {"world_id":StringName(row.world_id), "map_id":map_id,
+			"item_id":StringName(row.item_id), "quantity":int(row.quantity), "position":Vector2(row.position[0],row.position[1])}
+	_items = items
+	_used_ids = used
+	return &""
+
+
+func _integer(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and absf(float(value)) < 2147483647
+
+
+func _number(value: Variant) -> bool:
+	return (value is float or value is int) and is_finite(float(value))

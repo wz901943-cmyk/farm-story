@@ -20,7 +20,8 @@
 | P0-ACCEPT-01 | approved（确认留痕） | 记录本次真实整体认可并同步文档；不批准新参数、编码或本次记录PR合并 |
 | DEMO-LOOP-01方案准备 | approved（文档任务） | 用户在方案准备说明后“好，下一步吧”；仅方案/同步文档/核验/Draft PR，依赖未合并PR #13；[方案](../plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md) |
 | 一天闭环三条阶段起点 | principle_approved | 两作物浇水过一夜成熟、院内手动睡觉换日、睡觉保存/读取；阶段可调，不冻结永久平衡、具体参数/格式，不等于编码授权 |
-| DEMO-LOOP-01具体规则/技术建议 | proposed | 每格1份与重种、初始各2种子、6槽/99、成熟格左键、占位竹床/96像素、两槽JSON版本化/1备份/安全恢复；具体方案评审及实施授权仍待，PR合并另审 |
+| DEMO-LOOP-01具体规则/技术方案及实施 | approved（两日切片） | 用户审阅后明确“我审阅过了，确认进入开发”；reviewer=本聊天用户、reviewed_at=2026-10-20（日期精度）、evidence=该原话及PR #14方案。第3～6节临时玩法/两槽JSON/1备份获本切片确认，可开发/验证/待审PR，不冻结永久平衡、不代签新切片试玩 |
+| PR #13/#14合并 | approved / merged | 用户在建议依次合并两PR后“合并吧”；普通Merge分别a4b9cfd/e786a49；不含旧PR #11或新实现PR |
 | 相容技术与治理 | 保持原状态 | 已有引擎/语言/渲染器、近距交互、一致状态、真实证据、素材许可及单独合并要求继续适用 |
 | Demo 架构/路线、精确参数 | proposed / pending | [架构衔接](../development/DEMO_V0.1_ARCHITECTURE.md)、[路线图](../plans/DEMO_V0.1_ROADMAP.md)为建议；实现需单项授权 |
 

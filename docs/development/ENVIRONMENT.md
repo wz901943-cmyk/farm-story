@@ -1,5 +1,13 @@
 # P1-02｜最小工程环境与执行范围
 
+## 最新：DEMO-LOOP-01两日切片（2026-10-20～21）
+
+用户已审阅方案并明确授权开发；PR #13/#14已单独授权合并，当前main=e786a49，实施分支 `feat/demo-loop-01`。沿用便携Godot 4.7.2.stable.official.ed1daf0bf标准版、GDScript、Compatibility与既有Windows x86_64模板，没有新插件/安装依赖。当前主入口为 `scenes/demo/daily_loop.tscn`，版本 `0.1.0-loop-01`；旧P0场景可复现，正式四日Demo尚未实现。
+
+本轮Windows环境读取为Microsoft Windows NT 10.0.26200.0 / AMD64，独立图形包日志为AMD Radeon 780M / OpenGL 3.3 Compatibility。本机结果不代表最低硬件、其他Windows版本或性能目标。全部本轮存档、输出、脚本、日志、截图和构建在D盘；辅助启动器只为子进程设置APPDATA/LOCALAPPDATA/TEMP/TMP到D盘，不改系统环境。首次沙箱导入访问默认user目录报错的记录保留，后续导入/测试使用D盘过程目录通过；不能由“项目在D盘”推断其他共享工具在C盘完全不占空间。
+
+构建/测试复现与明确边界见 [实现核验](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)，实际快照/本机路径见 [状态与存档](DEMO-LOOP-01_STATE_AND_SAVE.md)。以下旧“当前分支/入口/未授权”均为对应历史任务快照，以本节及项目进度为准。
+
 ## 当前本机存储约定与迁移（2026-10-20）
 
 用户明确“以后文档啥的都放在d盘啊，我c盘空间小”。当前活动工程/项目文档统一为 `D:/farm/farm-story`，分支 `docs/demo-v0-1-baseline`；核验辅助 `D:/farm/work`，构建/日志/证据 `D:/farm/artifacts`，过程文档/素材草稿 `D:/farm/设计`。以后按这些位置工作。

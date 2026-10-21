@@ -17,11 +17,11 @@
 
 ## 当前工程和授权状态
 
-PR #12已按用户单独授权合并，当前基线main `060cd66ba7d55ee19dadc749cc87793af90aa795`。仓库已有移动/选格、工具库存、开垦/播种/浇水、拾取和 HUD 原型，**尚未实现四日 Demo**。用户已针对上述基础操作明确整体认可，见 [P0确认记录](docs/verification/P0-ACCEPT-01_OVERALL_CONFIRMATION.md)；不自动补签逐项测试或新Demo验收。
+PR #12、#13、#14已按用户对应授权合并，当前开发起点main `e786a49c32950b95f37161b177bd1deb1687a09a`。用户已认可原P0基础操作，并明确“我审阅过了，确认进入开发”；本次独立分支 `feat/demo-loop-01` 实现首个两日闭环，**尚未实现完整四日Demo**。
 
-PR #11仍未合并，其八域旧提案不是当前基线。P0认可记录已提交PR #13（Draft/open/unmerged）；当前DEMO-LOOP-01已整理 [一天经营闭环实施方案](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)，三条阶段起点为浇水过夜成熟、院内手动睡觉换日、睡觉保存/读取。具体规则和技术方案待审，不开始编码或合并；方案分支从PR #13头创建，待审PR暂以认可记录分支为目标。
+当前入口 `scenes/demo/daily_loop.tscn`：选择A/B存档新游戏，第一天开垦并种韭菜/胡萝卜、浇水，走近院内占位竹床确认睡觉并保存，第二天成熟、左键收获入包；满包保留作物。仅睡觉保存，第二天收获后退出再继续会回到当天早晨。Day 2再休息显示本阶段结束，不进入夏至。原P0场景与测试种子保留用于历史复现。
 
-PR #12文档技术复核PASS及合并事实保留；本轮用户整体认可独立记录，不倒填历史逐项人工清单。所有本机工作在D盘继续，生长/睡觉/存读档等新功能仍待具体方案与实施授权。
+具体规则见 [已确认方案](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)，实际接口/版本/保存见 [状态与存档说明](docs/development/DEMO-LOOP-01_STATE_AND_SAVE.md)，检查与试玩说明见 [实现核验](docs/verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)。本轮实现待审PR不自动合并，新切片人工试玩仍pending；未开始添色/猪/料理/四日整合。PR #11旧提案不合并。
 
 沿用现有 Godot 4.7.2 标准版＋GDScript＋Compatibility。发行方向的相容决定见 [PLAT-01](docs/decisions/PLAT-01.md)；当前 Windows 本地 Demo 不要求 Steam 集成。
 
@@ -30,7 +30,7 @@ PR #12文档技术复核PASS及合并事实保留；本轮用户整体认可独�
 - [Demo V0.1：权威设计、四菜与四日流程、未来验收](docs/gdd/DEMO_V0.1.md)
 - [DEMO-BASELINE-01：替代与保留清单](docs/decisions/DEMO-BASELINE-01.md)
 - [当前项目进度与停止点](PROJECT_PROGRESS.md)
-- [一天经营闭环实施方案（待审）](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md) / [本次文档核验](docs/verification/DEMO-LOOP-01_DOCUMENT_CHECKS.md)
+- [一天经营闭环已确认方案](docs/plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md) / [实现与验证](docs/verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md) / [原方案文档核验](docs/verification/DEMO-LOOP-01_DOCUMENT_CHECKS.md)
 - [制作顺序：未授权实施的里程碑建议](docs/plans/DEMO_V0.1_ROADMAP.md)
 - [架构衔接与待评审参数](docs/development/DEMO_V0.1_ARCHITECTURE.md)
 - [本次文档任务](docs/plans/DEMO-BASELINE-01_DOCUMENT_UPDATE.md) / [真实核验](docs/verification/DEMO-BASELINE-01_DOCUMENT_CHECKS.md)
