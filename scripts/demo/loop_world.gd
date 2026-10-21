@@ -9,6 +9,7 @@ const Inventory = preload("res://scripts/model/inventory.gd")
 const Farm = preload("res://scripts/model/farm_model.gd")
 const Pickups = preload("res://scripts/model/pickup_model.gd")
 
+var rules: Script = Rules
 var inventory: RefCounted
 var farm: RefCounted
 var pickups: RefCounted
@@ -22,59 +23,62 @@ var _pending: Dictionary = {}
 
 
 # 初始配给只在新游戏发放，读档不调用这个入口。
-static func new_game(slot_id: String) -> RefCounted:
+static func new_game(slot_id: String, configuration: Script = Rules) -> RefCounted:
 	if slot_id not in ["a", "b"]:
 		return null
 	var world := new()
 	world.slot = slot_id
+	world.rules = configuration
+	world.player_position = configuration.START
 	world._initialize_models()
-	for item_id in Rules.STARTING:
-		world.inventory.try_add(item_id, Rules.STARTING[item_id])
+	for item_id in configuration.STARTING:
+		world.inventory.try_add(item_id, configuration.STARTING[item_id])
 	return world
 
 
 func _initialize_models() -> void:
 	inventory = Inventory.new()
-	inventory.configure(Rules.DEFINITIONS, 6)
+	inventory.configure(rules.DEFINITIONS, 6)
 	farm = Farm.new()
 	farm.configure(inventory)
-	farm.configure_growth(Rules.CROPS)
+	farm.configure_growth(rules.CROPS)
 	var blocked: Array[Vector2i] = []
-	farm.register_map(Rules.MAP, Rules.ORIGIN, Rules.CELL_SIZE, Rules.DIMENSIONS, blocked, Rules.DISTANCE)
+	farm.register_map(rules.MAP, rules.ORIGIN, rules.CELL_SIZE, rules.DIMENSIONS, blocked, rules.DISTANCE)
 	pickups = Pickups.new()
-	pickups.configure(inventory, Rules.DISTANCE)
+	pickups.configure(inventory, rules.DISTANCE)
 
 
 # 导出纯数据快照，不把场景节点、Resource 或信号写入存档。
 func capture() -> Dictionary:
-	return {"rules":Rules.ID, "slot":slot, "day":day, "map_id":String(Rules.MAP),
+	return {"rules":rules.ID, "slot":slot, "day":day, "map_id":String(rules.MAP),
 		"player":[player_position.x, player_position.y], "inventory":inventory.export_state(),
-		"plots":farm.export_plots(Rules.MAP), "ground":pickups.export_state()}
+		"plots":farm.export_plots(rules.MAP), "ground":pickups.export_state()}
 
 
 # 在独立对象里校验完整快照，全部合法才返回候选，避免坏档污染当前游戏。
-static func from_snapshot(state: Variant) -> Dictionary:
+static func from_snapshot(state: Variant, configuration: Script = Rules) -> Dictionary:
 	if not state is Dictionary or not state.has_all(["rules", "slot", "day", "map_id", "player", "inventory", "plots", "ground"]):
 		return {"ok":false, "reason":&"invalid_world"}
-	if state.rules != Rules.ID or state.slot not in ["a", "b"] or state.map_id != String(Rules.MAP):
+	if state.rules != configuration.ID or state.slot not in ["a", "b"] or state.map_id != String(configuration.MAP):
 		return {"ok":false, "reason":&"invalid_world"}
 	if not _integer(state.day) or int(state.day) not in [1, 2] or not _point(state.player):
 		return {"ok":false, "reason":&"invalid_world"}
 	var point := Vector2(state.player[0], state.player[1])
-	if not Rules.valid_position(point) or not state.inventory is Dictionary or not state.plots is Array or not state.ground is Dictionary:
+	if not configuration.valid_position(point) or not state.inventory is Dictionary or not state.plots is Array or not state.ground is Dictionary:
 		return {"ok":false, "reason":&"invalid_world"}
 	var candidate := new()
+	candidate.rules = configuration
 	candidate._initialize_models()
 	candidate.day = int(state.day)
 	candidate.slot = state.slot
 	candidate.player_position = point
-	if candidate.inventory.restore_state(state.inventory) != &"" or candidate.farm.restore_plots(Rules.MAP, state.plots) != &"" or candidate.pickups.restore_state(state.ground, Rules.MAP) != &"":
+	if candidate.inventory.restore_state(state.inventory) != &"" or candidate.farm.restore_plots(configuration.MAP, state.plots) != &"" or candidate.pickups.restore_state(state.ground, configuration.MAP) != &"":
 		return {"ok":false, "reason":&"invalid_world"}
-	for plot in candidate.farm.get_plots(Rules.MAP).values():
+	for plot in candidate.farm.get_plots(configuration.MAP).values():
 		if int(plot.growth) > candidate.day - 1:
 			return {"ok":false, "reason":&"invalid_world"}
-	for item in candidate.pickups.get_items(Rules.MAP).values():
-		if not Rules.valid_position(item.position):
+	for item in candidate.pickups.get_items(configuration.MAP).values():
+		if not configuration.valid_position(item.position):
 			return {"ok":false, "reason":&"invalid_world"}
 	return {"ok":true, "world":candidate}
 
@@ -88,7 +92,7 @@ func apply_farm(cell: Vector2i, feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
 	_busy = true
-	var result: Dictionary = farm.try_apply(Rules.MAP, cell, feet)
+	var result: Dictionary = farm.try_apply(rules.MAP, cell, feet)
 	if result.ok:
 		changed.emit()
 	_busy = false
@@ -99,7 +103,7 @@ func pickup(feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
 	_busy = true
-	var result: Dictionary = pickups.try_pickup(Rules.MAP, feet)
+	var result: Dictionary = pickups.try_pickup(rules.MAP, feet)
 	if result.ok:
 		changed.emit()
 	_busy = false
@@ -111,18 +115,18 @@ func pickup(feet: Vector2) -> Dictionary:
 func sleep(store: RefCounted, feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
-	if not Rules.valid_position(feet):
+	if not rules.valid_position(feet):
 		return {"ok":false, "reason":&"invalid_position"}
-	if feet.distance_to(Rules.BED) > Rules.DISTANCE:
+	if feet.distance_to(rules.BED) > rules.DISTANCE:
 		return {"ok":false, "reason":&"too_far"}
 	if day >= 2:
 		return {"ok":false, "reason":&"slice_complete"}
 	_busy = true
 	var state := capture()
 	state.day = day + 1
-	state.player = [Rules.WAKE.x, Rules.WAKE.y]
-	state.plots = farm.export_plots(Rules.MAP, true)
-	var prepared := from_snapshot(state)
+	state.player = [rules.WAKE.x, rules.WAKE.y]
+	state.plots = farm.export_plots(rules.MAP, true)
+	var prepared := from_snapshot(state, rules)
 	if not prepared.ok:
 		_busy = false
 		return {"ok":false, "reason":&"invalid_world"}
