@@ -111,7 +111,9 @@ func pickup(feet: Vector2) -> Dictionary:
 func sleep(store: RefCounted, feet: Vector2) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
-	if not Rules.valid_position(feet) or feet.distance_to(Rules.BED) > Rules.DISTANCE:
+	if not Rules.valid_position(feet):
+		return {"ok":false, "reason":&"invalid_position"}
+	if feet.distance_to(Rules.BED) > Rules.DISTANCE:
 		return {"ok":false, "reason":&"too_far"}
 	if day >= 2:
 		return {"ok":false, "reason":&"slice_complete"}

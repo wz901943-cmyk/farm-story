@@ -1,5 +1,7 @@
 # DEMO-LOOP-01｜实际状态与睡觉保存
 
+2026-10-21修复补记：两日整体试玩已获用户认可，见 [确认记录](../verification/DEMO-LOOP-01_OVERALL_CONFIRMATION.md)。竹床位置检查已改为半径10的圆形脚底到床矩形最近点的距离判断，和实际碰撞形状相容；世界操作对无效位置返回invalid_position，对超距离返回too_far，控制器在点击/确认两处复核并显示站位提示，不再将这两种拒绝显示为保存故障。真正的写盘失败仍保留原save_error与不换日语义，并在运行日志打印失败原因。格式/schema、96像素距离、两日边界与正式保存时机不变；修订包未代签用户复测，详见 [修复核验](../verification/DEMO-LOOP-01_BED_SLEEP_FIX.md)。
+
 依据：[用户确认的两日方案](../plans/DEMO-LOOP-01_IMPLEMENTATION_PLAN.md)。这是当前切片接口说明，不是其他Demo系统已实现的声明。新玩法人工试玩待用户确认，详见 [核验记录](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)。
 
 ## 组件与入口

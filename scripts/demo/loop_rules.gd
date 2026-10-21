@@ -12,6 +12,8 @@ const DISTANCE := 96.0
 const START := Vector2(360, 550)
 const BED := Vector2(940, 320)
 const BED_RECT := Rect2(880, 284, 120, 64)
+# 与角色 Feet 圆形碰撞体半径一致；边角要按圆形到矩形的距离判断，不能扩成方角。
+const FEET_RADIUS := 10.0
 const WAKE := Vector2(940, 395)
 const SAVE_ROOT := "D:/farm/userdata/demo-loop-01"
 # Resource 保存物品静态定义，背包只记录物品 ID 和实际数量。
@@ -25,4 +27,8 @@ const STARTING := {&"prototype_hoe":1, &"prototype_watering_can":1, &"chives_see
 
 # 拒绝地图外和竹床内部的位置，避免读档后角色卡在障碍里。
 static func valid_position(point: Vector2) -> bool:
-	return point.is_finite() and Rect2(57.9, 177.9, 1164.2, 460.2).has_point(point) and not BED_RECT.grow(10).has_point(point)
+	if not point.is_finite() or not Rect2(57.9, 177.9, 1164.2, 460.2).has_point(point):
+		return false
+	# 最近点在床内时距离为零；床角外则是圆角距离，与脚底圆形碰撞相容。
+	var closest := point.clamp(BED_RECT.position, BED_RECT.end)
+	return point.distance_squared_to(closest) >= FEET_RADIUS * FEET_RADIUS

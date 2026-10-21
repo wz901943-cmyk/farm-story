@@ -237,6 +237,8 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			if player.global_position.distance_to(Rules.BED) > Rules.DISTANCE:
 				message.text = "请走近竹床再休息。"
+			elif not Rules.valid_position(player.global_position):
+				message.text = "请稍微挪开一点，站稳后再点击竹床。"
 			elif world.day >= 2:
 				_dialog("complete", "本阶段体验到此结束", "可以继续在第二天收获、种植。后续将接入夏至、料理和院落添色。", "继续活动", "")
 			else:
@@ -312,7 +314,11 @@ func _commit_sleep() -> void:
 		message.text = "第2天 · 春分：已保存。浇过水的作物成熟了，可以收获。"
 	elif result.get("uncertain", false):
 		_dialog("resolve_sleep", "保存状态待确认", "先重新检查这次保存，避免重复推进日期。也可返回菜单，重新检查存档。", "重新检查", "返回存档菜单")
+	elif result.reason in [&"too_far", &"invalid_position"]:
+		# 站位可能在确认前后变化；这时没有尝试写盘，不应显示保存故障。
+		_dialog("sleep_unavailable", "暂时无法休息", "请走近竹床，在空地上站稳后再试。日期没有推进。", "返回院子", "")
 	else:
+		print("DAILY_LOOP_SLEEP_FAILURE=", String(result.reason))
 		_dialog("save_error", "保存未完成，日期没有推进", "当前作物和背包没有变化，原有效存档已保留。请检查D盘存储是否可用，稍后可重新休息。", "返回院子", "")
 
 
