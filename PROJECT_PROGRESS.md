@@ -1,5 +1,11 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 当前阶段：双稿矩形/渐变与六目标设计已确认（2026-10-21）
+
+用户“可以，按这个来”确认[六目标](docs/decisions/DEMO-COLOR-03.md)，并指定已上色矩形外缘渐变衔接线稿。区域显露原彩稿，首次按存档；六目标全部完成后补全庭院/小路边角，喂鸡不计必做，不再等待Day 4小聚作为额外条件；先欣赏再收尾。
+
+[方案V4](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)仍是农事最小提案，实际两日包无添色/喂养/料理/招待/莲子/夏作，不可宣称六目标可玩。本轮只[文档核验](docs/verification/DEMO-COLOR-03_DOCUMENT_CHECKS.md)与原Draft PR更新，未编码/运行/构建/合并；main3e8636a和delivery-v4不变。具体参数/格式/业务与结尾保存仍待审，旧历史描述由新决定覆盖。
+
 ## 最新设计：优先触发事件已增补，细节分列待定（2026-10-21）
 
 用户“好，可以加进去”确认[事件清单](docs/decisions/DEMO-COLOR-02.md)的农事局部、首次收获、首次做菜与三次已定绽放；荠菜/喂猪/莲藕只收录后续候选。当前[方案V3.1](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)仍只准备现有两日农事局部/首次收获，做菜及后续事件待真实系统接入，不用假事件。首次粒度/覆盖/节奏/重叠和中断/业务完成点/保存技术细节已单列待细化，产品方向不重复询问。本轮只同步文档、[核验](docs/verification/DEMO-COLOR-02_EVENT_CATALOG_CHECKS.md)及原Draft PR更新；未编码/运行/构建/合并，main3e8636a及delivery-v4保持。
