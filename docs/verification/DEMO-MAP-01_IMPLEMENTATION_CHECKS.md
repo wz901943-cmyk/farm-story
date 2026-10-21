@@ -19,7 +19,7 @@
 | 包内容与原生启动 | build-02/pack-final-checks.json：Debug/Release原生模板无观察器主入口启动、同版本引擎枚举实际PCK均PASS；包含新旧场景及所需脚本/资源，排除docs/tests/外部观察器 |
 | PCK图形与路线 | native-06：最终build-02两次真实窗口、8项PASS，相同版本GUI引擎加载实际PCK与外部只读观察器，实测正常步行/码头/水域；不混称为未修改EXE运行 |
 | 独立EXE图形 | exe-native-02：最终build-02无脚本/观察器的Debug/Release独立EXE各3次、共6次真实窗口/正常关闭，30项PASS；含真实键鼠播种/床角取消确认/收获/960×540缩放/重启回早晨/坏档显式备份恢复与损坏原件保留。只看屏幕像素和实际隔离存档，不注入或遥置游戏状态 |
-| 交付/保护/文档 | delivery-v2两目录/两ZIP共14项交付摘要/ZIP一致性PASS；96项受测源码摘要匹配；两个D盘启动器独立运行PASS。125项范围外版本文件及12个旧档/交付/历史证据目录原文件不变；56份Markdown中362个相对链接有效，完整Demo GDD正文保留，git diff --check通过。详见artifact_manifest_v2.json、launcher-checks/result.json与document_checks.json |
+| 交付/保护/文档 | delivery-v2两目录/两ZIP共14项交付摘要/ZIP一致性PASS；95项源码字节一致，场景末尾空行规范有单独源码/重导出等价核验；两个D盘启动器独立运行PASS。125项范围外版本文件及12个旧档/交付/历史证据目录原文件不变；56份Markdown中362个相对链接有效，完整Demo GDD正文保留，git diff --check通过。详见artifact_manifest_v3.json、launcher-checks/result.json与document_checks.json |
 
 场景远端参考折线角色连续物理行走为776个60Hz物理步、12.933模拟秒；不把模拟秒写成真实墙钟时间。最终build-02真实PCK窗口正常步行墙钟测得Debug13.594秒/Release13.360秒，含各段暂停和纠偏，均低于约20秒参考。旧build-01测得13.407/13.532秒另保留。路线为方案已列折线，不是最短路径证明，实测是在本机AMD Radeon 780M/Compatibility环境，不推广为最低硬件性能结论。
 
@@ -31,6 +31,7 @@
 4. native-01未能激活自身窗口；native-02导出模板不执行外部--script，未得到观察数据；native-03未取得console包装器PID的窗口。改用GUI引擎加载实际PCK和只读观察器，native-04四次图形运行28项通过；独立EXE另做exe-native-01四次、24项检查，不把观察器结果冒充原生EXE。
 5. 扩展坏档恢复检查后model-04虽然89项业务断言均通过，但JSON.parse_string对坏JSON打印ERROR，整轮仍判FAIL；改为JSON实例显式检查parse返回值，model-05与scene-03通过且日志干净。build-01/delivery只保留作修正前对照，最终使用重新导出的build-02及delivery-v2，不覆盖旧产物。
 6. native-05在床角到达辅助中停止：视觉/观察轮询允许的y偏差使目标落在实体角附近，且小位移制动阈值大于完成阈值，辅助无法走到目标。修正辅助短按死区、使用留有余量的近角路径；不改真实碰撞放行。最终独立EXE六次完整操作通过，native-06仅补测最终包远端路线/码头；精确圆角站位仍由场景测试与原76项床回归覆盖，不把该辅助失败改记通过。
+7. 提交时对新增场景的暂存检查发现末尾额外空行，之前未跟踪文件未被工作区diff检查涵盖；清理仅该尾部空行并补充提交。scene_eof_normalization.json记录前后SHA与等价条件，build-03实际主入口/Debug/Release重导出通过；与build-02的PCK逐文件比对仅courtyard编译场景字节不同，场景所有节点/属性相同，其他资源完全一致。delivery-v2保留实际完成六次EXE验证的build-02原字节；artifact_manifest_v3保留规范前摘要和绑定依据，不把build-03称为重跑过原生操作。
 
 全部失败日志保留，不删失败轮次或将故障轮次称作通过；旧测试包不作为最终用户交付。
 

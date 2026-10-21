@@ -2,7 +2,7 @@
 
 ## 当前阶段：占位院落技术交付完成，待用户实走与实现PR评审（2026-10-21）
 
-用户在助手说明可实走地图/碰撞镜头/原两日玩法/Windows包与待审PR范围后明确“进行下一步吧”。PR #17已单独授权普通合并863bf54，本分支feat/demo-map-01从该main建立，以当前1728×864/6×6候选布局为可调实现起点；范围见[地图方案](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)。本次实施证据D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01。新规则demo_map_01/独立D盘存储，不自动迁入旧档；旧场景/用户档/交付保护。实际新主入口、碰撞/镜头/HUD与原两日闭环已实现；89项地图模型、58项界面/物理/路线及原525项适用回归通过，最终Windows包/保护核验见[实施记录](docs/verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)。交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v2，最终逐项结果以该记录与artifact_manifest_v2.json为准；新地图用户试玩未执行，reviewer/reviewed_at/approval_evidence均null。货郎/采集/猪鸡/料理/小聚只占位，不实现后续系统。交付待审实现PR后停止，未授权其合并。
+用户在助手说明可实走地图/碰撞镜头/原两日玩法/Windows包与待审PR范围后明确“进行下一步吧”。PR #17已单独授权普通合并863bf54，本分支feat/demo-map-01从该main建立，以当前1728×864/6×6候选布局为可调实现起点；范围见[地图方案](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)。本次实施证据D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01。新规则demo_map_01/独立D盘存储，不自动迁入旧档；旧场景/用户档/交付保护。实际新主入口、碰撞/镜头/HUD与原两日闭环已实现；89项地图模型、58项界面/物理/路线及原525项适用回归通过，最终Windows包/保护核验见[实施记录](docs/verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)。交付D:/farm/artifacts/DEMO-MAP-01-IMPL-20261021-01/delivery-v2，最终逐项结果以该记录与artifact_manifest_v3.json为准；新地图用户试玩未执行，reviewer/reviewed_at/approval_evidence均null。货郎/采集/猪鸡/料理/小聚只占位，不实现后续系统。交付待审实现PR后停止，未授权其合并。
 
 ## 当前设计：院落招待、饭钱再投入与院门口货郎（2026-10-21）
 

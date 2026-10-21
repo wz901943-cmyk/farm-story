@@ -41,4 +41,4 @@
 
 货郎/收购箱、猪鸡/灶台、荠菜/荷塘、村民/小聚仅占位，不能领取新原料/发钱/换季；新菜/饲料采购与升级仍只是完整Demo设计。小聚区和院门口的位置可供实走评估，货郎造型/精确后续摆位并未冻结。
 
-Windows交付、真实执行轮次/失败、源码与包摘要见实施核验及D盘artifact_manifest_v2.json。原两日用户整体认可保持，新地图用户reviewer/reviewed_at/approval_evidence均null；完成待审实现PR后停止，不自动合并或开始添色等后续系统。
+Windows交付、真实执行轮次/失败、源码与包摘要见实施核验及D盘artifact_manifest_v3.json，包含尾部空行规范的单独绑定依据；交付仍为实际受测build-02原字节。原两日用户整体认可保持，新地图用户reviewer/reviewed_at/approval_evidence均null；完成待审实现PR后停止，不自动合并或开始添色等后续系统。
