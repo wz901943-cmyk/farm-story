@@ -9,6 +9,9 @@ signal selection_confirmed(cell: Vector2i)
 @export var grid_dimensions: Vector2i = Vector2i(24, 9)
 @export_range(1.0, 512.0) var interaction_distance: float = 96.0
 
+# 非空时仅该屏幕安全区接受地图鼠标；原型默认全视口。
+@export var pointer_screen_rect: Rect2 = Rect2()
+
 const NONE := Vector2i(-1, -1)
 const COLORS := {
 	"valid": Color(0.35, 0.94, 0.58),
@@ -87,14 +90,16 @@ func classify(world_point: Vector2) -> Dictionary:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_pointer_viewport = event.position
-		_pointer_active = true
+		_pointer_active = _accept_pointer(_pointer_viewport)
 
 
 # 按钮/弹窗先消费点击，剩余事件才操作地图，避免穿透。
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_pointer_viewport = event.position
-		_pointer_active = true
+		_pointer_active = _accept_pointer(_pointer_viewport)
+		if not _pointer_active:
+			return
 		# 点击当下重新校验，不沿用旧悬停结果；视口坐标先转世界坐标。
 		var result := classify(get_canvas_transform().affine_inverse() * event.position)
 		if result.state == "valid":
@@ -129,6 +134,10 @@ func _process(_delta: float) -> void:
 	status.text = target + "    |    " + last_feedback
 
 
+func _accept_pointer(point: Vector2) -> bool:
+	return pointer_screen_rect.size == Vector2.ZERO or pointer_screen_rect.has_point(point)
+
+
 func _clear_pointer() -> void:
 	_pointer_active = false
 	hover_cell = NONE
@@ -138,7 +147,7 @@ func _clear_pointer() -> void:
 
 func _refresh_pointer() -> void:
 	_pointer_viewport = get_viewport().get_mouse_position()
-	_pointer_active = true
+	_pointer_active = _accept_pointer(_pointer_viewport)
 
 
 func _notification(what: int) -> void:
