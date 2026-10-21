@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1120" viewBox="0 0 1480 1120">
 <rect width="100%" height="100%" fill="#fbfaf7"/>
 <text x="70" y="30" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#27382e">农场物语 · 参考布局修订方案</text>
-<text x="70" y="85" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">V2 / 主屋居后 · 院内荷塘 · 左上鸡圈预留 · 外河小桥与码头</text>
+<text x="70" y="85" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#27382e">V3 / 荠菜移至院内左下 · 其余院落布局保持</text>
 <text x="70" y="126" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#5b6b60">1728 × 864 世界像素 / 约 2.28 屏 / 院子适当加深；坐标与尺寸仍待审</text>
 <rect x="70.0" y="190.0" width="1296.0" height="648.0" fill="#eceee3" stroke="#657166" stroke-width="2"/>
 <rect x="154.0" y="238.0" width="972.0" height="420.0" fill="#eee9d9" stroke="#b8b7a9" stroke-width="1"/>
@@ -37,7 +37,7 @@
 <rect x="970.0" y="244.0" width="144.0" height="90.0" fill="#cfb3a5" stroke="#657166" stroke-width="2"/>
 <rect x="178.0" y="262.0" width="144.0" height="90.0" fill="#d8cdb1" stroke="#657166" stroke-width="2"/>
 <rect x="754.0" y="676.0" width="72.0" height="36.0" fill="#dfc986" stroke="#657166" stroke-width="2"/>
-<rect x="286.0" y="694.0" width="36.0" height="36.0" fill="#a8bd8f" stroke="#657166" stroke-width="2"/>
+<rect x="178.0" y="568.0" width="72.0" height="36.0" fill="#a8bd8f" stroke="#657166" stroke-width="2"/>
 <rect x="970.0" y="478.0" width="144.0" height="108.0" fill="#aed3d7" stroke="#657166" stroke-width="2"/>
 <circle cx="997.0" cy="498.25" r="7" fill="#89aa87"/>
 <circle cx="1033.0" cy="498.25" r="7" fill="#89aa87"/>
@@ -68,7 +68,7 @@
 <text x="758.5" y="683.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">收购箱</text>
 <text x="988.0" y="518.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#27382e">院内荷塘</text>
 <text x="187.75" y="282.25" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#27382e">鸡圈（预留）</text>
-<text x="244.0" y="700.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">荠菜</text>
+<text x="182.5" y="577.0" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">荠菜</text>
 <text x="1225.0" y="331.75" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">景观小桥</text>
 <text x="1204.0" y="697.75" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#27382e">小码头</text>
 <text x="178.0" y="398.5" dominant-baseline="text-before-edge" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#27382e">树下小聚</text>
