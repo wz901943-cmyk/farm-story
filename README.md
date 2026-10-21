@@ -1,5 +1,9 @@
 # 农场物语 · Farm Story
 
+## 当前状态补记（2026-10-21）
+
+两日闭环及竹床修复已随PR #15合并main90dc87d，原整体试玩认可有效。当前仅准备[小院落占位布局方案](docs/plans/DEMO-MAP-01_LAYOUT_PLAN.md)/[布局图](docs/plans/DEMO-MAP-01_LAYOUT.svg)/[文档核验](docs/verification/DEMO-MAP-01_DOCUMENT_CHECKS.md)，约1～2屏与短动线为方向，具体1728×720/6×6等仍proposed，尚未修改游戏或进行实走。地图原型先于添色实施；[PR #16添色方案](https://github.com/wz901943-cmyk/farm-story/pull/16)仍Draft待审，本地图文档不依赖它、不合并。最新门禁见[进度](PROJECT_PROGRESS.md)，以下工程/试玩/待合并文字为历史快照。
+
 以江南临河院落为舞台的 Godot Windows PC 乡村生活 Demo。通过种田、养猪、采集、烹饪与出售，让黑白线稿逐渐恢复色彩；春分到夏至，共四游戏日，目标约 40 分钟。
 
 > **当前唯一产品基线：[Demo V0.1](docs/gdd/DEMO_V0.1.md)。** 用户已明确“旧的不要了，以新的为准”；旧深度生活/奇幻战斗/大村多地图等方案已被取代，不是默认后续计划。历史文件与提交仅供追溯，见 [替代决定](docs/decisions/DEMO-BASELINE-01.md)。

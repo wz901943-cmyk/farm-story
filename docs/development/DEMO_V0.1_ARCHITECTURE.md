@@ -1,5 +1,7 @@
 # Demo V0.1｜架构衔接与实施边界
 
+2026-10-21地图准备补记：PR #15已合并main90dc87d，两日整体认可有效。当前[DEMO-MAP-01方案](../plans/DEMO-MAP-01_LAYOUT_PLAN.md)先准备约1～2屏院落布局，不改工程；添色PR #16仍独立Draft待审。新布局不能只换场景坐标：LoopRules的地图/农田/床/站位、LoopWorld的恢复校验、碰撞几何、镜头下鼠标变换和HUD安全区需在获实施授权后同步衔接。新规则IDdemo_map_01/独立目录、schema 1外层复用和跟随镜头仅proposed，不表示已迁档或自动采用添色schema 2。地图实走后再评审添色几何与版本，不依赖未合并PR #16；实际当前格式见[两日状态](DEMO-LOOP-01_STATE_AND_SAVE.md)。
+
 更新：2026-10-21；产品依据：[Demo GDD](../gdd/DEMO_V0.1.md)；状态：首个两日切片已授权实现，其余总体拆分仍为建议，未冻结永久字段/格式。
 
 最新两日切片：用户已审阅方案并明确授权开发。当前 `feat/demo-loop-01` 基于main e786a49，新增 `scripts/demo/loop_rules/world/store/controller/tiles` 与 `scenes/demo/daily_loop.tscn`，复用Inventory/FarmModel/PickupModel并补足值快照校验；世界日结算先持久提交再发布，UI恢复失败暂停并重新读取。当前JSON schema 1仅用于本切片两个槽，详见 [实际状态/保存接口](DEMO-LOOP-01_STATE_AND_SAVE.md)及 [实现核验](../verification/DEMO-LOOP-01_IMPLEMENTATION_CHECKS.md)。下文“未实施/未批准格式/无新模块”为此前准备快照，不再描述本切片；其余系统职责仍是后续建议，不能扩张本次授权。
