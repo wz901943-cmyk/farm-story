@@ -54,10 +54,10 @@ func _run() -> void:
 		_check("approach_valid_"+id, Rules.valid_position(Rules.APPROACHES[id]))
 	for id in Rules.SOLIDS:
 		_check("solid_center_rejected_"+id, not Rules.valid_position(Rules.SOLIDS[id].get_center()))
-	for point in [Vector2(-1, 300), Vector2(1729, 300), Vector2(300, -1), Vector2(300, 865), Vector2(INF, 200), Vector2(NAN, 200)]:
+	for point in [Vector2(-1, 300), Vector2(1729, 300), Vector2(300, -1), Vector2(300, Rules.SIZE.y + 1), Vector2(INF, 200), Vector2(NAN, 200)]:
 		_check("outside_or_nonfinite_"+str(point), not Rules.valid_position(point))
-	_check("front_gate_and_side_gate_open", Rules.valid_position(Vector2(768, 632)) and Rules.valid_position(Vector2(1416, 312)))
-	_check("dock_is_land_but_its_water_edges_block", Rules.valid_position(Vector2(1632, 696)) and not Rules.valid_position(Vector2(1632, 667)) and not Rules.valid_position(Vector2(1632, 725)) and not Rules.valid_position(Vector2(1685, 696)))
+	_check("front_gate_and_side_gate_open", Rules.valid_position(Vector2(768, 728)) and Rules.valid_position(Vector2(1416, 312)))
+	_check("dock_is_land_but_its_water_edges_block", Rules.valid_position(Vector2(1632, 792)) and not Rules.valid_position(Vector2(1632, 763)) and not Rules.valid_position(Vector2(1632, 821)) and not Rules.valid_position(Vector2(1685, 792)))
 	_check("bridge_rail_and_bridge_water_block", not Rules.valid_position(Vector2(1524, 200)) and not Rules.valid_position(Vector2(1600, 200)))
 	_check("inside_herbs_remain_walkable", Rules.valid_position(Rules.HERBS.get_center()))
 	for cell in [Vector2i.ZERO, Vector2i(5, 5)]:

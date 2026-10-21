@@ -1,5 +1,8 @@
 # DEMO-MAP-01｜占位院落实施与技术核验
 
+2026-10-21最新修订为院子加深/两格通道/扩大小聚区，最新包delivery-v4，见[空间修订核验](DEMO-MAP-01_SPACE_REVISION.md)与space-revision/manifest.json。下文初版测试与EOF绑定仅对应原包，不计作本次重新执行。
+
+
 2026-10-21追加田地动线修订已完成针对性核验，最新试玩包为delivery-v3；见[修订核验](DEMO-MAP-01_LANE_REVISION.md)与lane-revision/manifest.json。下文build-02/delivery-v2/源码绑定及失败记录保留为初版历史，不表示修订包重跑了所有历史检查。
 
 
