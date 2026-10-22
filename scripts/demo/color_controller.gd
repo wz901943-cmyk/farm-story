@@ -1,0 +1,103 @@
+extends "res://scripts/demo/courtyard_controller.gd"
+## 添色规则独立入口；菜单、终点和睡觉提示只影响新切片。
+
+const ColorWorld = preload("res://scripts/demo/color_world.gd")
+const ColorRules = preload("res://scripts/demo/color_rules.gd")
+
+
+func _ready() -> void:
+	world_script = ColorWorld
+	super._ready()
+
+
+func _show_menu() -> void:
+	_clear_modal()
+	modal_kind = "menu"
+	_label(menu_title,27)
+	_label("播种浇水 → 睡到第二天 → 收获让田格慢慢上色。\n再睡一次保存，第三天早晨重进仍保留颜色。仅睡觉保存。",18)
+	for slot in ["a","b"]:
+		var info: Dictionary = store.inspect_slot(slot)
+		var detail := "尚未保存"
+		if info.primary.ok:
+			detail = "第%d天 · %s" % [int(info.primary.world.day),"已到切片终点" if int(info.primary.world.day)==3 else "春分早晨"]
+		elif info.backup.ok:
+			detail = "原档不可读，可显式恢复备份"
+		elif info.exists:
+			detail = "原文件已保留，无法继续或覆盖"
+		_label("存档 %s：%s" % [slot.to_upper(),detail],18)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation",8)
+		_content.add_child(row)
+		menu_buttons[slot+"_new"] = _button(row,"新游戏",_choose_new.bind(slot))
+		var continued := _button(row,"继续游戏",_choose_continue.bind(slot))
+		continued.disabled = not info.primary.ok
+		menu_buttons[slot+"_continue"] = continued
+		var recovery := _button(row,"恢复备份",_request_recovery.bind(slot))
+		recovery.disabled = info.primary.ok or not info.backup.ok or store.has_foreign_save(slot)
+		menu_buttons[slot+"_recover"] = recovery
+	_button(_content,"退出",_request_quit)
+
+
+func _choose_new(slot: String) -> void:
+	if store.has_foreign_save(slot):
+		_dialog("menu_error","这个存档不属于当前切片","原文件已保留，请使用空槽。","返回存档菜单","")
+		return
+	var info: Dictionary = store.inspect_slot(slot)
+	if info.exists and not info.primary.ok:
+		_dialog("menu_error","原存档需要检查","请先保留原文件。有有效备份时，可在菜单显式恢复。","返回存档菜单","")
+		return
+	super._choose_new(slot)
+
+
+func _refresh_world() -> void:
+	super._refresh_world()
+	if world == null or _view_error:
+		return
+	tiles.bind_world(world)
+	summary.text = "存档 %s · 第%d天 · %s    金币 — / 体力 —" % [world.slot.to_upper(),world.day,"夏至早晨（切片终点）" if world.day==3 else "春分"]
+	guide.text = first_day_guide if world.day==1 else ("第二天：收获后田格3秒上色，再到竹床睡觉保存。" if world.day==2 else "已保存收获与颜色 · 可以欣赏院落；夏季经营后续开放。")
+
+
+func _input(event: InputEvent) -> void:
+	if not _ready_for_world or world == null or modal_kind != "":
+		return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed and world_input_allowed(event.position):
+		var point: Vector2 = get_canvas_transform().affine_inverse()*event.position
+		if ColorRules.BED_RECT.grow(8).has_point(point):
+			get_viewport().set_input_as_handled()
+			if not ColorRules.can_reach_bed(player.global_position):
+				message.text = "请走近竹床，在空地站稳后休息。"
+			elif world.day>=3:
+				_dialog("complete","已到添色切片终点","第三天早晨的颜色与收获已经保存。可以回看院落，夏季经营后续开放。","回看院落","")
+			else:
+				_dialog("sleep","睡到明天并保存？","会保存当前农田、背包和已恢复的颜色。"+("明早到达本切片终点。" if world.day==2 else "浇过水的作物会成熟。"),"睡觉并保存")
+
+
+func _on_cell(cell: Vector2i) -> void:
+	if world != null and world.day>=3 and modal_kind=="":
+		message.text = "已到切片终点；当前只回看已保存的院落。"
+		return
+	super._on_cell(cell)
+
+
+func _commit_sleep() -> void:
+	super._commit_sleep()
+	if world != null and world.day==3 and modal_kind=="":
+		message.text = "第3天早晨：已保存收获与颜色，退出重进仍会保留。"
+
+
+func _resolve_sleep() -> void:
+	super._resolve_sleep()
+	if world != null and modal_kind=="":
+		message.text = "保存已确认，已进入第%d天；读档不会重复成长或上色。" % world.day
+
+
+func _leave_world() -> void:
+	tiles.clear_animations()
+	super._leave_world()
+
+
+func _draw() -> void:
+	if world != null:
+		for pile in world.pickups.get_items(ruleset.MAP).values():
+			draw_circle(pile.position,10,Color("8d877d"))
