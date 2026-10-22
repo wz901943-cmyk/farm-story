@@ -1,5 +1,7 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+2026-10-22最新边界采纳：Day 3早晨作为新添色切片终点，见[DEMO-COLOR-05](docs/decisions/DEMO-COLOR-05_DAY3_SAVE_BOUNDARY.md)。用户选中“Day 2收获上色→晚上睡觉保存→Day 3醒来→退出重进颜色仍在；夏季经营后续接，旧两日版本保留”的建议，回复“可以，按照你这个来”。据此同步方案与原Draft PR #16；仅睡觉保存/3秒/成功收获触发保持，不开放Day 4或夏季经营。旧“新切片停Day 2/含色仅隔离验证/不加Day 3”被覆盖；实际游戏仍delivery-v4/两日六槽，本轮未编码/运行/构建/合并，technical_review=pending，技术人工字段null。
+
 2026-10-22最新：分层素材与统一3秒已获用户确认，见[DEMO-COLOR-04](docs/decisions/DEMO-COLOR-04_LAYERED_INK.md)。同画布透明线稿常显、下方无描边色块受遮罩显露；田格/设施/整院均以3秒为可调起点，覆盖旧两整张图和分级时长建议。用户“好，下一步吧”仅授权[Godot接入准备](docs/plans/DEMO-COLOR-01_GODOT_INTEGRATION.md)、文档核验与原Draft PR #16更新。实际游戏仍delivery-v4/两日六槽，Day 2无下一次睡觉；technical_review=pending，未授权编码/引擎运行/构建/新游戏试玩/合并。原图、小样01/02、旧档及历史证据保持，旧日期冲突快照由本条覆盖。
 
 2026-10-22最新采纳：用户对上一轮收尾/中断处理/现有数值草案/第五天观察项建议回复“可以，按你的这个来”。[DEMO-DESIGN-REVIEW-01](docs/decisions/DEMO-DESIGN-REVIEW-01.md)记录approved_by_user：全彩后自由欣赏→睡觉保存→字幕、读档回彩院；料理暂停、退出保留材料、未上菜可取消、已上桌吃完回应结算再睡；36格/叠99/25%返种及既有配给/用量/产出间隔/价格表采纳为可调Demo起点。第五天仍未齐只列完整试玩观察项，兜底不算已解决。具体视觉/手势/UI/原子提交/schema等仍分项待审，不把其他proposed一起批准；仅文档/核验与原Draft PR #16更新，不编码/运行/构建/新试玩/合并。此前数值/收尾待采纳是旧日期状态，实际游戏仍delivery-v4/两日六槽；main和旧档/证据保持。
