@@ -59,7 +59,7 @@ func _save(state: Dictionary, slot: String, expected_token: String) -> Dictionar
 		return _failure(&"save_conflict")
 	var commit := Crypto.new().generate_random_bytes(16).hex_encode()
 	var body := JSON.stringify(_canonical(state), "", true, true)
-	var text := JSON.stringify({"schema":1, "slot":slot, "commit":commit,
+	var text := JSON.stringify({"schema":_schema_version(), "slot":slot, "commit":commit,
 		"checksum":body.sha256_text(), "world":state}, "", true, true)
 	var temporary := path_for(slot, ".tmp.json")
 	var error := _write_verified(temporary, text)
@@ -127,7 +127,7 @@ func _read(path: String, slot: String) -> Dictionary:
 	if json.parse(text) != OK or not json.data is Dictionary:
 		return result
 	var data: Dictionary = json.data
-	if not data.has_all(["schema", "slot", "commit", "checksum", "world"]) or (not data.schema is float and not data.schema is int) or data.schema != 1 or data.slot != slot:
+	if not data.has_all(["schema", "slot", "commit", "checksum", "world"]) or (not data.schema is float and not data.schema is int) or data.schema != _schema_version() or data.slot != slot:
 		return result
 	if not data.commit is String or data.commit.length() != 32 or not data.checksum is String or not data.world is Dictionary:
 		return result
@@ -194,3 +194,8 @@ func _read_committed(path: String, slot: String) -> Dictionary:
 
 func _failure(reason: StringName) -> Dictionary:
 	return {"ok":false, "reason":reason}
+
+
+# 子规则可显式选择自己的文件版本；旧Store默认仍为schema 1。
+func _schema_version() -> int:
+	return 1

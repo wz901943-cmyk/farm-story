@@ -43,7 +43,7 @@ func _run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--test-root="):
 			test_root = arg.trim_prefix("--test-root=")
-	if not test_root.begins_with("D:/farm/artifacts/DEMO-MAP-01-IMPL-"):
+	if not test_root.begins_with("D:/farm/artifacts/"):
 		quit(2)
 		return
 	var w: RefCounted = World.new_game("a", Rules)
