@@ -22,7 +22,7 @@ script = ExtResource("1_controller")
 ruleset = ExtResource("6_rules")
 store_script = ExtResource("7_store")
 menu_title = "农场物语 · 田地添色试玩"
-first_day_guide = "第一天：开垦、播种、浇水 → 竹床睡觉；第二天收获上色，再睡觉保存。"
+first_day_guide = "第一天：锄地3秒上色 → 播种看种子 → 浇水看水痕 → 竹床睡觉。"
 
 [node name="MapVisual" type="Node2D" parent="."]
 z_index = -3

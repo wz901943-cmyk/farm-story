@@ -19,6 +19,8 @@ var player_position: Vector2 = Rules.START
 var file_token: String = ""
 # 只保存稳定的恢复格；动画半径与Tween不进业务状态。
 var restored: Array[Vector2i] = []
+# 锄地只恢复田格颜色，首次收获目标必须等真实收获成功。
+var first_harvest: bool = false
 # 操作或核验提交期间禁止重入，避免重复结算；_pending 留存待核对的候选。
 var _busy: bool = false
 var _pending: Dictionary = {}
@@ -105,8 +107,10 @@ func apply_farm(cell: Vector2i, feet: Vector2) -> Dictionary:
 	var candidate: RefCounted = decoded.world
 	var result: Dictionary = candidate.farm.try_apply(rules.MAP, cell, feet)
 	if result.ok:
-		if result.reason == &"harvest" and cell not in candidate.restored:
+		if result.reason == &"till" and cell not in candidate.restored:
 			candidate.restored.append(cell)
+		if result.reason == &"harvest":
+			candidate.first_harvest = true
 		var checked := from_snapshot(candidate.capture(), rules)
 		if not checked.ok:
 			_busy = false
@@ -182,6 +186,7 @@ func _publish(candidate: RefCounted, token: String) -> void:
 	player_position = candidate.player_position
 	file_token = token
 	restored = candidate.restored.duplicate()
+	first_harvest = candidate.first_harvest
 	changed.emit()
 
 
@@ -197,7 +202,7 @@ func _color_snapshot() -> Dictionary:
 	var cells: Array = []
 	for cell in restored:
 		cells.append([cell.x, cell.y])
-	return {"restored":cells, "first_harvest":not restored.is_empty(), "goals":[] if restored.is_empty() else ["CY-G01"]}
+	return {"restored":cells, "first_harvest":first_harvest, "goals":["CY-G01"] if first_harvest else []}
 
 
 func _restore_color(value: Variant) -> bool:
@@ -213,8 +218,13 @@ func _restore_color(value: Variant) -> bool:
 		if cell.x < 0 or cell.y < 0 or cell.x >= rules.DIMENSIONS.x or cell.y >= rules.DIMENSIONS.y or cell in result or not farm.get_plot(rules.MAP,cell).tilled:
 			return false
 		result.append(cell)
-	var any := not result.is_empty()
-	if value.first_harvest != any or value.goals != (["CY-G01"] if any else []) or (day == 1 and any):
+	if value.goals != (["CY-G01"] if value.first_harvest else []):
 		return false
+	if value.first_harvest and (day == 1 or result.is_empty()):
+		return false
+	for cell: Vector2i in farm.get_plots(rules.MAP):
+		if farm.get_plot(rules.MAP,cell).tilled and cell not in result:
+			return false
 	restored = result
+	first_harvest = value.first_harvest
 	return true

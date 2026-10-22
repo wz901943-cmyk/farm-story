@@ -1,5 +1,7 @@
 # DEMO-COLOR-01｜分层田格、3秒墨洇与Day 3保存终点的Godot接入准备（本农事切片已实施）
 
+2026-10-22当前田格修订：[DEMO-FARM-FEEDBACK-01](../decisions/DEMO-FARM-FEEDBACK-01.md)以用户11张原图实现各农事阶段，第一次成功锄地上色，后续状态保持颜色、切换素材；首次收获目标另记。覆盖本文件田格旧“收获才上色/程序作物占位/schema 2”描述。schema 3/新规则/独立D盘档为新语义保护措施，旧档/旧包不迁移覆盖。实现与真实验证见[核验](../verification/DEMO-FARM-FEEDBACK-01_IMPLEMENTATION_CHECKS.md)，本地待用户试玩，未推送合并或开始后续料理/其他系统；其余路线仍按各自门禁。
+
 2026-10-22添色实施收尾：用户“可以，你审阅好就可以开始了”授权受委托技术审阅后开发/验证/Windows试玩包/待审实现PR，见[审阅与范围](../verification/DEMO-COLOR-01_TECHNICAL_REVIEW.md)。本切片已实现分层田格、真实成功收获后3秒墨洇、独立连续动画、schema 2/独立D盘档、Day 2睡觉保存到Day 3早晨终点并读档保色；真实执行与失败轮次见[实现核验](../verification/DEMO-COLOR-01_IMPLEMENTATION_CHECKS.md)。新模型88项、场景21项、旧14组682项、进程边界4项、双包资源各14项、原生EXE四次32项及GPU观察器5项通过；用户试玩pending/null，实现PR不合并。新包D:/farm/artifacts/DEMO-COLOR-01-IMPL-20261022-01/delivery，旧包/旧档/旧认可保留。分支feat/demo-color-01基于未合并文档PR #16头4d32008，暂以该文档分支为实现PR base；main3e8636a、PR #16/#11不合并。不做夏季经营或其他系统。下方旧未授权编码/待审/未实现/仅隔离含色保存是准备阶段快照，按对应范围历史理解；未覆盖的全院/料理/终局方案仍待实施。
 
 2026-10-22最新边界采纳：Day 3早晨作为新添色切片终点，见[DEMO-COLOR-05](../decisions/DEMO-COLOR-05_DAY3_SAVE_BOUNDARY.md)。用户选中“Day 2收获上色→晚上睡觉保存→Day 3醒来→退出重进颜色仍在；夏季经营后续接，旧两日版本保留”的建议，回复“可以，按照你这个来”。据此同步方案与原Draft PR #16；仅睡觉保存/3秒/成功收获触发保持，不开放Day 4或夏季经营。旧“新切片停Day 2/含色仅隔离验证/不加Day 3”被覆盖；实际游戏仍delivery-v4/两日六槽，本轮未编码/运行/构建/合并，technical_review=pending，技术人工字段null。

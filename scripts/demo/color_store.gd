@@ -1,11 +1,11 @@
 extends "res://scripts/demo/loop_store.gd"
-## 新规则的schema 2与目录边界；两种旧Store继续使用原版本与目录。
+## 新规则的schema 3与目录边界；两种旧Store继续使用原版本与目录。
 
 const Rules = preload("res://scripts/demo/color_rules.gd")
 
 
 func _schema_version() -> int:
-	return 2
+	return 3
 
 
 func configure(directory: String, validator: Callable) -> bool:
@@ -24,7 +24,7 @@ func _read(path: String, slot: String) -> Dictionary:
 	if parser.parse(result.text) != OK or not parser.data is Dictionary:
 		return result
 	var data: Dictionary = parser.data
-	if data.get("schema") != 2:
+	if data.get("schema") != 3:
 		result.ok = false
 		result.reason = &"unsupported_schema"
 	elif data.get("world") is Dictionary and data.world.get("rules") != Rules.ID:

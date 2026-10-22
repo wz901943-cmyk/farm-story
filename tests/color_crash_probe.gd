@@ -23,7 +23,7 @@ func _run() -> void:
 		if expected and value.ok:
 			var w: RefCounted=World.from_snapshot(value.world).world
 			passed=passed and w.day==(3 if existing and boundary=="after" else 2)
-			passed=passed and (w.restored==[Vector2i.ZERO] if existing and boundary=="after" else w.restored.is_empty())
+			passed=passed and w.restored==[Vector2i.ZERO] and w.first_harvest==(existing and boundary=="after")
 		print("COLOR_CRASH=",JSON.stringify({"result":"PASS" if passed else "FAIL","existing":existing,"boundary":boundary,"loaded":value.ok,"day":value.world.day if value.ok else -1}))
 		quit(0 if passed else 1);return
 	var w: RefCounted=World.new_game("a")

@@ -3,7 +3,7 @@ extends RefCounted
 ## 尺寸/坐标为本次可调试玩起点，经营设施仅占位。
 
 const Legacy = preload("res://scripts/demo/loop_rules.gd")
-const ID := "demo_color_01"
+const ID := "demo_farm_feedback_01"
 const MAP := &"courtyard"
 const SIZE := Vector2(1728, 960)
 const ORIGIN := Vector2(816, 336)
@@ -15,7 +15,7 @@ const START := Vector2(768, 432)
 const BED_RECT := Rect2(336, 240, 120, 64)
 const BED := Vector2(396, 272)
 const WAKE := Vector2(396, 348)
-const SAVE_ROOT := "D:/farm/userdata/demo-color-01"
+const SAVE_ROOT := "D:/farm/userdata/demo-farm-feedback-01"
 const DEFINITIONS := Legacy.DEFINITIONS
 const CROPS := Legacy.CROPS
 const STARTING := Legacy.STARTING

@@ -14,7 +14,7 @@ func _show_menu() -> void:
 	_clear_modal()
 	modal_kind = "menu"
 	_label(menu_title,27)
-	_label("播种浇水 → 睡到第二天 → 收获让田格慢慢上色。\n再睡一次保存，第三天早晨重进仍保留颜色。仅睡觉保存。",18)
+	_label("锄地让田格慢慢上色 → 播种看种子 → 浇水看水痕。\n睡觉后作物成熟；收获回彩色空田。仅睡觉保存，至第三天早晨。",18)
 	for slot in ["a","b"]:
 		var info: Dictionary = store.inspect_slot(slot)
 		var detail := "尚未保存"
@@ -55,7 +55,7 @@ func _refresh_world() -> void:
 		return
 	tiles.bind_world(world)
 	summary.text = "存档 %s · 第%d天 · %s    金币 — / 体力 —" % [world.slot.to_upper(),world.day,"夏至早晨（切片终点）" if world.day==3 else "春分"]
-	guide.text = first_day_guide if world.day==1 else ("第二天：收获后田格3秒上色，再到竹床睡觉保存。" if world.day==2 else "已保存收获与颜色 · 可以欣赏院落；夏季经营后续开放。")
+	guide.text = first_day_guide if world.day==1 else ("第二天：辨认成熟作物并收获；田色保留，再到竹床睡觉保存。" if world.day==2 else "已保存收获与颜色 · 可以欣赏院落；夏季经营后续开放。")
 
 
 func _input(event: InputEvent) -> void:

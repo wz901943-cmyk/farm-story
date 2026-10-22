@@ -42,7 +42,7 @@ func _total(w: RefCounted,id: StringName) -> int:
 	return total
 
 func _observed() -> void:
-	observed=watched.restored==[Vector2i.ZERO] and _total(watched,&"chives")==1 and watched.farm.get_plot(Rules.MAP,Vector2i.ZERO).seed_id==&""
+	observed=watched.restored==[Vector2i.ZERO,Vector2i(1,0)] and watched.first_harvest and _total(watched,&"chives")==1 and watched.farm.get_plot(Rules.MAP,Vector2i.ZERO).seed_id==&""
 	reentry=watched.apply_farm(Vector2i.ZERO,_feet())
 
 func _write(path: String,text: String) -> void:
@@ -57,24 +57,34 @@ func _run() -> void:
 	var disk:=_store("normal")
 	var w: RefCounted=World.new_game("a")
 	_check("new_has_six_slots_no_formal_save_no_color",w.inventory.capacity()==6 and w.restored.is_empty() and not disk.inspect_slot("a").exists)
+	var untouched: Dictionary=w.capture()
+	w.inventory.select_slot(1)
+	untouched=w.capture()
+	_check("watering_untilled_fails_without_color",not w.apply_farm(Vector2i.ZERO,_feet()).ok and w.capture()==untouched)
 	_plant(w)
 	_plant(w,Vector2i(1,0),3)
-	_check("plant_water_never_restore",w.restored.is_empty())
+	_check("tilling_restores_both_without_harvest_goal",w.restored==[Vector2i.ZERO,Vector2i(1,0)] and not w.first_harvest and w.capture().color.goals.is_empty())
+	_check("day1_colored_snapshot_is_valid",World.from_snapshot(w.capture()).ok)
 	var before: Dictionary=w.capture()
+	w.inventory.select_slot(0)
+	before=w.capture()
+	_check("repeat_till_fails_without_mutation",not w.apply_farm(Vector2i.ZERO,_feet()).ok and w.capture()==before)
+	w.inventory.select_slot(1)
+	before=w.capture()
 	_check("far_failure_keeps_whole_world",not w.apply_farm(Vector2i.ZERO,Rules.WAKE).ok and w.capture()==before)
-	_check("first_real_sleep_day2",w.sleep(disk,Rules.WAKE).ok and w.day==2 and w.restored.is_empty())
+	_check("first_real_sleep_day2",w.sleep(disk,Rules.WAKE).ok and w.day==2 and w.restored.size()==2 and not w.first_harvest)
 	var day2: Dictionary=disk.load_world("a")
-	_check("day2_real_file_loaded",day2.ok and day2.world.day==2 and day2.world.color.restored.is_empty())
+	_check("day2_real_file_loaded",day2.ok and day2.world.day==2 and day2.world.color.restored.size()==2 and not day2.world.color.first_harvest)
 	watched=w;w.changed.connect(_observed)
 	var result: Dictionary=w.apply_farm(Vector2i.ZERO,_feet())
 	w.changed.disconnect(_observed)
 	_check("successful_harvest_atomic_observation",result.ok and result.reason==&"harvest" and observed)
 	_check("changed_reentry_denied",not reentry.ok and reentry.reason==&"busy")
-	_check("color_does_not_write_until_sleep",disk.load_world("a").world.color.restored.is_empty())
-	_check("unsaved_reload_day2_rolls_back_both",World.from_snapshot(disk.load_world("a").world).world.restored.is_empty() and _total(World.from_snapshot(disk.load_world("a").world).world,&"chives")==0)
+	_check("harvest_goal_does_not_write_until_sleep",not disk.load_world("a").world.color.first_harvest)
+	_check("unsaved_reload_day2_rolls_back_both",World.from_snapshot(disk.load_world("a").world).world.restored.size()==2 and not World.from_snapshot(disk.load_world("a").world).world.first_harvest and _total(World.from_snapshot(disk.load_world("a").world).world,&"chives")==0)
 	# 当前仍选水壶：收获后的第二次点击可以正常浇水，但不能再发物/恢复。
 	w.apply_farm(Vector2i.ZERO,_feet())
-	_check("repeat_click_no_extra_harvest_or_restore",w.restored==[Vector2i.ZERO] and _total(w,&"chives")==1)
+	_check("repeat_click_no_extra_harvest_or_restore",w.restored==[Vector2i.ZERO,Vector2i(1,0)] and _total(w,&"chives")==1)
 	_check("second_cell_independent",w.apply_farm(Vector2i(1,0),_feet(Vector2i(1,0))).ok and w.restored.size()==2)
 	_check("new_day3_sleep_saves_colors",w.sleep(disk,Rules.WAKE).ok and w.day==3 and w.restored.size()==2)
 	var loaded: Dictionary=disk.load_world("a")
@@ -85,6 +95,9 @@ func _run() -> void:
 	_check("endpoint_no_farming_or_pickup",not restored.apply_farm(Vector2i.ZERO,_feet()).ok and not restored.pickup(_feet()).ok and restored.capture()==before)
 	_check("independent_b_new_lineart",World.new_game("b").restored.is_empty() and not disk.inspect_slot("b").exists)
 	_check("backup_contains_previous_valid_day2",disk.inspect_slot("a").backup.ok and disk.inspect_slot("a").backup.world.day==2)
+	var missing_color: Dictionary=w.capture()
+	missing_color.color.restored=[]
+	_check("reject_tilled_plot_without_restoration",not World.from_snapshot(missing_color).ok)
 	var invalids: Array=[]
 	for kind in ["missing","duplicate","outside","float","first","goal","day1","untilled"]:
 		var state: Dictionary=loaded.world.duplicate(true)
@@ -104,7 +117,7 @@ func _run() -> void:
 	_plant(full);full.sleep(full_disk,Rules.WAKE)
 	full.inventory.try_add(&"chives",99);full.inventory.try_add(&"carrot",99)
 	before=full.capture()
-	_check("full_inventory_harvest_keeps_plant_and_color",not full.apply_farm(Vector2i.ZERO,_feet()).ok and full.capture()==before and full.restored.is_empty())
+	_check("full_inventory_harvest_keeps_plant_and_color",not full.apply_farm(Vector2i.ZERO,_feet()).ok and full.capture()==before and full.restored==[Vector2i.ZERO] and not full.first_harvest)
 	for fault in ["write","partial","close","readback","backup","replace","backup_replace","uncertain","uncertain_before","replace_report_error"]:
 		var io:=_store("fault_"+fault,true)
 		var game:=World.new_game("a")
@@ -118,18 +131,18 @@ func _run() -> void:
 			_check(fault+"_failure_keeps_current_world",game.capture()==before)
 		_check(fault+"_color_not_lost",game.restored==[Vector2i.ZERO] and game.day in [2,3])
 		var primary: Dictionary=io.load_world("a")
-		_check(fault+"_disk_consistent",primary.ok and primary.world.day==game.day and (primary.world.color.restored.size()==1 if game.day==3 else primary.world.color.restored.is_empty()))
+		_check(fault+"_disk_consistent",primary.ok and primary.world.day==game.day and primary.world.color.restored.size()==1 and primary.world.color.first_harvest==(game.day==3))
 		io.fault=""
 		if game.day==2:
 			_check(fault+"_retry_once_to_day3",game.sleep(io,Rules.WAKE).ok and game.day==3)
-	for schema in [1,99]:
+	for schema in [1,2,99]:
 		var guarded:=_store("foreign_"+str(schema))
 		var text:=JSON.stringify({"schema":schema,"world":{"rules":"demo_map_01"}})
 		_write(guarded.path_for("a"),text)
 		var digest:=FileAccess.get_sha256(guarded.path_for("a"))
 		_check("foreign_direct_write_refused_"+str(schema),not guarded.save_world(World.new_game("a").capture(),"a",digest).ok and FileAccess.get_sha256(guarded.path_for("a"))==digest)
 	var misplaced:=_store("bad_backup")
-	_write(misplaced.path_for("a",".bak.json"),'{"schema":2,"world":{"rules":"demo_loop_01"}}')
+	_write(misplaced.path_for("a",".bak.json"),'{"schema":3,"world":{"rules":"demo_loop_01"}}')
 	_check("foreign_backup_blocks_new_save",not misplaced.save_world(World.new_game("a").capture(),"a","").ok)
 	_check("old_directory_rejected",not Store.new().configure(OldRules.SAVE_ROOT,World.from_snapshot))
 	var old:=OldWorld.new_game("a",OldRules)
@@ -139,7 +152,7 @@ func _run() -> void:
 	_write(disk.path_for("a"),"{damaged color primary")
 	var info: Dictionary=disk.inspect_slot("a")
 	var recovered: Dictionary=disk.recover_backup("a",info.token,info.backup.token)
-	_check("explicit_backup_recovery_restores_old_world",recovered.ok and disk.load_world("a").world.day==2 and disk.load_world("a").world.color.restored.is_empty())
+	_check("explicit_backup_recovery_restores_old_world",recovered.ok and disk.load_world("a").world.day==2 and disk.load_world("a").world.color.restored.size()==2 and not disk.load_world("a").world.color.first_harvest)
 	var archived:=false
 	for name in DirAccess.get_files_at(disk.root_path):
 		if name.contains(".corrupt-"):
