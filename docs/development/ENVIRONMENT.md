@@ -1,5 +1,7 @@
 # P1-02｜最小工程环境与执行范围
 
+2026-10-22最新：分层素材与统一3秒已获用户确认，见[DEMO-COLOR-04](../decisions/DEMO-COLOR-04_LAYERED_INK.md)。同画布透明线稿常显、下方无描边色块受遮罩显露；田格/设施/整院均以3秒为可调起点，覆盖旧两整张图和分级时长建议。用户“好，下一步吧”仅授权[Godot接入准备](../plans/DEMO-COLOR-01_GODOT_INTEGRATION.md)、文档核验与原Draft PR #16更新。实际游戏仍delivery-v4/两日六槽，Day 2无下一次睡觉；technical_review=pending，未授权编码/引擎运行/构建/新游戏试玩/合并。原图、小样01/02、旧档及历史证据保持，旧日期冲突快照由本条覆盖。
+
 ## 最新：DEMO-LOOP-01两日切片（2026-10-20～21）
 
 用户已审阅方案并明确授权开发；PR #13/#14已单独授权合并，当前main=e786a49，实施分支 `feat/demo-loop-01`。沿用便携Godot 4.7.2.stable.official.ed1daf0bf标准版、GDScript、Compatibility与既有Windows x86_64模板，没有新插件/安装依赖。当前主入口为 `scenes/demo/daily_loop.tscn`，版本 `0.1.0-loop-01`；旧P0场景可复现，正式四日Demo尚未实现。
