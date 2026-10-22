@@ -18,6 +18,7 @@ const FEEDBACK := {
 # 默认仍为原两日场景；院落显式注入几何规则/存储，复用同一份业务流程。
 @export var ruleset: Script = Rules
 @export var store_script: Script = Store
+@export var world_script: Script = World
 @export var menu_title: String = "农场物语 · 两日闭环试玩"
 @export var first_day_guide: String = "第一天：两种作物播种并浇水 → 走近右侧竹床睡觉保存"
 
@@ -56,7 +57,7 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--save-root="):
 			directory = argument.trim_prefix("--save-root=")
-	var configured: bool = store.configure(directory, World.from_snapshot.bind(ruleset))
+	var configured: bool = store.configure(directory, world_script.from_snapshot.bind(ruleset))
 	_build_modal()
 	grid.selection_confirmed.connect(_on_cell)
 	$HUD/MenuButton.pressed.connect(_request_menu)
@@ -173,7 +174,7 @@ func _choose_new(slot: String) -> void:
 
 
 func _start_new() -> void:
-	var candidate: RefCounted = World.new_game(_selected_slot, ruleset)
+	var candidate: RefCounted = world_script.new_game(_selected_slot, ruleset)
 	candidate.file_token = _slot_info.get("token", "")
 	_enter_world(candidate)
 	message.text = "先用锄头开垦，再分别播种两种种子并浇水。"
@@ -185,7 +186,7 @@ func _choose_continue(slot: String) -> void:
 	if not loaded.ok:
 		_dialog("menu_error", "未能读取存档", "原文件已保留。返回存档菜单可检查是否有有效备份。", "返回存档菜单", "")
 		return
-	var decoded: Dictionary = World.from_snapshot(loaded.world, ruleset)
+	var decoded: Dictionary = world_script.from_snapshot(loaded.world, ruleset)
 	if not decoded.ok:
 		_dialog("menu_error", "未能读取存档", "这个存档的内容不适用于当前试玩。原文件已保留。", "返回存档菜单", "")
 		return

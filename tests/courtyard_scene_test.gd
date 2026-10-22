@@ -196,15 +196,18 @@ func _ui_rect(control: Control) -> Array:
 
 
 func _run() -> void:
+	var expected_main := "res://scenes/demo/courtyard_graybox.tscn"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--test-root="):
 			test_root = arg.trim_prefix("--test-root=")
-	if not test_root.begins_with("D:/farm/artifacts/DEMO-MAP-01-IMPL-"):
+		elif arg.begins_with("--expected-main="):
+			expected_main = arg.trim_prefix("--expected-main=")
+	if not test_root.begins_with("D:/farm/artifacts/"):
 		quit(2)
 		return
 	root.size = Vector2i(1280, 720)
 	await _new_room()
-	_check("new_scene_is_actual_main", ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/demo/courtyard_graybox.tscn")
+	_check("main_scene_matches_explicit_expected_entry", ProjectSettings.get_setting("application/run/main_scene") == expected_main)
 	_check("map_menu_blocks_world", room.modal_kind == "menu" and room.world == null and not room.player.is_physics_processing())
 	var layout := {"menu":{}}
 	for key in room.menu_buttons:

@@ -1,5 +1,39 @@
 # 决策登记表｜Decision Register
 
+2026-10-22添色实施收尾：用户“可以，你审阅好就可以开始了”授权受委托技术审阅后开发/验证/Windows试玩包/待审实现PR，见[审阅与范围](../verification/DEMO-COLOR-01_TECHNICAL_REVIEW.md)。本切片已实现分层田格、真实成功收获后3秒墨洇、独立连续动画、schema 2/独立D盘档、Day 2睡觉保存到Day 3早晨终点并读档保色；真实执行与失败轮次见[实现核验](../verification/DEMO-COLOR-01_IMPLEMENTATION_CHECKS.md)。新模型88项、场景21项、旧14组682项、进程边界4项、双包资源各14项、原生EXE四次32项及GPU观察器5项通过；用户试玩pending/null，实现PR不合并。新包D:/farm/artifacts/DEMO-COLOR-01-IMPL-20261022-01/delivery，旧包/旧档/旧认可保留。分支feat/demo-color-01基于未合并文档PR #16头4d32008，暂以该文档分支为实现PR base；main3e8636a、PR #16/#11不合并。不做夏季经营或其他系统。下方旧未授权编码/待审/未实现/仅隔离含色保存是准备阶段快照，按对应范围历史理解；未覆盖的全院/料理/终局方案仍待实施。
+
+2026-10-22最新边界采纳：Day 3早晨作为新添色切片终点，见[DEMO-COLOR-05](../decisions/DEMO-COLOR-05_DAY3_SAVE_BOUNDARY.md)。用户选中“Day 2收获上色→晚上睡觉保存→Day 3醒来→退出重进颜色仍在；夏季经营后续接，旧两日版本保留”的建议，回复“可以，按照你这个来”。据此同步方案与原Draft PR #16；仅睡觉保存/3秒/成功收获触发保持，不开放Day 4或夏季经营。旧“新切片停Day 2/含色仅隔离验证/不加Day 3”被覆盖；实际游戏仍delivery-v4/两日六槽，本轮未编码/运行/构建/合并，technical_review=pending，技术人工字段null。
+
+2026-10-22最新：分层素材与统一3秒已获用户确认，见[DEMO-COLOR-04](../decisions/DEMO-COLOR-04_LAYERED_INK.md)。同画布透明线稿常显、下方无描边色块受遮罩显露；田格/设施/整院均以3秒为可调起点，覆盖旧两整张图和分级时长建议。用户“好，下一步吧”仅授权[Godot接入准备](../plans/DEMO-COLOR-01_GODOT_INTEGRATION.md)、文档核验与原Draft PR #16更新。实际游戏仍delivery-v4/两日六槽，Day 2无下一次睡觉；technical_review=pending，未授权编码/引擎运行/构建/新游戏试玩/合并。原图、小样01/02、旧档及历史证据保持，旧日期冲突快照由本条覆盖。
+
+2026-10-22最新采纳：用户对上一轮收尾/中断处理/现有数值草案/第五天观察项建议回复“可以，按你的这个来”。[DEMO-DESIGN-REVIEW-01](../decisions/DEMO-DESIGN-REVIEW-01.md)记录approved_by_user：全彩后自由欣赏→睡觉保存→字幕、读档回彩院；料理暂停、退出保留材料、未上菜可取消、已上桌吃完回应结算再睡；36格/叠99/25%返种及既有配给/用量/产出间隔/价格表采纳为可调Demo起点。第五天仍未齐只列完整试玩观察项，兜底不算已解决。具体视觉/手势/UI/原子提交/schema等仍分项待审，不把其他proposed一起批准；仅文档/核验与原Draft PR #16更新，不编码/运行/构建/新试玩/合并。此前数值/收尾待采纳是旧日期状态，实际游戏仍delivery-v4/两日六槽；main和旧档/证据保持。
+
+2026-10-21最新补充：四天正常主线＋未完成时一次Day 5夏至补做、全图含院外一起恢复、料理/招待按已建议方向细化，均获用户明确确认。见[补做/物料方案](../plans/DEMO-COLOR-03_DETAIL_PROPOSAL.md)与[料理/招待流程](../plans/DEMO-COOK-HOST-01_DETAIL_PROPOSAL.md)；精确交互/参数/末日字幕仍分项proposed。旧“硬限四天/未齐也不进第五天/院外是否纳入待定”被本轮覆盖，六目标/收获才上色/仅睡觉保存/点击牲畜每次领1/三调料常驻灶台不占包保持。只设计/核验和原Draft PR #16更新，不编码/运行/构建/试玩/合并；main3e8636a、delivery-v4和旧档/证据保留，PR #11不改。
+
+2026-10-21最新调味规则：用户明确将“基础调味料”替换为酱油、醋、盐三种，用量不限，并要求“统一用酱油这个名字”。凉拌藕片用醋；夏至面用酱油和醋；番茄炒蛋用盐。以上调味目录/配方/不限用量/名称方向approved_by_user，reviewer=本聊天用户，日期2026-10-21（日期精度）；不以本次确认批准其他建议数值或编码。 见[现行配方与建议](../plans/DEMO-COLOR-03_DETAIL_PROPOSAL.md)。原“基础调味料4份/每菜扣1/七种辅料采购”被替代；常驻灶台上的料理台、不占背包格亦已由用户明确确认；不单独买卖的入口处理仍建议，其余36格/产出/价格/末日流程继续待审。本轮只文档/核验和原Draft PR #16更新，不改游戏/旧档/旧交付，不运行/构建/合并。
+
+2026-10-21本轮：用户确认田格成功收获才上色、局部/全院均仅睡觉保存；最新确认点击鸡/猪，每次领取1个鸡蛋/猪肉。新[经营与末日细化建议](../plans/DEMO-COLOR-03_DETAIL_PROPOSAL.md)供用户审阅：36格/堆叠、配给/六菜用量、产出时点/25%同种返种、最小价格表/供给及第四天睡觉不进第五天/字幕/读档流程，均proposed，reviewer/reviewed_at/approval_evidence=null，不倒填采纳。只更新设计/核验及原Draft PR #16，不编码/运行/构建/新试玩/合并；main3e8636a、delivery-v4、旧档/证据保持，PR #11不改。旧第一锄/播种永久添色由本轮收获触发覆盖，已确认方向不重复询问。
+
+## DEMO-COLOR-03：双稿、渐变矩形与六目标（2026-10-21）
+
+status=approved_by_user，reviewer=本聊天用户、日期2026-10-21（日期精度），approval_evidence=用户对六目标建议回复“可以，按这个来”以及此前双稿/矩形/存档首次说明和本轮矩形边缘渐变要求。[决定](../decisions/DEMO-COLOR-03.md)取消旧小聚触发条件，采用六项全部完成触发整院；喂鸡可选。设计确认不冻结矩形坐标/渐变参数/schema/业务提交/最终存档点，不授权编码/新试玩/合并。
+
+## DEMO-COLOR-02事件清单增补（2026-10-21）
+
+用户对事件表及精简优先/后续候选建议回复“好，可以加进去”。优先事件方向approved_by_user，reviewer=本聊天用户、日期2026-10-21；[记录](../decisions/DEMO-COLOR-02.md)包含农事局部、首次收获/首次做菜和三次已定绽放。荠菜/喂猪/莲藕只批准收录候选，不标为当前必做或结尾前置。首次粒度/参数/业务提交与保存技术仍pending，执行范围仅文档/原Draft PR更新，不补签编码/新试玩/合并。
+
+## DEMO-COLOR-02：事件添色设计已批准（2026-10-21）
+
+status=approved_by_user，reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度），approval_evidence=用户在四事件设计建议后回复“可以，按这个新的设计来”。[决定](../decisions/DEMO-COLOR-02.md)取消Demo数值门槛/六类贡献，采用农事局部、首次莲子荷塘、首次成功招待树下、Day 4真实收尾后整体绽放；世界层仅远景。设计不再pending；具体参数/覆盖/schema/技术方案及编码/新试玩/合并仍未批准。下方旧数值设计和整份方案pending只按历史范围理解，不覆盖本次确认。
+
+## DEMO-COLOR-01墨洇方向：approved_by_user（2026-10-21）
+
+reviewer=本聊天用户、reviewed_at=2026-10-21（日期精度）。原话“变色时从玩家行动的位置向四周慢慢晕开，像墨在纸上洇开，别一下子整块切换。”据此仅确认从实际行动落点向外缓慢、柔边自然扩散的表现方向，替代“立即显色”。时长/半径/是否跨格等参数仍pending；整份方案reviewer/reviewed_at/approval_evidence仍null，贡献/版本/编码/新体验/合并不补签。本轮同步[方案V2.1](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)、GDD和原Draft PR #16后停止。
+
+## DEMO-COLOR-01地图对齐：仅文档授权（2026-10-21）
+
+用户原话“好，开始吧”，所指是[方案V2](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)适配当前院落/6×6菜地并更新原Draft PR #16。该文档任务执行授权approved；具体贡献、表现、版本/目录及方案人工审阅仍pending，reviewer/reviewed_at/approval_evidence=null，不转签实施或新体验。本轮不编码/运行/构建/合并。PR #18实际已普通合并main3e8636a，原两日/院落整体认可有效；逐项及已知失败保留，下方旧pending/未合并/不修改PR #16为此前快照。
+
 ## DEMO-MAP-01实施范围与状态（2026-10-21）
 
 用户在明确下一项为可实走占位地图、碰撞/镜头、原两日玩法与Windows包/待审PR的说明后明确“进行下一步吧”；本切片实施授权approved。具体布局/安全取景/新规则和独立D盘目录作为当前方案可调采用值，不倒写永久参数冻结或逐项人工审阅。实际[接口](../development/DEMO-MAP-01_STATE_AND_INPUT.md)/[核验](../verification/DEMO-MAP-01_IMPLEMENTATION_CHECKS.md)独立记录技术结果；新地图体验pending/null，本实现PR合并未授权。PR #17已单独授权普通合并863bf54；不开始后续经营/夏作/添色，不修改或合并PR #16/#11。
@@ -41,7 +75,7 @@
 | Demo 院内休息点补充 | approved | 用户指定院子里一张竹床或躺椅作为休息点，承担睡觉/推进日期/存档，无需进屋；具体二选一及造型/摆位待定，不授权实现或合并 |
 | Demo 猪肉直接收集补充 | approved | 用户指定可收集时提醒、走近点击猪直接收集，猪保留；不杀猪、不需要屠户，取代原画面外处理方案；产出条件/间隔/数量待定，不授权实现或合并 |
 | Demo 第一人称料理台补充 | approved | 灶台进入固定手绘第一人称料理台，菜板/食材/工具前以鼠标制作；四菜复用简化动作、宽容操作，无倒计时/评分/复杂火候，后续先单菜小样；动作示例/具体参数与结算中断策略另审，本次只更新文档 |
-| Demo 乡村添色细化 | approved | 一份院落进度/阶段，三组局部视觉；劳动显色、首次有效活动贡献、阈值加生活里程碑，四日节奏/轻提示/永久恢复与结尾黑白对照；基础经营可达，计分/组合/演出参数另审，不授权实现或合并 |
+| Demo 乡村添色细化 | approved_by_user，现按DEMO-COLOR-02 | 一份院落恢复记录；农事局部墨洇、首次莲子荷塘、首次成功招待树下、Day 4真实收尾整体绽放/对照/字幕；取消数值门槛与贡献表，参数/技术审阅及编码/体验/合并分别待定 |
 | 本次文档任务 | approved | 独立分支更新文档/核验并提交待审 PR；不合并、不实现玩法 |
 | GDD V0.7.1 / 第1～7轮总体旧玩法 | superseded | 不作为当前或默认后续计划，保留原文和提交 |
 | PR #11 GDD V0.8 / 八域全量提案 | superseded | 作为当前依据已被取代；远端仍 open/unmerged，本次不修改/关闭/合并 |
@@ -192,3 +226,21 @@ PR #9已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45f
 用户在本聊天明确表示：“好，那你审核完就合并吧”。本轮据此只授权技术审核无阻塞后合并PR #10，合并后停止。该原话没有声明已试玩，不记录P1-09试玩认可，不代签AT-01～AT-07或P0整体验收；相关人工reviewer、reviewed_at、approval_evidence继续为null。
 
 以最终expected_head_sha锁定受审HEAD、普通Merge Commit执行，仅PR #10；合并前后复核main、HEAD/base、文件范围及完整树。不预写合并成功；实际状态见[PR #10](https://github.com/wz901943-cmyk/farm-story/pull/10)，收据位于仓库外D:/farm/artifacts/PR10-review-20261020-01。合并后停止；P0整体人工验收仍pending，不启动乡村添色、生长/收获、WorldState/存档、Steam、CI或其他任务。
+
+
+## 附：原PR #16方案准备快照（V1，历史留存）
+
+以下仅保留原文档分支的准备记录，旧几何/目录假设、四菜目录及当时“当前”状态均按历史理解；当前以本文件顶部和V2为准。
+
+## 当前补记（2026-10-21）
+
+| 编号/范围 | 当前状态 | 依据与效力 |
+|---|---|---|
+| DEMO-LOOP-01整体体验 | approved_by_user | 用户“我试玩后觉得可以，下一步是什么”；日期2026-10-21、reviewer=本聊天用户；原[确认](../verification/DEMO-LOOP-01_OVERALL_CONFIRMATION.md)保留，不代签逐项或修订包精确构建/设备 |
+| 竹床边角修复 | implemented / 技术验证已记录 | 用户“修正一下吧”授权，修复现已随PR #15入main；[核验](../verification/DEMO-LOOP-01_BED_SLEEP_FIX.md)为既有证据，本轮未重跑 |
+| PR #15合并 | approved / merged | 用户“可以，合并了吧下一步是什么”单独授权，普通Merge至90dc87d；收据D:/farm/artifacts/PR15-merge-20261021-01/merge_receipt.json，本轮核对远端main；不延伸为新PR合并授权 |
+| DEMO-COLOR-01方案准备 | approved（文档任务） | 用户就“先形成可审阅方案、确认后再开发”回复“好，你开始吧”；仅[方案](../plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)/同步文档/文档核验/Draft PR后停止 |
+| DEMO-COLOR-01旧数值规则/格式提案 | 数值部分superseded；技术部分pending | 原六类贡献及25/75守卫由DEMO-COLOR-02替代；墨洇参数、候选农事与schema 2/独立D盘目录的具体技术提案仍未冻结，不补签编码/体验/合并 |
+| DEMO-COLOR-01实施/新体验/本次PR合并 | pending | 本方案审阅reviewer/reviewed_at/approval_evidence均null；不开始编码或代签体验，不自动合并 |
+
+下文原表保留历史状态；两日整体认可、修复及PR #15合并事实以上表为准。
