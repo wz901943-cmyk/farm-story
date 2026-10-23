@@ -36,7 +36,7 @@ func _run() -> void:
 	_check("real_farming_scene_has_character_visual", room.world != null and visual.is_visible_in_tree())
 	_check("original_body_hidden_only_in_current_scene", not room.player.get_node("Body").visible and not room.player.get_node("Head").visible)
 	_check("user_selected_speed_keeps_original_feet_collision", room.player.walk_speed == 150.0 and room.player.run_speed == 250.0 and room.player.get_node("Feet").shape.radius == 10.0)
-	_check("two_correct_original_textures_loaded", visual.TEXTURES.size() == 2 and visual.visual_height == 72.0)
+	_check("two_flat_original_textures_loaded", visual.TEXTURES.size() == 2 and visual.visual_height == 72.0 and visual.Frames.DATA.version == 3)
 	var original: Dictionary = room.world.capture()
 	var cases := [
 		["down", "move_down", ""], ["up", "move_up", ""],
@@ -92,6 +92,12 @@ func _run() -> void:
 	_check("movement_does_not_change_inventory_or_farm", original.inventory == after.inventory and original.plots == after.plots and original.color == after.color and original.day == after.day)
 	var data: Dictionary = visual.Frames.DATA
 	_check("down_uses_corrected_left_neutral_right_neutral", data.frames.down[1].pose == "screen-left-lead" and data.frames.down[2].pose == "neutral" and data.frames.down[3].pose == "screen-right-lead" and data.frames.down[4].pose == "neutral")
+	_check("walk_and_hoe_share_same_fixed_palette", visual.body.material.shader == visual.hoe.material.shader and visual.material == null)
+	_check("idle_body_visible_after_cancel", visual.body.visible and not visual.hoe.playing)
+	room.player.position = Vector2(768, 432)
+	_check("front_hoe_hides_walk_body", visual.play_hoe(room.player.global_position + Vector2(0,48)) and not visual.body.visible)
+	visual.hoe.cancel()
+	_check("cancel_restores_flat_idle_body", visual.body.visible and visual.animation_frame == 0)
 	var failed: Array = checks.filter(func(c: Dictionary) -> bool: return not c.passed)
 	print("CHARACTER_SCENE=" + JSON.stringify({"result": "PASS" if failed.is_empty() else "FAIL", "count": checks.size(), "failures": failed, "checks": checks}))
 	room.queue_free()

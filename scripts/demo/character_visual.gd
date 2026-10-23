@@ -3,10 +3,11 @@ extends Node2D
 
 signal hoe_finished
 const HoeVisual = preload("res://scripts/demo/hoe_front_visual.gd")
-const Frames = preload("res://resources/demo/character/character_frames.gd")
+const Frames = preload("res://resources/demo/character/character_frames_flat.gd")
+const PALETTE = preload("res://resources/demo/hoe_front/fixed_palette.gdshader")
 const TEXTURES = {
-	"res://resources/demo/character/女主角-四方向图集-v2.png": preload("res://resources/demo/character/女主角-四方向图集-v2.png"),
-	"res://resources/demo/character/女主角-向下走修订-v1.png": preload("res://resources/demo/character/女主角-向下走修订-v1.png"),
+	"res://resources/demo/character/女主角-四方向平涂-v1.png": preload("res://resources/demo/character/女主角-四方向平涂-v1.png"),
+	"res://resources/demo/character/女主角-正面行走平涂-v1.png": preload("res://resources/demo/character/女主角-正面行走平涂-v1.png"),
 }
 
 @export_range(32.0, 128.0) var visual_height: float = 72.0
@@ -16,6 +17,7 @@ var animation_frame: int = 0
 var moving: bool = false
 var _phase: float = 0.0
 var hoe: Node2D
+var body: Sprite2D
 @onready var actor: CharacterBody2D = get_parent() as CharacterBody2D
 
 
@@ -23,9 +25,19 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	for name in ["Body", "Head", "Face", "Shadow"]:
 		actor.get_node(name).hide()
+	# 调色只作用于身体纹理，脚下柔影不进入色板材质。
+	body = Sprite2D.new()
+	body.centered = false
+	body.region_enabled = true
+	body.region_filter_clip_enabled = true
+	var paint := ShaderMaterial.new()
+	paint.shader = PALETTE
+	body.material = paint
+	add_child(body)
 	hoe = HoeVisual.new()
 	add_child(hoe)
 	hoe.finished.connect(_on_hoe_finished)
+	refresh_body()
 	queue_redraw()
 
 
@@ -56,6 +68,7 @@ func _process(delta: float) -> void:
 		_phase = 0.0
 		animation_frame = 0
 	if previous_facing != facing or previous_frame != animation_frame:
+		refresh_body()
 		queue_redraw()
 
 
@@ -66,15 +79,20 @@ func current_frame() -> Dictionary:
 func _draw() -> void:
 	if hoe != null and hoe.playing:
 		return
-	var frame := current_frame()
-	var factor := visual_height / float(frame.get("referenceHeight", Frames.DATA.nominalHeight))
-	var source := Rect2(frame.x, frame.y, frame.w, frame.h)
-	var target := Rect2(-float(frame.anchorX) * factor, -float(frame.anchorY) * factor, float(frame.w) * factor, float(frame.h) * factor)
-	var texture: Texture2D = TEXTURES[frame.get("image", Frames.DATA.image)]
 	draw_set_transform(Vector2(0, 1), 0.0, Vector2(1.0, 0.22))
 	draw_circle(Vector2.ZERO, visual_height * 0.15, Color(0.36, 0.29, 0.25, 0.16))
-	draw_set_transform(Vector2.ZERO)
-	draw_texture_rect_region(texture, target, source)
+
+
+func refresh_body() -> void:
+	if body == null:
+		return
+	body.visible = hoe == null or not hoe.playing
+	var frame := current_frame()
+	var factor := visual_height / float(frame.get("referenceHeight", Frames.DATA.nominalHeight))
+	body.texture = TEXTURES[frame.get("image", Frames.DATA.image)]
+	body.region_rect = Rect2(frame.x, frame.y, frame.w, frame.h)
+	body.scale = Vector2.ONE * factor
+	body.position = -Vector2(frame.anchorX, frame.anchorY) * factor
 
 
 func play_hoe(world_point: Vector2) -> bool:
@@ -89,11 +107,13 @@ func play_hoe(world_point: Vector2) -> bool:
 	_phase = 0.0
 	hoe.visual_height = visual_height
 	hoe.play(offset)
+	refresh_body()
 	queue_redraw()
 	return true
 
 
 func _on_hoe_finished() -> void:
+	refresh_body()
 	queue_redraw()
 	hoe_finished.emit()
 

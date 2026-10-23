@@ -1,5 +1,11 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 最新本地：站立／行走画风统一（2026-10-23）
+
+用户要求原行走也改为简笔画、简约平涂、固定色板。新四方向站立行走已本地接入，与平涂锄地共用17色材质；旧PNG／取景、旧包与用户档保留。角色72高、150／250移动、碰撞和农事／存档规则保持。新画风／完整动作仍待用户试玩，未进入main，未上传GitHub或建立PR。
+
+最新本地包D:/farm/artifacts/DEMO-CHARACTER-FLAT-01-20261023-01/delivery；正常院落release/Launch-FarmStory.cmd查看行走，Launch-HoePreview.cmd查看原锄地预览和一格体验。真实GPU对照图在render-01/walk-hoe-contact-sheet.png；本轮角色31、锄地29、农事场景32及双包／实际EXE核验见[记录](docs/verification/DEMO-CHARACTER-FLAT-01_CHECKS.md)。下方为前轮小样与已进入main的历史范围。
+
 ## 本地小样进展：正面锄地（2026-10-23，尚未进入main）
 
 用户“好，做吧”授权本轮动作预览与一格接入。feat/demo-hoe-front-01已制作正面六相位／独立简笔锄头、固定17色材质、暂停慢放和一格体验；锄头按反馈缩小约23%。人物采用用户最后确认的平涂v2，旧走路图未覆盖。29项新动作、角色27项／农事场景32项及模型94项证据见[本轮核验](docs/verification/DEMO-HOE-FRONT-01_CHECKS.md)，各轮按受测源码解释，不混称同一提交重跑。
