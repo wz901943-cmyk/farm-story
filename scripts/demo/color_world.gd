@@ -47,7 +47,7 @@ func _initialize_models() -> void:
 	farm.configure(inventory)
 	farm.configure_growth(rules.CROPS)
 	var blocked: Array[Vector2i] = []
-	farm.register_map(rules.MAP, rules.ORIGIN, rules.CELL_SIZE, rules.DIMENSIONS, blocked, rules.DISTANCE)
+	farm.register_map(rules.MAP, rules.ORIGIN, rules.CELL_SIZE, rules.DIMENSIONS, blocked, rules.FARM_DISTANCE)
 	pickups = Pickups.new()
 	pickups.configure(inventory, rules.DISTANCE)
 
