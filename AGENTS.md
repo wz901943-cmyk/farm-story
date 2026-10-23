@@ -1,5 +1,7 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+2026-10-23 GitHub同步授权：用户在“代码、角色素材、设计说明与进度记录同步GitHub并整理待审PR，不包含试玩包／缓存／个人存档”的建议后回复“好，你同步吧”。本轮据此仅发布feat/demo-character-01并建立目标main的待审PR，不合并、不开发锄地动作或清理旧包。见[同步范围与核验](docs/verification/DEMO-CHARACTER-01_GITHUB_SYNC.md)。此前“未获发布授权”为本条之前快照，发布结果以远端PR及本地同步收据为准。
+
 2026-10-23最新试玩认可：用户“我试玩后觉得可以，下一步是什么”确认当前女主角移动及150／250速度整体体验，记录为approved_by_user，见[认可记录](docs/verification/DEMO-CHARACTER-ACCEPT-01.md)。精确包／设备／时长／逐项清单未补签，下方该范围pending为反馈前快照。本轮仅同步认可；下一项建议先做正面锄地动作小样，尚未实施，也未取得新系统编码、发布或合并授权。旧包／用户档保留。
 
 2026-10-23最新速度指定：用户明确“行走速度改为150，奔跑改为250吧”，当前ColorCourtyard实例采用行走150／Shift奔跑250，覆盖下方120／200试调。步频继续随真实速度变化；本次独立试玩包位于D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery，见[本轮核验](docs/verification/DEMO-CHARACTER-SPEED-02_CHECKS.md)。新包用户试玩pending，旧包及用户档保留，本地交付，不上传或合并。
