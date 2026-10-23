@@ -1,5 +1,39 @@
 # 农场物语 · Farm Story
 
+以江南临河院落为舞台的Godot乡村生活Demo，采用线稿逐步恢复色彩的表现。当前处于可玩Demo制作阶段。
+
+## 当前进度（2026-10-23）
+
+**基础农事闭环、田地添色反馈及默认女主角移动已进入main，完整四日Demo仍在制作。** 最新功能合并为 [PR #20](https://github.com/wz901943-cmyk/farm-story/pull/20)。
+
+| 已经可以玩 | 还在制作 |
+|---|---|
+| 在占位院落中移动、选工具、种韭菜／胡萝卜、浇水、睡觉换日、收获及读档 | 人物挥工具动作、新整齐布局与完整场景美术、第一人称料理、招待／交易／夏季内容、换装 |
+| 田地线稿／色块、锄地墨洇、作物状态与水痕渐显 | 灶台及全院恢复、完整Demo收尾 |
+| 女主角四方向站立／走路，斜向侧身，行走150／Shift奔跑250 | 当前第3天早晨仅回看；尚未开放第3天继续经营 |
+
+当前女主角移动和速度的整体试玩体验已获用户认可；逐项人工清单与精确构建／设备信息未补签。详细范围、验证、当前存档与下一步见 **[项目进度总览](PROJECT_PROGRESS.md)**。
+
+## 试玩入口
+
+- Godot 4.7.2标准版打开 `project.godot`，F5运行、F8停止；当前主场景为 `scenes/demo/color_courtyard.tscn`。
+- WASD移动、Shift奔跑；1锄头、2水壶、3韭菜种子、4胡萝卜种子，左键在近处操作田格，E拾取。
+- 走近院内竹床点击并确认睡觉。仅睡觉保存，退出不会自动保存；A/B槽可继续原进度。
+- 最新独立包位于本机 `D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery`，优先运行 `release/Launch-FarmStory.cmd`。GitHub保留源码、素材与说明，未上传试玩EXE／PCK／ZIP或个人存档。
+
+## 设计与记录
+
+- [Demo V0.1权威设计](docs/gdd/DEMO_V0.1.md)：包含后续产品目标，不能把全部设计当成当前已交付功能。
+- [女主角整体试玩认可](docs/verification/DEMO-CHARACTER-ACCEPT-01.md)／[150与250速度核验](docs/verification/DEMO-CHARACTER-SPEED-02_CHECKS.md)。
+- [素材来源与替换约定](resources/demo/character/README.md)／[执行约定](AGENTS.md)。
+- 下一项建议先做正面锄地动作小样，目前尚未开始。
+
+---
+
+<details>
+<summary>历史README与阶段说明（原文保留，不代表当前入口或进度）</summary>
+
+
 ## 当前可试玩与待审状态（2026-10-22）
 
 本分支已接入锄地3秒墨洇、六种主体农事状态素材和0.5秒水痕渐显；仅睡觉保存到Day 3早晨，读档保留农田/库存/颜色。当前入口为scenes/demo/color_courtyard.tscn，两春作/六槽；第三天只回看，料理、招待、夏季经营和全院恢复尚未实现。
@@ -152,3 +186,6 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 ## 当前状态补记（2026-10-21）
 
 PR #15已普通合并至main `90dc87d`，两日种植/收获/竹床睡觉存读档及边角修复已合入，原两日整体试玩认可有效。当前独立文档分支`docs/demo-color-01-plan`仅准备[菜地局部添色最小方案](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)和[文档核验](docs/verification/DEMO-COLOR-01_DOCUMENT_CHECKS.md)，待审建议尚未获编码或合并授权；不改游戏或已有存档。自然两日暂不触发需春日料理的淡彩阶段，完整四日Demo仍未交付。最新门禁见[项目进度](PROJECT_PROGRESS.md)；下方此前“待审/未合并/试玩pending”的工程状态为历史快照，不重复索取原认可或PR #15合并授权。
+
+
+</details>
