@@ -3,11 +3,18 @@ extends "res://scripts/demo/courtyard_controller.gd"
 
 const ColorWorld = preload("res://scripts/demo/color_world.gd")
 const ColorRules = preload("res://scripts/demo/color_rules.gd")
+var _hoe_cell := Vector2i(-1,-1)
 
 
 func _ready() -> void:
 	world_script = ColorWorld
-	super._ready()
+	await super._ready()
+	player.get_node("CharacterVisual").hoe_finished.connect(_finish_hoe_reveal)
+	# 标准导出模板不允许命令行换主场景；用显式小样参数进入预览。
+	# 标记留在本进程，返回完整院落时不再跳回预览。
+	if "--hoe-preview" in OS.get_cmdline_user_args() and not get_tree().get_meta("hoe_preview_opened",false):
+		get_tree().set_meta("hoe_preview_opened",true)
+		get_tree().call_deferred("change_scene_to_file","res://scenes/demo/hoe_front_preview.tscn")
 
 
 func _show_menu() -> void:
@@ -77,7 +84,26 @@ func _on_cell(cell: Vector2i) -> void:
 	if world != null and world.day>=3 and modal_kind=="":
 		message.text = "已到切片终点；当前只回看已保存的院落。"
 		return
+	var fresh: bool = world != null and modal_kind == "" and not world.farm.get_plot(ruleset.MAP,cell).tilled
 	super._on_cell(cell)
+	if fresh and world.farm.get_plot(ruleset.MAP,cell).tilled:
+		var point: Vector2 = ColorRules.ORIGIN+(Vector2(cell)+Vector2(0.5,0.5))*ColorRules.CELL_SIZE
+		var visual: Node2D = player.get_node("CharacterVisual")
+		if visual.play_hoe(point):
+			_hoe_cell = cell
+			tiles.hold_reveal_until_contact(cell,visual.HoeVisual.CONTACT_TIME)
+
+
+func _finish_hoe_reveal() -> void:
+	if _hoe_cell != Vector2i(-1,-1):
+		tiles.release_held_reveal(_hoe_cell)
+		_hoe_cell = Vector2i(-1,-1)
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if world != null and world.inventory.get_selected_action() != &"till":
+		player.get_node("CharacterVisual").hoe.cancel()
 
 
 func _commit_sleep() -> void:
@@ -93,6 +119,7 @@ func _resolve_sleep() -> void:
 
 
 func _leave_world() -> void:
+	player.get_node("CharacterVisual").hoe.cancel()
 	tiles.clear_animations()
 	super._leave_world()
 

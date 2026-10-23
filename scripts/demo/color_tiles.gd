@@ -32,6 +32,7 @@ var boundary_texture: ImageTexture
 var visual_states: Dictionary = {}
 var water_animations: Dictionary = {}
 var _wet_cells: Dictionary = {}
+var _held_reveals: Dictionary = {}
 
 
 func _ready() -> void:
@@ -182,12 +183,35 @@ func _finish(cell: Vector2i) -> void:
 
 
 func clear_animations() -> void:
+	for delay: Tween in _held_reveals.values():
+		delay.kill()
+	_held_reveals.clear()
 	for tween: Tween in animations.values():
 		tween.kill()
 	animations.clear()
 	for tween: Tween in water_animations.values():
 		tween.kill()
 	water_animations.clear()
+
+
+func hold_reveal_until_contact(cell: Vector2i, seconds: float) -> void:
+	if not animations.has(cell):
+		return
+	release_held_reveal(cell)
+	animations[cell].pause()
+	var delay := create_tween()
+	_held_reveals[cell] = delay
+	delay.tween_interval(seconds)
+	delay.tween_callback(release_held_reveal.bind(cell))
+
+
+func release_held_reveal(cell: Vector2i) -> void:
+	if not _held_reveals.has(cell):
+		return
+	_held_reveals[cell].kill()
+	_held_reveals.erase(cell)
+	if animations.has(cell):
+		animations[cell].play()
 
 
 func _start_water_fade(cell: Vector2i) -> void:
