@@ -1,5 +1,13 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+## 2026-10-23最新本地：人物水壶一体四方向浇水
+
+用户先要求“水壶不要独立制作吧，和人物放在同一个图层里面，不要分开了”，再明确“好，那你开始制作吧”，授权本轮四方向小样／预览／实际田格／本地验证交付。基线PR #22已closed/merged，main与origin/main为ae6147eb076ec1281f8d36d8385393f8aa8664d2；本轮feat/demo-water-action-01不上传、建PR或合并，不沿用历史发布授权。下方“PR #22未合并／浇水未授权”为对应历史快照。
+
+四方向各六姿势共用一体人物＋水壶＋短水滴原PNG，运行时17色；原图原字节保留，水壶不拆纹理／节点／握点。小样1.08秒、0.36秒出水可调：浇水业务立即提交，出水信号再启动原0.5秒水痕渐显；完整动作锁移动／工具／再次农事／拾取／睡觉，菜单／失焦暂停恢复、离开清理。150／250、72高、碰撞、镜头、≤48农田距离、schema3、只睡觉保存、Day3回看终点保持，未修改World／Store。见[范围](docs/decisions/DEMO-WATER-ACTION-01.md)、[核验](docs/verification/DEMO-WATER-ACTION-01_CHECKS.md)。
+
+最终新动作54、角色31、锄地48、农事场景32、模型99，双包各54＋48＋31、双实际EXE各1进程17项及24姿势GPU画面通过；失败和修正保留，不称CI或人工验收通过。保护摘要以本轮manifest为准。新交付D:/farm/artifacts/DEMO-WATER-ACTION-01-20261023-01/delivery，release/Launch-WaterPreview.cmd可切四方向／暂停／慢放／不保存的一格体验，Launch-FarmStory.cmd正常院落／原A/B档，旧锄地预览仍在。用户新手感／精确包／设备／时长pending；本地交付后停止，不制作收获动作、换装、料理或新地图。
+
 ## 2026-10-23最新：人物统一美术与完整锄地获推送／审查授权
 
 用户实时语音明确“嗯可以,你推送吧,然后你审查一下”，授权本地fix/demo-hoe-lock-01累计人物平涂／四方向锄地／动作锁定／一格距离及认可记录同步GitHub并建立待审PR、技术审查；不包含合并。见[发布审查](docs/verification/DEMO-HOE-01_GITHUB_REVIEW.md)。下方“未获发布授权／本轮不上传”为此前范围快照，不重复索取这次发布授权；实际远端状态以PR和本机publication_receipt.json为准。

@@ -33,6 +33,7 @@ var visual_states: Dictionary = {}
 var water_animations: Dictionary = {}
 var _wet_cells: Dictionary = {}
 var _held_reveals: Dictionary = {}
+var _held_water: Dictionary = {}
 
 
 func _ready() -> void:
@@ -183,6 +184,7 @@ func _finish(cell: Vector2i) -> void:
 
 
 func clear_animations() -> void:
+	_held_water.clear()
 	for delay in _held_reveals.values():
 		if delay != null:
 			delay.kill()
@@ -253,3 +255,16 @@ func state_for(cell: Vector2i) -> StringName:
 
 func _exit_tree() -> void:
 	clear_animations()
+
+
+func hold_water_until_contact(cell: Vector2i) -> void:
+	if water_animations.has(cell):
+		water_animations[cell].pause()
+		materials[cell].set_shader_parameter("water_progress",0.0)
+		_held_water[cell] = true
+
+
+func release_held_water(cell: Vector2i) -> void:
+	if not _held_water.has(cell): return
+	_held_water.erase(cell)
+	if water_animations.has(cell): water_animations[cell].play()
