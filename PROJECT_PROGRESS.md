@@ -1,5 +1,7 @@
 # PROJECT_PROGRESS｜农场物语
 
+2026-10-23最新：按用户明确指定，当前场景行走150／Shift奔跑250，覆盖上一轮120／200。步频随真实速度同步，双包与原生验证见[本轮记录](docs/verification/DEMO-CHARACTER-SPEED-02_CHECKS.md)。最新独立试玩包：D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery；旧包／用户档保留。新包试玩pending，本地交付，未上传或合并。下方120／200为前轮快照。
+
 2026-10-23最新：按“人物走路有点快”反馈试调当前场景行走120／奔跑200，仍为可调整值。角色27项、农事场景32项与双包各27项已通过；原生检查／交付见[本轮记录](docs/verification/DEMO-CHARACTER-SPEED-01_CHECKS.md)及D:/farm/artifacts/DEMO-CHARACTER-SPEED-01-20261023-01。用户选择本次拿独立包；旧180／300包保留，业务／旧档兼容不变。未代签这版试玩，未上传GitHub或合并。
 
 ## 当前：默认女主角已接入Godot，待编辑器试玩（2026-10-23）

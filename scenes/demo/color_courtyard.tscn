@@ -32,8 +32,8 @@ script = ExtResource("8_visual")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(768, 432)
-walk_speed = 120.0
-run_speed = 200.0
+walk_speed = 150.0
+run_speed = 250.0
 
 [node name="CharacterVisual" type="Node2D" parent="Player"]
 script = ExtResource("10_character")
