@@ -1,5 +1,11 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 当前：默认女主角已接入Godot，待编辑器试玩（2026-10-23）
+
+角色四方向站立／走路、斜向复用左右、向下脚步交替已接入真实农事场景。新角色27项、原模型94／原场景32项、两个PCK各27项、Release原生3进程28项、Debug原生1进程4项及旧档副本5项通过，见[核验](docs/verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。分支feat/demo-character-01基于main49b4814，尚未上传或合并。旧移动／碰撞／镜头／库存／存档不变；新Godot版本用户试玩pending，未沿用网页小样认可。
+
+用户希望直接编辑器试玩：打开D:/farm/farm-story/project.godot按F5，F8停止；以后优先编辑器联调，不要求每次导出。此次已生成的Debug／Release包在D:/farm/artifacts/DEMO-CHARACTER-01-20261023-01/delivery保留。正式地图仍为原可玩占位院落，不是布局工具后来的整齐方案；挥工具动作、换装和料理仍后续。下方旧PR状态与旧“当前任务”为历史快照。
+
 ## 当前阶段：PR #16完整范围技术收尾，等待单独合并授权（2026-10-22）
 
 用户“好，收尾 PR #16吧”仅授权本轮审核、文档同步与正式待审整理，见[收尾评审](docs/verification/PR16_CLOSEOUT_REVIEW.md)。

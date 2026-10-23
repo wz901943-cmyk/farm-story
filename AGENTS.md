@@ -1,5 +1,9 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+## 2026-10-23最新：默认女主角接入已在本地完成
+
+用户在明确下一步为角色接入现有Godot农事场景后回复“好的，进行下一步吧”，授权本轮显示接入与验证；随后希望直接在编辑器试玩，后续优先F5联调，阶段需要时再导出。分支feat/demo-character-01基于已合并main49b4814，仅ColorCourtyard新增角色显示，沿用旧移动／碰撞／镜头／农事／schema3与Day3终点。见[决定](docs/decisions/DEMO-CHARACTER-01.md)、[核验](docs/verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。网页小样认可不补签新游戏试玩；默认服装，无换装／农事动作／料理／新地图。当前仅本地实现与编辑器试玩准备，不上传GitHub、发布PR或合并。旧文档分支docs/demo-cook-01-plan及全部旧包／旧档／原图保留。下方PR16未合并及旧任务停止点均按对应历史日期理解，不能覆盖本轮新授权。
+
 ## 2026-10-22最新：PR #16完整范围收尾，尚未合并main
 
 用户“好，收尾 PR #16吧”授权审核相对main的完整范围、核对既有证据、同步当前文档和PR标题/说明并整理为正式待审；不授权合并或下一系统开发。见[收尾评审](docs/verification/PR16_CLOSEOUT_REVIEW.md)。继续使用docs/demo-color-01-plan，不改main、不force-push。

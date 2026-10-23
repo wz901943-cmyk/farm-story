@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/demo/color_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/prototype/player.tscn" id="2_player"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/demo/color_rules.gd" id="6_rules"]
 [ext_resource type="Script" path="res://scripts/demo/color_store.gd" id="7_store"]
 [ext_resource type="Script" path="res://scripts/demo/courtyard_visual.gd" id="8_visual"]
+[ext_resource type="Script" path="res://scripts/demo/character_visual.gd" id="10_character"]
 
 [ext_resource type="Shader" path="res://resources/demo/color/paper_world.gdshader" id="9_paper"]
 
@@ -31,6 +32,9 @@ script = ExtResource("8_visual")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(768, 432)
+
+[node name="CharacterVisual" type="Node2D" parent="Player"]
+script = ExtResource("10_character")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(960, 344)
