@@ -4,7 +4,7 @@
 
 当前已合并的功能基线为main `13b1813eb0b6560ba17bbdea4df58dbbeddd2902`：PR #16累计农事反馈与PR #20女主角移动均已closed/merged，后者受审HEAD为 `22fe20236abc0bf175acb62871f73fe415466f70`，普通合并树与受审树一致。女主角移动／150行走与250奔跑的整体试玩认可已记录，精确包／设备／时长／逐项清单不补签。第三天仍只回看，人物农事动作、换装、料理和新地图未实施；最新包为D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery。详见[当前进度总览](PROJECT_PROGRESS.md)；下方旧“待审／未上传／未合并／pending”按对应历史范围理解，不重复索取已获认可或PR #20合并授权。
 
-用户“好，那你整理一下吧”仅授权本轮进度文档与GitHub同步：分支docs/progress-overview-20261023基于上述main，整理README／PROJECT_PROGRESS首页、折叠保留原记录，同步本说明及GDD状态。只修改五项Markdown，见[整理核验](docs/verification/PROGRESS-OVERVIEW-01_CHECKS.md)；源码／配置／素材／原图／存档／旧包保留，不运行引擎或构建，不启动锄地动作。本轮独立文档PR待审后停止，PR #20的单独合并授权不延伸到新PR。
+用户“好，那你整理一下吧”最初授权本轮进度文档与GitHub同步：分支docs/progress-overview-20261023基于上述main，整理README／PROJECT_PROGRESS首页、折叠保留原记录，同步本说明及GDD状态。只修改五项Markdown，见[整理核验](docs/verification/PROGRESS-OVERVIEW-01_CHECKS.md)；源码／配置／素材／原图／存档／旧包保留，不运行引擎或构建，不启动锄地动作。用户后续明确“好，你审核完就合并吧”，已另行授权审核无阻塞后仅普通合并[PR #21](https://github.com/wz901943-cmyk/farm-story/pull/21)并停止，不沿用PR #20授权。合并前锁定最终受审HEAD，合并结果以该PR页面及D:/farm/artifacts/PR21-review-merge-20261023-01/merge_receipt.json为准，不预写成功或扩张开发范围。
 
 2026-10-23 GitHub同步授权：用户在“代码、角色素材、设计说明与进度记录同步GitHub并整理待审PR，不包含试玩包／缓存／个人存档”的建议后回复“好，你同步吧”。本轮据此仅发布feat/demo-character-01并建立目标main的待审PR，不合并、不开发锄地动作或清理旧包。见[同步范围与核验](docs/verification/DEMO-CHARACTER-01_GITHUB_SYNC.md)。此前“未获发布授权”为本条之前快照，发布结果以远端PR及本地同步收据为准。
 

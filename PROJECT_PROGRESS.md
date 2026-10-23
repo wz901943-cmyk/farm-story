@@ -61,9 +61,9 @@
 | [PR #16：累计农事添色方案与实现](https://github.com/wz901943-cmyk/farm-story/pull/16) | 已合并main，合并提交 `49b4814e7240c338dfd33e04f2b4e97951a6e55d` |
 | [PR #20：默认女主角移动](https://github.com/wz901943-cmyk/farm-story/pull/20) | 已合并main，合并提交 `13b1813eb0b6560ba17bbdea4df58dbbeddd2902`；对应合并后停止点已执行 |
 | [PR #11：旧GDD V0.8](https://github.com/wz901943-cmyk/farm-story/pull/11) | 历史提案，尚未合并；不作为当前Demo开发方向 |
-| 本次进度整理 | 用户“好，那你整理一下吧”授权文档整理与GitHub同步，独立文档PR待审；不沿用PR #20的单独合并授权 |
+| [PR #21：进度首页整理](https://github.com/wz901943-cmyk/farm-story/pull/21) | 本次仅整理文档；实际合并状态见该PR页面。用户已另行授权审核无阻塞后合并，不沿用PR #20的授权 |
 
-本次只整理README／进度入口和相关状态说明；核验见[进度整理记录](docs/verification/PROGRESS-OVERVIEW-01_CHECKS.md)。不改代码、素材、配置或存档，不运行引擎／构建，不开始新动作开发；在文档PR交付后停止。没有新增功能或本次文档PR已合并的预写结论。
+本次只整理README／进度入口和相关状态说明；核验见[进度整理记录](docs/verification/PROGRESS-OVERVIEW-01_CHECKS.md)。不改代码、素材、配置或存档，不运行引擎／构建，不开始新动作开发。用户后续明确“好，你审核完就合并吧”，仅授权审核无阻塞后普通合并PR #21并停止；实际合并事实以该PR页面及合并收据为准。
 
 ---
 
