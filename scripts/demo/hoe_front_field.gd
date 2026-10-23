@@ -33,7 +33,7 @@ func _restart_study() -> void:
 	player.position = Vector2(840,312)
 	world.player_position = player.position
 	world.inventory.select_slot(0)
-	message.text = "点击脚前第一块田试锄；可移动或切工具中断动作。此页不保存，点“重新试锄”重来。"
+	message.text = "点击一格以内的第一块田试锄；完整挥锄后才能移动或切工具。此页不保存，点“重新试锄”重来。"
 
 
 func _on_cell(cell: Vector2i) -> void:

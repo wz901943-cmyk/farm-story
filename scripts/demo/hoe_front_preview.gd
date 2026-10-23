@@ -11,6 +11,9 @@ var rate := 1.0
 var state_label: Label
 var buttons: Dictionary = {}
 var palette_colors := PackedColorArray()
+var facing_index := 0
+const FACINGS := ["down","left","right","up"]
+const AXES := [Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT,Vector2.UP]
 
 
 func _ready() -> void:
@@ -37,12 +40,13 @@ func _ready() -> void:
 	column.size = Vector2(430,600)
 	column.add_theme_constant_override("separation",18)
 	ui.add_child(column)
-	_label(column,"正面锄地 · 动作小样",30)
+	_label(column,"四方向锄地 · 动作小样",30)
 	_label(column,"准备 → 抬锄 → 举高\n下挥 → 触地 → 收回",22)
 	_label(column,"人物和锄头分别管理\n简笔平涂 · 固定17色色板\n左侧放大观察，右侧为游戏尺寸",18)
 	state_label = _label(column,"",20)
 	_button(column,"暂停／继续",func():paused = not paused)
 	_button(column,"慢放／正常速度",func():rate = 0.5 if rate == 1.0 else 1.0)
+	_button(column,"切换锄地方向",_next_direction)
 	_button(column,"体验一格锄地",func():get_tree().change_scene_to_file("res://scenes/demo/hoe_front_field.tscn"))
 	_button(column,"回到完整院落",func():get_tree().change_scene_to_file("res://scenes/demo/color_courtyard.tscn"))
 	_button(column,"退出",func():get_tree().quit())
@@ -74,8 +78,17 @@ func _process(delta: float) -> void:
 		return
 	large.set_age(minf(clock,Rig.DURATION))
 	small.set_age(minf(clock,Rig.DURATION))
-	state_label.text = "当前：%s  ·  %.1f倍速" % [Rig.LABELS[large.pose_index()],rate]
+	state_label.text = "当前：%s / %s · %.1f倍速" % [["正面","向左","向右","背面"][facing_index],Rig.LABELS[large.pose_index()],rate]
 	queue_redraw()
+
+
+func _next_direction() -> void:
+	facing_index = (facing_index+1)%FACINGS.size()
+	clock = 0.0
+	large.direction = FACINGS[facing_index]
+	small.direction = FACINGS[facing_index]
+	large.target = AXES[facing_index]*132.0
+	small.target = AXES[facing_index]*48.0
 
 
 func _draw() -> void:
@@ -84,7 +97,7 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font,Vector2(532,102),"放大观察",HORIZONTAL_ALIGNMENT_LEFT,-1,23,Color("5C4B40"))
 	draw_string(ThemeDB.fallback_font,Vector2(1012,302),"游戏中72高",HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("5C4B40"))
 	var progress := sin(clampf((clock-Rig.CONTACT_TIME)/3.0,0.0,1.0)*PI/2.0)
-	for rect in [Rect2(650,484,140,140),Rect2(1056,446,48,48)]:
+	for rect in [Rect2(Vector2(720,422)+AXES[facing_index]*132.0-Vector2(70,70),Vector2(140,140)),Rect2(Vector2(1080,422)+AXES[facing_index]*48.0-Vector2(24,24),Vector2(48,48))]:
 		draw_texture_rect_region(FILL,rect,Rect2(130,164,182,182),Color(1,1,1,progress))
 		draw_texture_rect_region(LINE,rect,Rect2(130,164,182,182))
 	for i in range(palette_colors.size()):

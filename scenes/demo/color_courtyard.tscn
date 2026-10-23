@@ -47,6 +47,7 @@ z_index = -1
 script = ExtResource("3_grid")
 grid_origin = Vector2(816, 336)
 grid_dimensions = Vector2i(6, 6)
+interaction_distance = 48.0
 pointer_screen_rect = Rect2(0, 112, 1280, 512)
 
 [node name="Overlay" type="Node2D" parent="GridSelection"]

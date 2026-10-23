@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var enabled := actor.is_physics_processing() and actor.is_visible_in_tree()
 	if hoe.playing:
-		if not enabled or direction != Vector2.ZERO:
+		if not actor.is_visible_in_tree():
 			hoe.cancel()
 		else:
 			moving = false
@@ -97,15 +97,17 @@ func refresh_body() -> void:
 
 func play_hoe(world_point: Vector2) -> bool:
 	var offset := world_point-actor.global_position
-	# 本切片只制作正面：站在目标北侧24～72像素、左右24像素内。
-	# 这里只筛选是否播动画，不缩短原有业务操作距离或阻止其他方向种田。
-	if not actor.is_physics_processing() or offset.y < 24.0 or offset.y > 72.0 or absf(offset.x)>24.0:
+	if hoe.playing or not actor.is_physics_processing() or offset.length() > 48.0:
 		return false
-	facing = "down"
+	if absf(offset.x) > absf(offset.y):
+		facing = "right" if offset.x > 0.0 else "left"
+	else:
+		facing = "down" if offset.y >= 0.0 else "up"
 	animation_frame = 0
 	moving = false
 	_phase = 0.0
 	hoe.visual_height = visual_height
+	hoe.direction = facing
 	hoe.play(offset)
 	refresh_body()
 	queue_redraw()
@@ -120,4 +122,6 @@ func _on_hoe_finished() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(hoe):
-		hoe.cancel()
+		hoe.focus_paused = true
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(hoe):
+		hoe.focus_paused = false

@@ -183,8 +183,9 @@ func _finish(cell: Vector2i) -> void:
 
 
 func clear_animations() -> void:
-	for delay: Tween in _held_reveals.values():
-		delay.kill()
+	for delay in _held_reveals.values():
+		if delay != null:
+			delay.kill()
 	_held_reveals.clear()
 	for tween: Tween in animations.values():
 		tween.kill()
@@ -199,6 +200,9 @@ func hold_reveal_until_contact(cell: Vector2i, seconds: float) -> void:
 		return
 	release_held_reveal(cell)
 	animations[cell].pause()
+	if seconds < 0.0:
+		_held_reveals[cell] = null
+		return
 	var delay := create_tween()
 	_held_reveals[cell] = delay
 	delay.tween_interval(seconds)
@@ -208,7 +212,8 @@ func hold_reveal_until_contact(cell: Vector2i, seconds: float) -> void:
 func release_held_reveal(cell: Vector2i) -> void:
 	if not _held_reveals.has(cell):
 		return
-	_held_reveals[cell].kill()
+	if _held_reveals[cell] != null:
+		_held_reveals[cell].kill()
 	_held_reveals.erase(cell)
 	if animations.has(cell):
 		animations[cell].play()

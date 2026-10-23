@@ -4,12 +4,14 @@ extends "res://scripts/demo/courtyard_controller.gd"
 const ColorWorld = preload("res://scripts/demo/color_world.gd")
 const ColorRules = preload("res://scripts/demo/color_rules.gd")
 var _hoe_cell := Vector2i(-1,-1)
+var _hoe_locked := false
 
 
 func _ready() -> void:
 	world_script = ColorWorld
 	await super._ready()
 	player.get_node("CharacterVisual").hoe_finished.connect(_finish_hoe_reveal)
+	player.get_node("CharacterVisual").hoe.contacted.connect(_contact_hoe)
 	# 标准导出模板不允许命令行换主场景；用显式小样参数进入预览。
 	# 标记留在本进程，返回完整院落时不再跳回预览。
 	if "--hoe-preview" in OS.get_cmdline_user_args() and not get_tree().get_meta("hoe_preview_opened",false):
@@ -66,6 +68,10 @@ func _refresh_world() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _hoe_locked:
+		if modal_kind == "" and event is InputEventMouseButton and world_input_allowed(event.position):
+			get_viewport().set_input_as_handled()
+		return
 	if not _ready_for_world or world == null or modal_kind != "":
 		return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed and world_input_allowed(event.position):
@@ -81,6 +87,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_cell(cell: Vector2i) -> void:
+	if _hoe_locked:
+		message.text = "正在锄地，请等动作完成。"
+		return
 	if world != null and world.day>=3 and modal_kind=="":
 		message.text = "已到切片终点；当前只回看已保存的院落。"
 		return
@@ -91,22 +100,50 @@ func _on_cell(cell: Vector2i) -> void:
 		var visual: Node2D = player.get_node("CharacterVisual")
 		if visual.play_hoe(point):
 			_hoe_cell = cell
-			tiles.hold_reveal_until_contact(cell,visual.HoeVisual.CONTACT_TIME)
+			_hoe_locked = true
+			tiles.hold_reveal_until_contact(cell,-1.0)
+			_set_input_enabled(true)
+			message.text = "正在锄地，请等动作完成。"
+
+
+func _contact_hoe() -> void:
+	if _hoe_cell != Vector2i(-1,-1):
+		tiles.release_held_reveal(_hoe_cell)
 
 
 func _finish_hoe_reveal() -> void:
 	if _hoe_cell != Vector2i(-1,-1):
 		tiles.release_held_reveal(_hoe_cell)
 		_hoe_cell = Vector2i(-1,-1)
+	if _hoe_locked:
+		_hoe_locked = false
+		_set_input_enabled(world != null and modal_kind == "" and world.can_act())
+		if world != null and modal_kind == "":
+			message.text = "已开垦，可以移动或继续操作下一格。"
 
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	if world != null and world.inventory.get_selected_action() != &"till":
-		player.get_node("CharacterVisual").hoe.cancel()
+
+
+func _set_input_enabled(enabled: bool) -> void:
+	super._set_input_enabled(enabled and not _hoe_locked)
+	if player != null and player.has_node("CharacterVisual"):
+		var rig: Node2D = player.get_node("CharacterVisual").hoe
+		if is_instance_valid(rig):
+			rig.paused = _hoe_locked and not enabled
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if _hoe_locked and event is InputEventKey and event.keycode != KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		return
+	super._unhandled_key_input(event)
 
 
 func _commit_sleep() -> void:
+	if _hoe_locked:
+		return
 	super._commit_sleep()
 	if world != null and world.day==3 and modal_kind=="":
 		message.text = "第3天早晨：已保存收获与颜色，退出重进仍会保留。"

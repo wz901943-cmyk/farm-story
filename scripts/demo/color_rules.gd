@@ -10,6 +10,7 @@ const ORIGIN := Vector2(816, 336)
 const DIMENSIONS := Vector2i(6, 6)
 const CELL_SIZE := 48
 const DISTANCE := 96.0
+const FARM_DISTANCE := float(CELL_SIZE)
 const FEET_RADIUS := 10.0
 const START := Vector2(768, 432)
 const BED_RECT := Rect2(336, 240, 120, 64)

@@ -36,6 +36,15 @@ func _plant(cell: Vector2i,seed: int) -> void:
 	for tool in [0,seed,1]:
 		room.hotbar.buttons[tool].pressed.emit()
 		await _click(_screen(_cell(cell)))
+		await _wait_hoe()
+
+
+func _wait_hoe() -> void:
+	for i in range(90):
+		if not room._hoe_locked:
+			return
+		await _frames(1)
+	assert(false,"hoe action did not complete")
 
 func _sleep() -> void:
 	room.player.position=Rules.WAKE
@@ -66,8 +75,9 @@ func _run() -> void:
 	room.hotbar.buttons[0].pressed.emit()
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("successful_till_starts_ink_and_furrow_art",room.world.restored==[Vector2i.ZERO] and room.tiles.animations.has(Vector2i.ZERO) and room.tiles.visual_states[Vector2i.ZERO]==&"tilled" and not room.world.first_harvest)
-	_check("shader_animation_keeps_movement_enabled",room.player.is_physics_processing())
+	_check("hoe_locks_movement_until_complete",not room.player.is_physics_processing() and room._hoe_locked)
 	var handle: Tween=room.tiles.animations[Vector2i.ZERO]
+	await _wait_hoe()
 	room.hotbar.buttons[2].pressed.emit();await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("plant_switches_to_seeded_art_without_restarting_ink",room.tiles.visual_states[Vector2i.ZERO]==&"seeded" and room.tiles.animations[Vector2i.ZERO]==handle)
 	room.hotbar.buttons[1].pressed.emit();await _click(_screen(_cell(Vector2i.ZERO)))
@@ -84,10 +94,12 @@ func _run() -> void:
 	await _frames(32)
 	var first: float=room.tiles.materials[Vector2i.ZERO].get_shader_parameter("progress")
 	_check("intermediate_frame_not_instant_complete",first>0.0 and first<1.0)
+	room.player.position=(_cell(Vector2i.ZERO)+_cell(Vector2i(1,0)))*0.5;await _frames()
 	room.hotbar.buttons[0].pressed.emit();await _click(_screen(_cell(Vector2i(1,0))))
 	var second: float=room.tiles.materials[Vector2i(1,0)].get_shader_parameter("progress")
 	_check("continuous_tilling_animates_independently",room.tiles.animations.size()==2 and first>second)
 	_check("neighbor_unrestored_progress_stays_zero",room.tiles.materials[Vector2i(2,0)].get_shader_parameter("progress")==0.0)
+	await _wait_hoe()
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("ordinary_repeat_does_not_restart_ink",room.tiles.animations[Vector2i.ZERO]==handle and room.world.restored.size()==2)
 	room.hotbar.buttons[3].pressed.emit();await _click(_screen(_cell(Vector2i(1,0))))
@@ -100,7 +112,7 @@ func _run() -> void:
 	_check("gui_sleep_saved_day2",room.world.day==2 and room.modal_kind=="")
 	_check("mature_crops_use_distinct_user_art",room.tiles.visual_states[Vector2i.ZERO]==&"chives" and room.tiles.visual_states[Vector2i(1,0)]==&"carrot")
 	_check("sleep_clears_water_fade_and_water_marks",room.tiles.water_animations.is_empty() and room.tiles.materials[Vector2i.ZERO].get_shader_parameter("water_progress")==0.0)
-	room.player.position=_cell(Vector2i.ZERO)+Vector2(0,45);await _frames()
+	room.player.position=(_cell(Vector2i.ZERO)+_cell(Vector2i(1,0)))*0.5;await _frames()
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("harvest_returns_to_colored_empty_without_tween",room.tiles.visual_states[Vector2i.ZERO]==&"tilled" and room.world.first_harvest and room.tiles.animations.is_empty() and room.tiles.materials[Vector2i.ZERO].get_shader_parameter("progress")==1.0)
 	await _click(_screen(_cell(Vector2i(1,0))))
