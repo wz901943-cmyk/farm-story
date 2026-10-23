@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	var actual_speed := actor.get_real_velocity().length()
 	moving = enabled and direction != Vector2.ZERO and actual_speed > 1.0
 	if moving:
-		# 跟随真实速度，不改变原有180/300移动值；被墙挡住时不原地滑步。
+		# 跟随真实速度；场景可调整移动值，被墙挡住时不原地滑步。
 		_phase += delta * cadence * (actual_speed / 105.0) * (72.0 / visual_height)
 		animation_frame = 1 + int(floor(_phase)) % 4
 	else:

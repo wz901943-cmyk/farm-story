@@ -1,5 +1,7 @@
 # PROJECT_PROGRESS｜农场物语
 
+2026-10-23最新：按“人物走路有点快”反馈试调当前场景行走120／奔跑200，仍为可调整值。角色27项、农事场景32项与双包各27项已通过；原生检查／交付见[本轮记录](docs/verification/DEMO-CHARACTER-SPEED-01_CHECKS.md)及D:/farm/artifacts/DEMO-CHARACTER-SPEED-01-20261023-01。用户选择本次拿独立包；旧180／300包保留，业务／旧档兼容不变。未代签这版试玩，未上传GitHub或合并。
+
 ## 当前：默认女主角已接入Godot，待编辑器试玩（2026-10-23）
 
 角色四方向站立／走路、斜向复用左右、向下脚步交替已接入真实农事场景。新角色27项、原模型94／原场景32项、两个PCK各27项、Release原生3进程28项、Debug原生1进程4项及旧档副本5项通过，见[核验](docs/verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。分支feat/demo-character-01基于main49b4814，尚未上传或合并。旧移动／碰撞／镜头／库存／存档不变；新Godot版本用户试玩pending，未沿用网页小样认可。

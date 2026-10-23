@@ -35,7 +35,7 @@ func _run() -> void:
 	await _frames(4)
 	_check("real_farming_scene_has_character_visual", room.world != null and visual.is_visible_in_tree())
 	_check("original_body_hidden_only_in_current_scene", not room.player.get_node("Body").visible and not room.player.get_node("Head").visible)
-	_check("original_physics_parameters_retained", room.player.walk_speed == 180.0 and room.player.run_speed == 300.0 and room.player.get_node("Feet").shape.radius == 10.0)
+	_check("slower_scene_speed_keeps_original_feet_collision", room.player.walk_speed == 120.0 and room.player.run_speed == 200.0 and room.player.get_node("Feet").shape.radius == 10.0)
 	_check("two_correct_original_textures_loaded", visual.TEXTURES.size() == 2 and visual.visual_height == 72.0)
 	var original: Dictionary = room.world.capture()
 	var cases := [
@@ -72,7 +72,7 @@ func _run() -> void:
 	Input.action_press("move_right")
 	Input.action_press("sprint")
 	await _frames(10)
-	_check("sprint_preserves_original_speed_and_animated_stride", room.player.get_real_velocity().length() > 290.0 and visual.moving)
+	_check("slower_sprint_still_has_animated_stride", room.player.get_real_velocity().length() > 190.0 and visual.moving)
 	# 原菜单会关闭父节点物理处理；显示节点也应立即回站姿。
 	room._dialog("character_test", "暂停测试", "", "返回", "")
 	await _frames(4)
