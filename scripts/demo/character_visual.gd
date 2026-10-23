@@ -2,6 +2,8 @@ extends Node2D
 ## 只替换当前添色场景的角色外观，移动、脚底碰撞和农事仍由原节点处理。
 
 signal hoe_finished
+signal water_finished
+const WaterVisual = preload("res://scripts/demo/water_action_visual.gd")
 const HoeVisual = preload("res://scripts/demo/hoe_front_visual.gd")
 const Frames = preload("res://resources/demo/character/character_frames_flat.gd")
 const PALETTE = preload("res://resources/demo/hoe_front/fixed_palette.gdshader")
@@ -16,6 +18,7 @@ var facing: String = "down"
 var animation_frame: int = 0
 var moving: bool = false
 var _phase: float = 0.0
+var water: Node2D
 var hoe: Node2D
 var body: Sprite2D
 @onready var actor: CharacterBody2D = get_parent() as CharacterBody2D
@@ -37,6 +40,9 @@ func _ready() -> void:
 	hoe = HoeVisual.new()
 	add_child(hoe)
 	hoe.finished.connect(_on_hoe_finished)
+	water = WaterVisual.new()
+	add_child(water)
+	water.finished.connect(_on_water_finished)
 	refresh_body()
 	queue_redraw()
 
@@ -46,9 +52,10 @@ func _process(delta: float) -> void:
 	var previous_frame := animation_frame
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var enabled := actor.is_physics_processing() and actor.is_visible_in_tree()
-	if hoe.playing:
+	if hoe.playing or water.playing:
 		if not actor.is_visible_in_tree():
 			hoe.cancel()
+			water.cancel()
 		else:
 			moving = false
 			return
@@ -77,7 +84,7 @@ func current_frame() -> Dictionary:
 
 
 func _draw() -> void:
-	if hoe != null and hoe.playing:
+	if (hoe != null and hoe.playing) or (water != null and water.playing):
 		return
 	draw_set_transform(Vector2(0, 1), 0.0, Vector2(1.0, 0.22))
 	draw_circle(Vector2.ZERO, visual_height * 0.15, Color(0.36, 0.29, 0.25, 0.16))
@@ -86,7 +93,7 @@ func _draw() -> void:
 func refresh_body() -> void:
 	if body == null:
 		return
-	body.visible = hoe == null or not hoe.playing
+	body.visible = (hoe == null or not hoe.playing) and (water == null or not water.playing)
 	var frame := current_frame()
 	var factor := visual_height / float(frame.get("referenceHeight", Frames.DATA.nominalHeight))
 	body.texture = TEXTURES[frame.get("image", Frames.DATA.image)]
@@ -97,7 +104,7 @@ func refresh_body() -> void:
 
 func play_hoe(world_point: Vector2) -> bool:
 	var offset := world_point-actor.global_position
-	if hoe.playing or not actor.is_physics_processing() or offset.length() > 48.0:
+	if hoe.playing or water.playing or not actor.is_physics_processing() or offset.length() > 48.0:
 		return false
 	if absf(offset.x) > absf(offset.y):
 		facing = "right" if offset.x > 0.0 else "left"
@@ -114,14 +121,59 @@ func play_hoe(world_point: Vector2) -> bool:
 	return true
 
 
+func play_water(world_point: Vector2) -> bool:
+	var offset := world_point-actor.global_position
+	if hoe.playing or water.playing or not actor.is_physics_processing() or offset.length() > 48.0:
+		return false
+	if absf(offset.x) > absf(offset.y):
+		facing = "right" if offset.x > 0.0 else "left"
+	else:
+		facing = "down" if offset.y >= 0.0 else "up"
+	animation_frame = 0
+	moving = false
+	_phase = 0.0
+	water.visual_height = visual_height
+	water.direction = facing
+	water.play(offset)
+	refresh_body()
+	queue_redraw()
+	return true
+
+
 func _on_hoe_finished() -> void:
 	refresh_body()
 	queue_redraw()
 	hoe_finished.emit()
 
 
+func play_facing_tool(action: StringName, direction: String, world_point: Vector2) -> bool:
+	if action not in [&"till",&"water"] or direction not in ["up","down","left","right"]:
+		return false
+	if hoe.playing or water.playing or not actor.is_physics_processing():
+		return false
+	facing = direction
+	animation_frame = 0
+	moving = false
+	_phase = 0.0
+	var rig: Node2D = hoe if action==&"till" else water
+	rig.visual_height = visual_height
+	rig.direction = facing
+	rig.play(world_point-actor.global_position)
+	refresh_body()
+	queue_redraw()
+	return true
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(hoe):
 		hoe.focus_paused = true
+		water.focus_paused = true
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(hoe):
 		hoe.focus_paused = false
+		water.focus_paused = false
+
+
+func _on_water_finished() -> void:
+	refresh_body()
+	queue_redraw()
+	water_finished.emit()

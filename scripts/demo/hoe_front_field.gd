@@ -6,7 +6,7 @@ func _ready() -> void:
 	await super._ready()
 	# 体验页的菜单/恢复入口也使用隔离目录，不接触完整院落的正式档。
 	store = store_script.new()
-	if not store.configure("D:/farm/artifacts/DEMO-HOE-FRONT-01-20261023-01/study-session",world_script.from_snapshot.bind(ruleset)):
+	if not store.configure("D:/farm/artifacts/DEMO-FACING-TOOLS-01-20261023-01/hoe-study-session",world_script.from_snapshot.bind(ruleset)):
 		get_tree().call_deferred("change_scene_to_file","res://scenes/demo/hoe_front_preview.tscn")
 		return
 	_restart_study()
@@ -29,11 +29,14 @@ func _ready() -> void:
 
 func _restart_study() -> void:
 	player.get_node("CharacterVisual").hoe.cancel()
+	player.get_node("CharacterVisual").water.cancel()
 	_enter_world(world_script.new_game("a",ruleset))
 	player.position = Vector2(840,312)
 	world.player_position = player.position
+	player.get_node("CharacterVisual").facing = "down"
+	player.get_node("CharacterVisual").refresh_body()
 	world.inventory.select_slot(0)
-	message.text = "点击一格以内的第一块田试锄；完整挥锄后才能移动或切工具。此页不保存，点“重新试锄”重来。"
+	message.text = "第一格可试锄；九宫格内点击选方向，外侧点击保持朝向。已开垦或面前无田也能挥锄。此页不保存。"
 
 
 func _on_cell(cell: Vector2i) -> void:
@@ -46,3 +49,7 @@ func _on_cell(cell: Vector2i) -> void:
 func _commit_sleep() -> void:
 	_close_modal()
 	message.text = "此页为不保存的一格体验，返回完整院落后再经营和睡觉。"
+
+
+func _tool_cell_allowed(cell: Vector2i) -> bool:
+	return cell == Vector2i.ZERO

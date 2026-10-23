@@ -41,10 +41,10 @@ func _plant(cell: Vector2i,seed: int) -> void:
 
 func _wait_hoe() -> void:
 	for i in range(90):
-		if not room._hoe_locked:
+		if not room._hoe_locked and not room._water_locked:
 			return
 		await _frames(1)
-	assert(false,"hoe action did not complete")
+	assert(false,"farm action did not complete")
 
 func _sleep() -> void:
 	room.player.position=Rules.WAKE
@@ -72,6 +72,7 @@ func _run() -> void:
 	room.hotbar.buttons[1].pressed.emit()
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("failed_water_has_no_color_or_animation",room.world.restored.is_empty() and room.tiles.animations.is_empty() and room.tiles.water_animations.is_empty())
+	await _wait_hoe()
 	room.hotbar.buttons[0].pressed.emit()
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("successful_till_starts_ink_and_furrow_art",room.world.restored==[Vector2i.ZERO] and room.tiles.animations.has(Vector2i.ZERO) and room.tiles.visual_states[Vector2i.ZERO]==&"tilled" and not room.world.first_harvest)
@@ -84,27 +85,30 @@ func _run() -> void:
 	_check("water_switches_to_water_marks_without_restarting_ink",room.tiles.visual_states[Vector2i.ZERO]==&"watered" and room.tiles.animations[Vector2i.ZERO]==handle)
 	var water_handle: Tween=room.tiles.water_animations[Vector2i.ZERO]
 	var water_progress: float=room.tiles.materials[Vector2i.ZERO].get_shader_parameter("water_progress")
-	_check("water_is_immediate_while_visual_is_intermediate",room.world.farm.get_plot(Rules.MAP,Vector2i.ZERO).watered and water_progress>0.0 and water_progress<1.0 and room.world.can_act())
+	_check("water_commits_before_pour_while_visual_waits",room.world.farm.get_plot(Rules.MAP,Vector2i.ZERO).watered and water_progress==0.0 and room._water_locked and room.world.can_act())
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("repeat_water_does_not_restart_fade",room.tiles.water_animations.get(Vector2i.ZERO)==water_handle and room.tiles.materials[Vector2i.ZERO].get_shader_parameter("water_progress")>=water_progress)
 	var start: Vector2=room.player.position
 	Input.action_press("move_left");await _frames(5);Input.action_release("move_left")
-	_check("real_physics_movement_during_ink",room.player.position.x<start.x)
-	_check("movement_during_water_fade_is_enabled",room.player.is_physics_processing())
-	await _frames(32)
+	_check("movement_during_water_action_is_blocked",room.player.position==start and room._water_locked)
+	await _wait_hoe()
+	Input.action_press("move_left");await _frames(5);Input.action_release("move_left")
+	_check("movement_after_water_action_is_enabled",room.player.position.x<start.x and room.player.is_physics_processing())
 	var first: float=room.tiles.materials[Vector2i.ZERO].get_shader_parameter("progress")
 	_check("intermediate_frame_not_instant_complete",first>0.0 and first<1.0)
-	room.player.position=(_cell(Vector2i.ZERO)+_cell(Vector2i(1,0)))*0.5;await _frames()
+	room.player.position=_cell(Vector2i(1,0))+Vector2(0,-48);await _frames()
 	room.hotbar.buttons[0].pressed.emit();await _click(_screen(_cell(Vector2i(1,0))))
 	var second: float=room.tiles.materials[Vector2i(1,0)].get_shader_parameter("progress")
-	_check("continuous_tilling_animates_independently",room.tiles.animations.size()==2 and first>second)
+	_check("continuous_tilling_animates_independently",room.tiles.animations.has(Vector2i(1,0)) and first>second)
 	_check("neighbor_unrestored_progress_stays_zero",room.tiles.materials[Vector2i(2,0)].get_shader_parameter("progress")==0.0)
 	await _wait_hoe()
 	await _click(_screen(_cell(Vector2i.ZERO)))
-	_check("ordinary_repeat_does_not_restart_ink",room.tiles.animations[Vector2i.ZERO]==handle and room.world.restored.size()==2)
+	_check("ordinary_repeat_does_not_restart_ink",(not room.tiles.animations.has(Vector2i.ZERO) or room.tiles.animations[Vector2i.ZERO]==handle) and room.world.restored.size()==2)
+	await _wait_hoe()
 	room.hotbar.buttons[3].pressed.emit();await _click(_screen(_cell(Vector2i(1,0))))
 	room.hotbar.buttons[1].pressed.emit();await _click(_screen(_cell(Vector2i(1,0))))
 	_check("gui_two_crops_planted_and_watered",room.world.farm.get_plot(Rules.MAP,Vector2i.ZERO).watered and room.world.farm.get_plot(Rules.MAP,Vector2i(1,0)).watered)
+	await _wait_hoe()
 	# 相机离开农田、弹窗/重绑仍不回退恢复记录。
 	room.player.position=Rules.WAKE;await _frames(18)
 	_check("camera_motion_does_not_reset_tween",room.tiles.materials[Vector2i.ZERO].get_shader_parameter("progress")>first)
@@ -113,6 +117,7 @@ func _run() -> void:
 	_check("mature_crops_use_distinct_user_art",room.tiles.visual_states[Vector2i.ZERO]==&"chives" and room.tiles.visual_states[Vector2i(1,0)]==&"carrot")
 	_check("sleep_clears_water_fade_and_water_marks",room.tiles.water_animations.is_empty() and room.tiles.materials[Vector2i.ZERO].get_shader_parameter("water_progress")==0.0)
 	room.player.position=(_cell(Vector2i.ZERO)+_cell(Vector2i(1,0)))*0.5;await _frames()
+	room.world.inventory.select_slot(5)
 	await _click(_screen(_cell(Vector2i.ZERO)))
 	_check("harvest_returns_to_colored_empty_without_tween",room.tiles.visual_states[Vector2i.ZERO]==&"tilled" and room.world.first_harvest and room.tiles.animations.is_empty() and room.tiles.materials[Vector2i.ZERO].get_shader_parameter("progress")==1.0)
 	await _click(_screen(_cell(Vector2i(1,0))))

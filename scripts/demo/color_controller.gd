@@ -1,10 +1,15 @@
 extends "res://scripts/demo/courtyard_controller.gd"
 ## 添色规则独立入口；菜单、终点和睡觉提示只影响新切片。
 
+const ToolAim = preload("res://scripts/demo/tool_aim.gd")
 const ColorWorld = preload("res://scripts/demo/color_world.gd")
 const ColorRules = preload("res://scripts/demo/color_rules.gd")
 var _hoe_cell := Vector2i(-1,-1)
 var _hoe_locked := false
+var _water_locked := false
+var _water_cell := Vector2i(-1,-1)
+var _hoe_effect := false
+var _water_effect := false
 
 
 func _ready() -> void:
@@ -12,6 +17,11 @@ func _ready() -> void:
 	await super._ready()
 	player.get_node("CharacterVisual").hoe_finished.connect(_finish_hoe_reveal)
 	player.get_node("CharacterVisual").hoe.contacted.connect(_contact_hoe)
+	player.get_node("CharacterVisual").water_finished.connect(_finish_water)
+	player.get_node("CharacterVisual").water.contacted.connect(_contact_water)
+	if "--water-preview" in OS.get_cmdline_user_args() and not get_tree().get_meta("water_preview_opened",false):
+		get_tree().set_meta("water_preview_opened",true)
+		get_tree().call_deferred("change_scene_to_file","res://scenes/demo/water_action_preview.tscn")
 	# 标准导出模板不允许命令行换主场景；用显式小样参数进入预览。
 	# 标记留在本进程，返回完整院落时不再跳回预览。
 	if "--hoe-preview" in OS.get_cmdline_user_args() and not get_tree().get_meta("hoe_preview_opened",false):
@@ -68,7 +78,7 @@ func _refresh_world() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _hoe_locked:
+	if _hoe_locked or _water_locked:
 		if modal_kind == "" and event is InputEventMouseButton and world_input_allowed(event.position):
 			get_viewport().set_input_as_handled()
 		return
@@ -87,23 +97,54 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_cell(cell: Vector2i) -> void:
-	if _hoe_locked:
-		message.text = "正在锄地，请等动作完成。"
+	if _hoe_locked or _water_locked:
+		message.text = "正在浇水，请等动作完成。" if _water_locked else "正在锄地，请等动作完成。"
 		return
 	if world != null and world.day>=3 and modal_kind=="":
 		message.text = "已到切片终点；当前只回看已保存的院落。"
 		return
-	var fresh: bool = world != null and modal_kind == "" and not world.farm.get_plot(ruleset.MAP,cell).tilled
+	if world != null and world.inventory.get_selected_action() in [&"till",&"water"]:
+		_on_tool_point(grid.cell_center_world(cell))
+		return
 	super._on_cell(cell)
-	if fresh and world.farm.get_plot(ruleset.MAP,cell).tilled:
-		var point: Vector2 = ColorRules.ORIGIN+(Vector2(cell)+Vector2(0.5,0.5))*ColorRules.CELL_SIZE
-		var visual: Node2D = player.get_node("CharacterVisual")
-		if visual.play_hoe(point):
+
+
+func _tool_cell_allowed(_cell: Vector2i) -> bool:
+	return true
+
+
+func _on_tool_point(point: Vector2) -> void:
+	if _hoe_locked or _water_locked or world==null or modal_kind!="" or not world.can_act():
+		return
+	if world.day>=ruleset.LAST_DAY:
+		message.text = "已到切片终点；当前只回看已保存的院落。"
+		return
+	var action: StringName = world.inventory.get_selected_action()
+	if action not in [&"till",&"water"]: return
+	var visual: Node2D = player.get_node("CharacterVisual")
+	if not player.is_physics_processing() or visual.hoe.playing or visual.water.playing: return
+	var aim := ToolAim.resolve(player.global_position,point,visual.facing,float(ColorRules.CELL_SIZE))
+	var cell: Vector2i = grid.cell_at_world(aim.point)
+	var result := {"ok":false,"reason":&"outside"}
+	if _tool_cell_allowed(cell) and not grid.blocked_cells.has(cell):
+		result = world.apply_farm(cell,player.global_position,aim.axis)
+	var contact: Vector2 = grid.cell_center_world(cell) if result.ok else aim.point
+	if not visual.play_facing_tool(action,aim.facing,contact): return
+	grid.selected_cell = cell if not world.farm.get_plot(ruleset.MAP,cell).is_empty() else grid.NONE
+	if action==&"till":
+		_hoe_effect = result.ok
+		_hoe_locked = true
+		if result.ok:
 			_hoe_cell = cell
-			_hoe_locked = true
 			tiles.hold_reveal_until_contact(cell,-1.0)
-			_set_input_enabled(true)
-			message.text = "正在锄地，请等动作完成。"
+	else:
+		_water_effect = result.ok
+		_water_locked = true
+		if result.ok:
+			_water_cell = cell
+			tiles.hold_water_until_contact(cell)
+	_set_input_enabled(true)
+	message.text = ("正在锄地" if action==&"till" else "正在浇水")+("，请等动作完成。" if result.ok else "；面前田格保持不变。")
 
 
 func _contact_hoe() -> void:
@@ -119,7 +160,7 @@ func _finish_hoe_reveal() -> void:
 		_hoe_locked = false
 		_set_input_enabled(world != null and modal_kind == "" and world.can_act())
 		if world != null and modal_kind == "":
-			message.text = "已开垦，可以移动或继续操作下一格。"
+			message.text = "已开垦，可以移动或继续操作下一格。" if _hoe_effect else "锄地动作完成，田格保持不变。"
 
 
 func _process(delta: float) -> void:
@@ -127,22 +168,25 @@ func _process(delta: float) -> void:
 
 
 func _set_input_enabled(enabled: bool) -> void:
-	super._set_input_enabled(enabled and not _hoe_locked)
+	super._set_input_enabled(enabled and not _hoe_locked and not _water_locked)
 	if player != null and player.has_node("CharacterVisual"):
 		var rig: Node2D = player.get_node("CharacterVisual").hoe
 		if is_instance_valid(rig):
 			rig.paused = _hoe_locked and not enabled
+		var watering: Node2D = player.get_node("CharacterVisual").water
+		if is_instance_valid(watering):
+			watering.paused = _water_locked and not enabled
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _hoe_locked and event is InputEventKey and event.keycode != KEY_ESCAPE:
+	if (_hoe_locked or _water_locked) and event is InputEventKey and event.keycode != KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		return
 	super._unhandled_key_input(event)
 
 
 func _commit_sleep() -> void:
-	if _hoe_locked:
+	if _hoe_locked or _water_locked:
 		return
 	super._commit_sleep()
 	if world != null and world.day==3 and modal_kind=="":
@@ -157,6 +201,7 @@ func _resolve_sleep() -> void:
 
 func _leave_world() -> void:
 	player.get_node("CharacterVisual").hoe.cancel()
+	player.get_node("CharacterVisual").water.cancel()
 	tiles.clear_animations()
 	super._leave_world()
 
@@ -165,3 +210,19 @@ func _draw() -> void:
 	if world != null:
 		for pile in world.pickups.get_items(ruleset.MAP).values():
 			draw_circle(pile.position,10,Color("8d877d"))
+
+
+func _contact_water() -> void:
+	if _water_cell != Vector2i(-1,-1):
+		tiles.release_held_water(_water_cell)
+
+
+func _finish_water() -> void:
+	if _water_cell != Vector2i(-1,-1):
+		tiles.release_held_water(_water_cell)
+		_water_cell = Vector2i(-1,-1)
+	if _water_locked:
+		_water_locked = false
+		_set_input_enabled(world != null and modal_kind == "" and world.can_act())
+		if world != null and modal_kind == "":
+			message.text = "已浇水，可以移动或继续操作下一格。" if _water_effect else "浇水动作完成，田格保持不变。"
