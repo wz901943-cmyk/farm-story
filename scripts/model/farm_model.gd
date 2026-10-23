@@ -79,8 +79,21 @@ func try_apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
 	return result
 
 
+func try_tool_in_front(map_id: StringName, cell: Vector2i, feet: Vector2, direction: Vector2) -> Dictionary:
+	if _busy:
+		return _result(false, &"busy")
+	if direction not in [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT]:
+		return _result(false, &"invalid_direction")
+	if _inventory == null or _inventory.get_selected_action() not in [&"till",&"water"]:
+		return _result(false, &"unsupported_item")
+	_busy = true
+	var result := _apply(map_id,cell,feet,direction)
+	_busy = false
+	return result
+
+
 # 先校验目标再按当前物品决定动作；成熟作物优先收获，无需另选工具。
-func _apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
+func _apply(map_id: StringName, cell: Vector2i, feet: Vector2, front_direction: Vector2 = Vector2.ZERO) -> Dictionary:
 	if _inventory == null:
 		return _result(false, &"not_configured")
 	if not _maps.has(map_id):
@@ -91,11 +104,19 @@ func _apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
 	if map.blocked.has(cell):
 		return _result(false, &"blocked")
 	var center: Vector2 = map.transform * (map.origin + (Vector2(cell) + Vector2.ONE * 0.5) * map.cell_size)
-	if not feet.is_finite() or feet.distance_to(center) > map.max_distance:
+	if not feet.is_finite():
+		return _result(false, &"too_far")
+	if front_direction != Vector2.ZERO:
+		# 新工具入口由真实脚底推导面前一格，不扩大旧点格距离或伪造站位。
+		var local_feet: Vector2 = map.transform.affine_inverse()*feet
+		var front: Vector2 = (local_feet+front_direction*map.cell_size-map.origin)/map.cell_size
+		if cell != Vector2i(floori(front.x),floori(front.y)):
+			return _result(false, &"not_in_front")
+	elif feet.distance_to(center) > map.max_distance:
 		return _result(false, &"too_far")
 	var selection: Dictionary = _inventory.get_selection()
 	var plot := get_plot(map_id, cell)
-	if is_mature(plot):
+	if front_direction == Vector2.ZERO and is_mature(plot):
 		return _harvest(map_id, cell, plot)
 	if selection.slot_index < 0:
 		return _result(false, &"no_selection")

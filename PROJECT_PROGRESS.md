@@ -1,5 +1,13 @@
 # PROJECT_PROGRESS｜农场物语
 
+## 当前：九宫格工具操作已本地接入，待试玩（2026-10-23）
+
+按用户“是的，你实现一下吧”，锄头／水壶现采用人物周围九宫格：内点击选方向，中间格保持，斜角较大轴；外点击保持朝向，均对面前一格使用工具。可处理田格才生效，已处理／无田也完整播放一次；原地锁定、暂停恢复、触地／出水显色保持。收获可选种子或空槽点成熟田格。见[规则](docs/decisions/DEMO-FACING-TOOLS-01.md)与[真实核验](docs/verification/DEMO-FACING-TOOLS-01_CHECKS.md)。
+
+当前feat/demo-facing-tools-01含上一轮一体浇水，main仍ae6147e；本轮未上传／建PR／合并。新92＋浇水54／角色31／锄地48／农事32／模型99、旧14组682、双包与双构建四个原生进程均通过。素材／旧包／旧档保留，schema3／只睡觉保存／Day3终点保持。
+
+最新本地试玩D:/farm/artifacts/DEMO-FACING-TOOLS-01-20261023-01/delivery/release/Launch-FarmStory.cmd；Launch-WaterPreview.cmd与Launch-HoePreview.cmd保留预览和不保存的一格体验。新九宫格手感待用户试玩，不把规则确认当精确包验收；交付后停止。下方旧圆距离、重复拒绝和旧包信息保留为历史。
+
 ## 当前阶段：四方向浇水已本地交付，待试玩（2026-10-23）
 
 已合并基线为[PR #22](https://github.com/wz901943-cmyk/farm-story/pull/22)，main ae6147e包含平涂行走与完整四方向锄地；整体认可保持有效。当前新增浇水在独立本地feat/demo-water-action-01，未进入main、未发布PR。

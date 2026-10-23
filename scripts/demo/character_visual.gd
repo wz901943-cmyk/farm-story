@@ -146,6 +146,24 @@ func _on_hoe_finished() -> void:
 	hoe_finished.emit()
 
 
+func play_facing_tool(action: StringName, direction: String, world_point: Vector2) -> bool:
+	if action not in [&"till",&"water"] or direction not in ["up","down","left","right"]:
+		return false
+	if hoe.playing or water.playing or not actor.is_physics_processing():
+		return false
+	facing = direction
+	animation_frame = 0
+	moving = false
+	_phase = 0.0
+	var rig: Node2D = hoe if action==&"till" else water
+	rig.visual_height = visual_height
+	rig.direction = facing
+	rig.play(world_point-actor.global_position)
+	refresh_body()
+	queue_redraw()
+	return true
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(hoe):
 		hoe.focus_paused = true

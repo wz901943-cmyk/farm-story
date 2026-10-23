@@ -6,7 +6,7 @@ func _ready() -> void:
 	await super._ready()
 	# 体验页的菜单/恢复入口也使用隔离目录，不接触完整院落的正式档。
 	store = store_script.new()
-	if not store.configure("D:/farm/artifacts/DEMO-WATER-ACTION-01-20261023-01/study-session",world_script.from_snapshot.bind(ruleset)):
+	if not store.configure("D:/farm/artifacts/DEMO-FACING-TOOLS-01-20261023-01/water-study-session",world_script.from_snapshot.bind(ruleset)):
 		get_tree().call_deferred("change_scene_to_file","res://scenes/demo/water_action_preview.tscn")
 		return
 	_restart_study()
@@ -39,8 +39,10 @@ func _restart_study() -> void:
 	_enter_world(candidate)
 	player.position = Vector2(840,312)
 	world.player_position = player.position
+	player.get_node("CharacterVisual").facing = "down"
+	player.get_node("CharacterVisual").refresh_body()
 	world.inventory.select_slot(1)
-	message.text = "第一格已播种，点击脚前田格试浇水；收壶后恢复操作。此页不保存，点“重新试浇水”重来。"
+	message.text = "第一格已播种；九宫格内点击选方向，外侧点击保持朝向。已浇水或面前无田也能浇水。此页不保存。"
 
 
 func _on_cell(cell: Vector2i) -> void:
@@ -53,3 +55,7 @@ func _on_cell(cell: Vector2i) -> void:
 func _commit_sleep() -> void:
 	_close_modal()
 	message.text = "此页为不保存的一格体验，返回完整院落后再经营和睡觉。"
+
+
+func _tool_cell_allowed(cell: Vector2i) -> bool:
+	return cell == Vector2i.ZERO

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/demo/color_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/prototype/player.tscn" id="2_player"]
-[ext_resource type="Script" path="res://scripts/prototype/grid_selection.gd" id="3_grid"]
+[ext_resource type="Script" path="res://scripts/demo/tool_grid_selection.gd" id="3_grid"]
 [ext_resource type="Script" path="res://scripts/demo/color_tiles.gd" id="4_tiles"]
 [ext_resource type="Script" path="res://scripts/ui/tool_hotbar.gd" id="5_hotbar"]
 [ext_resource type="Script" path="res://scripts/demo/color_rules.gd" id="6_rules"]
@@ -104,7 +104,7 @@ offset_right = 1260.0
 offset_bottom = 111.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 13
-text = "WASD / Shift 移动 · 1锄头 / 2水壶 / 3韭菜种子 / 4胡萝卜种子 · 左键近距使用/收获 · E拾取 · 其余设施仅占位"
+text = "WASD / Shift 移动 · 1锄头 / 2水壶 / 3韭菜种子 / 4胡萝卜种子 · 工具：九宫格内选方向／外保持朝向 · 种子或空槽点格种植/收获 · E拾取"
 
 [node name="Message" type="Label" parent="HUD"]
 offset_left = 20.0

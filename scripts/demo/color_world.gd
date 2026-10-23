@@ -94,18 +94,20 @@ func can_act() -> bool:
 
 
 # 农事成功后发 changed，让界面读取最新数据；失败原因交给提示层。
-func apply_farm(cell: Vector2i, feet: Vector2) -> Dictionary:
+func apply_farm(cell: Vector2i, feet: Vector2, tool_direction: Vector2 = Vector2.ZERO) -> Dictionary:
 	if _busy:
 		return {"ok":false, "reason":&"busy"}
 	if day >= rules.LAST_DAY:
 		return {"ok":false, "reason":&"slice_complete"}
+	if tool_direction != Vector2.ZERO and not rules.valid_position(feet):
+		return {"ok":false, "reason":&"invalid_position"}
 	_busy = true
 	var decoded := from_snapshot(capture(), rules)
 	if not decoded.ok:
 		_busy = false
 		return {"ok":false, "reason":&"invalid_world"}
 	var candidate: RefCounted = decoded.world
-	var result: Dictionary = candidate.farm.try_apply(rules.MAP, cell, feet)
+	var result: Dictionary = candidate.farm.try_apply(rules.MAP,cell,feet) if tool_direction==Vector2.ZERO else candidate.farm.try_tool_in_front(rules.MAP,cell,feet,tool_direction)
 	if result.ok:
 		if result.reason == &"till" and cell not in candidate.restored:
 			candidate.restored.append(cell)
