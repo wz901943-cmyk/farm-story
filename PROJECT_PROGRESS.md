@@ -1,5 +1,19 @@
 # PROJECT_PROGRESS｜农场物语
 
+2026-10-23同步范围：用户“好，你同步吧”授权将本轮女主角代码／素材／进度与试玩认可同步GitHub、整理目标main的待审PR；见[同步记录](docs/verification/DEMO-CHARACTER-01_GITHUB_SYNC.md)。行走150／奔跑250与整体试玩认可保持。本轮只核对已有受测源码／交付与文档，不重跑游戏或构建；不合并、不开始锄地动作、不删除旧包。发布事实以远端PR和同步收据为准；下方“尚未上传／未获发布授权”为对应历史快照。
+
+2026-10-23最新试玩反馈：用户“我试玩后觉得可以，下一步是什么”，当前女主角移动／150行走与250奔跑整体体验approved_by_user，见[认可记录](docs/verification/DEMO-CHARACTER-ACCEPT-01.md)。精确包／设备／时长／逐项清单未补签。当前可进入下一项范围讨论，建议先做正面锄地动作小样，确认角色、锄头和田格反馈的节奏后再扩充其他农事动作；该建议尚未实施。本轮仅文档留痕，不重跑或构建，不上传、合并或清理旧包。
+
+2026-10-23最新：按用户明确指定，当前场景行走150／Shift奔跑250，覆盖上一轮120／200。步频随真实速度同步，双包与原生验证见[本轮记录](docs/verification/DEMO-CHARACTER-SPEED-02_CHECKS.md)。最新独立试玩包：D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery；旧包／用户档保留。新包试玩pending，本地交付，未上传或合并。下方120／200为前轮快照。
+
+2026-10-23最新：按“人物走路有点快”反馈试调当前场景行走120／奔跑200，仍为可调整值。角色27项、农事场景32项与双包各27项已通过；原生检查／交付见[本轮记录](docs/verification/DEMO-CHARACTER-SPEED-01_CHECKS.md)及D:/farm/artifacts/DEMO-CHARACTER-SPEED-01-20261023-01。用户选择本次拿独立包；旧180／300包保留，业务／旧档兼容不变。未代签这版试玩，未上传GitHub或合并。
+
+## 当前：默认女主角已接入Godot，待编辑器试玩（2026-10-23）
+
+角色四方向站立／走路、斜向复用左右、向下脚步交替已接入真实农事场景。新角色27项、原模型94／原场景32项、两个PCK各27项、Release原生3进程28项、Debug原生1进程4项及旧档副本5项通过，见[核验](docs/verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。分支feat/demo-character-01基于main49b4814，尚未上传或合并。旧移动／碰撞／镜头／库存／存档不变；新Godot版本用户试玩pending，未沿用网页小样认可。
+
+用户希望直接编辑器试玩：打开D:/farm/farm-story/project.godot按F5，F8停止；以后优先编辑器联调，不要求每次导出。此次已生成的Debug／Release包在D:/farm/artifacts/DEMO-CHARACTER-01-20261023-01/delivery保留。正式地图仍为原可玩占位院落，不是布局工具后来的整齐方案；挥工具动作、换装和料理仍后续。下方旧PR状态与旧“当前任务”为历史快照。
+
 ## 当前阶段：PR #16完整范围技术收尾，等待单独合并授权（2026-10-22）
 
 用户“好，收尾 PR #16吧”仅授权本轮审核、文档同步与正式待审整理，见[收尾评审](docs/verification/PR16_CLOSEOUT_REVIEW.md)。

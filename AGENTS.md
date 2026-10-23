@@ -1,5 +1,17 @@
 # AGENTS.md｜《农场物语》Codex 执行规则
 
+2026-10-23 GitHub同步授权：用户在“代码、角色素材、设计说明与进度记录同步GitHub并整理待审PR，不包含试玩包／缓存／个人存档”的建议后回复“好，你同步吧”。本轮据此仅发布feat/demo-character-01并建立目标main的待审PR，不合并、不开发锄地动作或清理旧包。见[同步范围与核验](docs/verification/DEMO-CHARACTER-01_GITHUB_SYNC.md)。此前“未获发布授权”为本条之前快照，发布结果以远端PR及本地同步收据为准。
+
+2026-10-23最新试玩认可：用户“我试玩后觉得可以，下一步是什么”确认当前女主角移动及150／250速度整体体验，记录为approved_by_user，见[认可记录](docs/verification/DEMO-CHARACTER-ACCEPT-01.md)。精确包／设备／时长／逐项清单未补签，下方该范围pending为反馈前快照。本轮仅同步认可；下一项建议先做正面锄地动作小样，尚未实施，也未取得新系统编码、发布或合并授权。旧包／用户档保留。
+
+2026-10-23最新速度指定：用户明确“行走速度改为150，奔跑改为250吧”，当前ColorCourtyard实例采用行走150／Shift奔跑250，覆盖下方120／200试调。步频继续随真实速度变化；本次独立试玩包位于D:/farm/artifacts/DEMO-CHARACTER-SPEED-02-20261023-01/delivery，见[本轮核验](docs/verification/DEMO-CHARACTER-SPEED-02_CHECKS.md)。新包用户试玩pending，旧包及用户档保留，本地交付，不上传或合并。
+
+2026-10-23最新速度试调：用户觉得角色走得快，当前ColorCourtyard实例采用行走120／奔跑200的可调起点，动画按原算法跟随实际速度；不改共用旧角色默认值、脚底碰撞、镜头、交互、农事或存档。见[降速核验](docs/verification/DEMO-CHARACTER-SPEED-01_CHECKS.md)。用户本次改为要独立试玩包，旧包保留比较；先前编辑器优先建议不是禁止按需打包。本轮本地交付，不上传或合并，降速新体验pending。
+
+## 2026-10-23最新：默认女主角接入已在本地完成
+
+用户在明确下一步为角色接入现有Godot农事场景后回复“好的，进行下一步吧”，授权本轮显示接入与验证；随后希望直接在编辑器试玩，后续优先F5联调，阶段需要时再导出。分支feat/demo-character-01基于已合并main49b4814，仅ColorCourtyard新增角色显示，沿用旧移动／碰撞／镜头／农事／schema3与Day3终点。见[决定](docs/decisions/DEMO-CHARACTER-01.md)、[核验](docs/verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。网页小样认可不补签新游戏试玩；默认服装，无换装／农事动作／料理／新地图。当前仅本地实现与编辑器试玩准备，不上传GitHub、发布PR或合并。旧文档分支docs/demo-cook-01-plan及全部旧包／旧档／原图保留。下方PR16未合并及旧任务停止点均按对应历史日期理解，不能覆盖本轮新授权。
+
 ## 2026-10-22最新：PR #16完整范围收尾，尚未合并main
 
 用户“好，收尾 PR #16吧”授权审核相对main的完整范围、核对既有证据、同步当前文档和PR标题/说明并整理为正式待审；不授权合并或下一系统开发。见[收尾评审](docs/verification/PR16_CLOSEOUT_REVIEW.md)。继续使用docs/demo-color-01-plan，不改main、不force-push。

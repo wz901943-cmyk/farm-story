@@ -1,5 +1,7 @@
 # Demo V0.1｜架构衔接与实施边界
 
+2026-10-23角色接入：CharacterVisual作为当前ColorCourtyard/Player的独立显示子节点，根据原CharacterBody2D真实速度和输入选择图集；原player.gd/player.tscn、业务、存档及镜头不改。暂停／失焦／被挡回站姿，斜向优先左右；角色图片不参与碰撞／选格尺寸计算。见[决定](../decisions/DEMO-CHARACTER-01.md)与[核验](../verification/DEMO-CHARACTER-01_IMPLEMENTATION_CHECKS.md)。不将本轮当作分层换装／农事动作接入。
+
 2026-10-22 PR #16收尾：当前实现以ColorWorld候选原子发布库存/农田/稳定恢复记录，首次锄地恢复本格，真实成功收获另记CY-G01；ColorTiles/Shader只表现独立墨洇与水痕Tween，不保存动画。ColorStore使用schema 3/demo_farm_feedback_01及独立D盘目录；Day 1/2可经营、睡觉保存到Day 3终点，旧Store/World默认schema 1与旧规则保持。PR #19已进本分支4098d34、main3e8636a未更新，见[收尾评审](../verification/PR16_CLOSEOUT_REVIEW.md)。本轮只文档核对，不改接口/配置/实现；料理/其他目标/全院/Day 3经营未接入。下方schema 2/收获解锁等按原日期历史解释。
 
 2026-10-22添色实施收尾：用户“可以，你审阅好就可以开始了”授权受委托技术审阅后开发/验证/Windows试玩包/待审实现PR，见[审阅与范围](../verification/DEMO-COLOR-01_TECHNICAL_REVIEW.md)。本切片已实现分层田格、真实成功收获后3秒墨洇、独立连续动画、schema 2/独立D盘档、Day 2睡觉保存到Day 3早晨终点并读档保色；真实执行与失败轮次见[实现核验](../verification/DEMO-COLOR-01_IMPLEMENTATION_CHECKS.md)。新模型88项、场景21项、旧14组682项、进程边界4项、双包资源各14项、原生EXE四次32项及GPU观察器5项通过；用户试玩pending/null，实现PR不合并。新包D:/farm/artifacts/DEMO-COLOR-01-IMPL-20261022-01/delivery，旧包/旧档/旧认可保留。分支feat/demo-color-01基于未合并文档PR #16头4d32008，暂以该文档分支为实现PR base；main3e8636a、PR #16/#11不合并。不做夏季经营或其他系统。下方旧未授权编码/待审/未实现/仅隔离含色保存是准备阶段快照，按对应范围历史理解；未覆盖的全院/料理/终局方案仍待实施。
