@@ -6,7 +6,7 @@
 
 - 第1步V4布局结构已交付，用户已明确“布局可以了，合并吧”认可整体布局；[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)已合并main945eb104d5376718d788fefa84baeb767f5d1dc8。
 - [V4布局、路线与种植点参考](maps/DEMO-MAP-ART-01-LAYOUT-V4/README.md)保持原样。1920×1280、21个种植位置和灶台北移48参考像素仍可在灰盒校准，不补签精确尺寸、容量、碰撞或操作手感。
-- v1.6的局部瓦片、高低层次、分层添色和交接流程已随[PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)合并；管理机制整改[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)也已合并。本次[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)只补第3步的[24节气视觉表与复用约定](#map-terms24)，本次Draft PR待创建；v1.7文档待审，不沿用旧合并授权或启动素材制作。
+- v1.6的局部瓦片、高低层次、分层添色和交接流程已随[PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)合并；管理机制整改[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)也已合并。本次[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)只补第3步的[24节气视觉表与复用约定](#map-terms24)，[Draft PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)；v1.7文档待审，不沿用旧合并授权或启动素材制作。
 - 下一项：明确第2步独立灰盒实走任务，检查通路、比例、高低连接、种植点工具触达和恢复范围可见性。当前未开始灰盒、样板或正式素材；后续实施按对应任务推进。
 - 买入与卖出统一通过院门口货郎，不设独立收购箱。保持简笔平涂17色、线稿／色块分离和原活动工程／旧图包／用户档。
 
@@ -253,7 +253,7 @@ Godot实施参考：[TileMapLayer铺设与分层](https://docs.godotengine.org/e
 
 #### 第3步补充：24节气视觉对照与素材复用
 
-本节追踪：[MAP-TERMS-24 / Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)，本次Draft PR待创建。用户选中“第3步补一张24节气视觉对照表，采用四季基础外观＋节气局部变化”后回复“好，那补一下吧”，据此确认补表与复用方法。本表逐项外观、数量、替换条件、素材和效果仍为 **proposed美术候选**，等待草图／样板审阅；本次文档人工审阅与合并授权pending，不沿用PR #28授权。
+本节追踪：[MAP-TERMS-24 / Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)，[Draft PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)。用户选中“第3步补一张24节气视觉对照表，采用四季基础外观＋节气局部变化”后回复“好，那补一下吧”，据此确认补表与复用方法。本表逐项外观、数量、替换条件、素材和效果仍为 **proposed美术候选**，等待草图／样板审阅；本次文档人工审阅与合并授权pending，不沿用PR #28授权。
 
 当前Demo仍先制作春分、夏至；其余22个节气仅作后续扩展规划，不新增经营日期、四季玩法或24套整图交付。下表是江南庭院的美术构思，不把叶色、花期、露／霜／雪写成各地各年的固定物候事实；精确植物品种与表现由后续参考、构图和样板确定。节气名称本身不强制增加节日装饰或新剧情。
 

@@ -9,4 +9,4 @@
 
 本页只做导航，不改GDD中的已批准设计，也不将设计目标标成实现或人工验收。历史GOV-01已合并，追踪见[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)、[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)及[核验](../verification/GOV-01_CHECKS.md)。
 
-当前补表任务：[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)、本次Draft PR待创建及[文档核验](../verification/MAP-TERMS-24_CHECKS.md)；不修改GDD正文。
+当前补表任务：[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)、[Draft PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)及[文档核验](../verification/MAP-TERMS-24_CHECKS.md)；不修改GDD正文。

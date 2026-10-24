@@ -1,6 +1,6 @@
 # MAP-TERMS-24｜24节气视觉规划文档核验
 
-日期：2026-10-24（Asia/Shanghai）；[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)；分支 `docs/map-terms-24-issue-29`；本次Draft PR待创建。
+日期：2026-10-24（Asia/Shanghai）；[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)；分支 `docs/map-terms-24-issue-29`；[Draft PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)。
 审计main基线：`e0f34c9b71af71b30aaca2a4706f21c566967738`，PR #28已合并。用户选中“第3步补24节气视觉对照表，采用四季基础外观＋节气局部变化”后回复“好，那补一下吧”。本轮仅补规划与待审文档，不制作素材／灰盒／代码，不沿用旧合并授权。
 
 ## 内容与批准边界
@@ -16,7 +16,7 @@
 
 五份状态入口同步到本Issue与同一审计基线；GOV-01已合并及已有整体认可保留。本次逐节气候选与文档审阅／合并pending分开记录；原历史折叠块不修改，制作计划既有流程与规则仅作版本／追踪修订。补表和入口变更有逐项替换清单，逆向核对可以还原7份基线原文。
 
-链路：Issue #29 → `docs/map-terms-24-issue-29` → 本次Draft PR待创建 → 本核验 → 文档人工审阅pending → 单独合并授权pending。reviewer／reviewed_at／approval_evidence=null；提交后停止，不合并或自行关闭Issue，不处理其他PR／Issue。
+链路：Issue #29 → `docs/map-terms-24-issue-29` → [Draft PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30) → 本核验 → 文档人工审阅pending → 单独合并授权pending。reviewer／reviewed_at／approval_evidence=null；提交后停止，不合并或自行关闭Issue，不处理其他PR／Issue。
 
 ## 实际检查
 
@@ -28,7 +28,7 @@
 | Markdown／状态／内部链接 | 同脚本，遍历全部版本Markdown相对路径与锚点，检查新表列数／标题／围栏／五入口一致 | PASS：954项相对路径、35项Markdown锚点，五入口一致 |
 | Git diff／范围／历史 | 同脚本，范围外对象比较、替换清单逆向还原、`git diff --check`及实际diff阅读 | PASS：8项文件范围、351项范围外基线Git对象、原历史块保持，7份原文可逆向还原 |
 | 保护集合与文件摘要 | 编辑前后活动工程、设计源、用户档及旧交付文件SHA-256／集合比较 | PASS：935项文件、19个旧交付目录，分支／HEAD／status／main引用保持 |
-| 远端交付 | Draft PR创建后核对Issue／branch／PR base／head／文件与blob，复读main和其他PR | NOT_RUN（待发布后绑定） |
+| 远端交付 | Draft PR创建后核对Issue／branch／PR base／head／文件与blob，复读main和其他PR | PASS：初次发布8项远端blob与本地Git对象匹配；最终HEAD另由发布收据绑定 |
 | 引擎／游戏／逻辑测试／Windows构建 | NOT_RUN | 纯文档不适用，未制作样板或素材，旧游戏测试不说成本次重跑；无CI不称CI通过 |
 | 用户文档／外观／游戏体验 | NOT_RUN | 文档人工审阅pending，未获本PR合并授权，不代签样板外观或玩法体验 |
 
