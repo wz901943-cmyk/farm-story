@@ -2,17 +2,17 @@
 
 <a id="gov-roadmap"></a>
 
-## 当前有效路线（管理校准，不新增设计）
+## 当前有效路线（实施顺序与准入）
 
-审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
+本次文档审计基线：2026-10-24，main `e0f34c9b71af71b30aaca2a4706f21c566967738`（PR #28已合并）；后续变化须重新读取GitHub，本摘要不作为持续监控。
 
-- 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
-- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`；用户已明确“我审阅过了，可以合并”，管理文档整体审阅=approved_by_user，本次单独授权审核无阻塞后仅普通合并[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，合并后停止。实际合并状态以PR为准，不预写成功。
-- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged（旧设计提案，不处理）；本次GOV-01的[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)状态见链接，不能将它的初次Draft快照当实时状态。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
-- 当前阻塞：GOV-01管理文档整体审阅与本次独立合并授权已取得；后续灰盒仍需先明确独立任务与实施授权。Actions工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情UNVERIFIED，不能称CI通过或已核全保护设置。
+- 当前阶段：V4布局已认可、地图计划v1.6已合并；本次v1.7补24节气视觉对照与复用方法，合并状态见PR #30。灰盒、恢复分区图、样板与正式素材尚未实施。
+- 当前任务：[MAP-TERMS-24 / Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)，分支 `docs/map-terms-24-issue-29`；用户本次明确“好，合并吧”，单独授权复核无阻塞后普通合并[PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)，合并后停止。表内逐项外观仍proposed，独立样板／游戏体验仍未验收；实际合并状态以PR为准。
+- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged，不处理；本次[#30](https://github.com/wz901943-cmyk/farm-story/pull/30)状态见链接。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26)、[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)均closed/merged，不沿用其合并授权。
+- 当前阻塞：本次PR #30已取得独立合并授权；灰盒实施仍需独立任务与具体授权，逐项外观／样板审阅仍pending。Actions工作流0；main接口 `protected=false`，保护详情／rulesets／有效规则403，详情UNVERIFIED，不称CI通过。
 - 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
 
-当前状态统一入口：[项目当前进度](../../PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次管理文档已获整体审阅认可（reviewer=本聊天用户，reviewed_at=2026-10-24，仅日期精度），不补签游戏体验或下阶段实施；原Draft／pending记录按其日期理解。
+当前状态统一入口：[项目当前进度](../../PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；GOV-01已获整体认可并合并；本次只授权补充节气视觉规划，不补签逐项样板／游戏体验或下一阶段实施。
 
 ### 最近阶段与准入
 
@@ -20,9 +20,9 @@
 |---|---|---|
 | 既有可玩基础 | PR #16及后续角色／工具合并已进入main；两春作／六槽／Day3回看边界仍有效 | 历史测试按各受测版本解释，本轮不重跑游戏 |
 | 地图第1步：布局 | V4整体 approved_by_user，PR #25 merged | 保留参考数据，灰盒再校准精确尺寸与容量 |
-| 地图流程细化 | PR #26 merged，[制作计划v1.6](DEMO-MAP-ART-01_PRODUCTION_PLAN.md)有效 | 本次GOV-01文档整改独立待审，不重复请求已给的布局认可／同次合并授权 |
+| 地图流程细化 | PR #26 merged，[制作计划v1.6](DEMO-MAP-ART-01_PRODUCTION_PLAN.md)有效 | GOV-01 / PR #28已merged；本次v1.7节气视觉文档另获独立合并授权，状态见PR #30；逐项样板仍需确认 |
 | 地图第2步：灰盒 | pending，尚未实施；下一项先明确任务、范围和种植点／九宫格工具／点击播收接口 | 独立Issue、具体方案与实施授权、适用技术验证及人工实走；不把布局认可当精确碰撞／手感验收 |
-| 地图第3步：画风与拆图规范 | pending | 整院草图→恢复分区图→线稿／色块小样→程序恢复遮罩样板；瓦片规格、高低连接、六种春夏添色对照经样板验证 |
+| 地图第3步：画风与拆图规范 | pending | 整院草图→恢复分区图→线稿／色块小样→程序恢复遮罩样板；加入[24节气候选与复用表](DEMO-MAP-ART-01_PRODUCTION_PLAN.md#map-terms24)，当前只先验证春分／夏至，不提前制作秋冬或24套地图 |
 | 地图第4～6步：逐批地表／设施／物件 | pending | 前置灰盒与样板完成后分批绘制导入，不提前批量制作 |
 | 地图第7～9步：换季、整合与验收 | pending | 换季保留恢复状态，按制作计划实测性能／设备与人工体验，不预填结果 |
 | 完整经营内容 | 料理／招待／货郎／动物／夏作／四日六目标与结尾仍是后续设计目标 | 各自Issue与批准范围逐项实施；不从旧“下一步春饼”跳过当前地图任务顺序 |

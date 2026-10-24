@@ -2,17 +2,17 @@
 
 <a id="gov-current"></a>
 
-## 当前有效进度（GOV-01，2026-10-24）
+## 当前有效进度（MAP-TERMS-24，2026-10-24）
 
-审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
+本次文档审计基线：2026-10-24，main `e0f34c9b71af71b30aaca2a4706f21c566967738`（PR #28已合并）；后续变化须重新读取GitHub，本摘要不作为持续监控。
 
-- 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
-- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`；用户已明确“我审阅过了，可以合并”，管理文档整体审阅=approved_by_user，本次单独授权审核无阻塞后仅普通合并[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，合并后停止。实际合并状态以PR为准，不预写成功。
-- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged（旧设计提案，不处理）；本次GOV-01的[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)状态见链接，不能将它的初次Draft快照当实时状态。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
-- 当前阻塞：GOV-01管理文档整体审阅与本次独立合并授权已取得；后续灰盒仍需先明确独立任务与实施授权。Actions工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情UNVERIFIED，不能称CI通过或已核全保护设置。
+- 当前阶段：V4布局已认可、地图计划v1.6已合并；本次v1.7补24节气视觉对照与复用方法，合并状态见PR #30。灰盒、恢复分区图、样板与正式素材尚未实施。
+- 当前任务：[MAP-TERMS-24 / Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)，分支 `docs/map-terms-24-issue-29`；用户本次明确“好，合并吧”，单独授权复核无阻塞后普通合并[PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30)，合并后停止。表内逐项外观仍proposed，独立样板／游戏体验仍未验收；实际合并状态以PR为准。
+- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged，不处理；本次[#30](https://github.com/wz901943-cmyk/farm-story/pull/30)状态见链接。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26)、[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)均closed/merged，不沿用其合并授权。
+- 当前阻塞：本次PR #30已取得独立合并授权；灰盒实施仍需独立任务与具体授权，逐项外观／样板审阅仍pending。Actions工作流0；main接口 `protected=false`，保护详情／rulesets／有效规则403，详情UNVERIFIED，不称CI通过。
 - 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
 
-当前状态统一入口：[本页](PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次管理文档已获整体审阅认可（reviewer=本聊天用户，reviewed_at=2026-10-24，仅日期精度），不补签游戏体验或下阶段实施；原Draft／pending记录按其日期理解。
+当前状态统一入口：[本页](PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；GOV-01已获整体认可并合并；本次只授权补充节气视觉规划，不补签逐项样板／游戏体验或下一阶段实施。
 
 ### 设计与可玩版本分别判断
 
@@ -21,14 +21,14 @@
 | 权威产品设计 | [Demo V0.1 GDD 索引](docs/gdd/README.md)，一图、四天主线＋一次补做日、四作物、六菜、六目标；批准只及各决定明确范围，不等于全部实现 |
 | 当前 main 功能 | 已有农事／局部添色、睡觉存读档、默认女主角和四方向工具；实际仍两春作、六槽、schema3、A/B档、Day3早晨回看终点。未将完整四日、料理／招待／交易／动物／夏作或全院绽放实现 |
 | 地图设计 | V4布局整体 approved_by_user；PR #25 merged。1920×1280、21个种植候选及参考坐标可在灰盒校准，不补签容量／碰撞／操作体验 |
-| 地图制作计划 | [v1.6九步计划](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)随PR #26 merged；连续地表＋局部瓦片＋独立物件，局部高低层次，线稿／色块与程序恢复遮罩；规格及性能仍待对应阶段验证 |
+| 地图制作计划 | v1.6随PR #26 merged；[v1.7补充（状态见PR #30）](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md#map-terms24)增加24节气候选表，当前仍先春分／夏至；连续地表＋局部瓦片＋独立物件，局部高低层次，线稿／色块与程序恢复遮罩；规格及性能仍待对应阶段验证 |
 | 人工认可 | 已有范围内的P0／两日闭环／院落／农事反馈／移动／锄地整体认可保留；不据此代签逐项、精确包／设备／时长，或新增工具／地图／料理的体验 |
 
 ### 本机工作区与本次追踪
 
-活动工程 `D:/farm/farm-story` 保持 `feat/demo-garden-placement-01`、HEAD `aac37ca136ea4dd9b88e667e31fdad0239888149` 及原未提交试放；不是main，也不宣称干净。现有试放不等于新灰盒任务获批。本次在 `D:/farm/review/GOV-01-ISSUE-27-20261024-01` 隔离工作树操作，不切换或覆盖活动工程。
+活动工程 `D:/farm/farm-story` 保持 `feat/demo-garden-placement-01`、HEAD `aac37ca136ea4dd9b88e667e31fdad0239888149` 及原未提交试放；不是main，也不宣称干净。现有试放不等于新灰盒任务获批。本次在 `D:/farm/review/MAP-TERMS-24-ISSUE-29-20261024-01` 隔离工作树操作，不切换或覆盖活动工程。
 
-[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27) → `docs/gov-01-issue-27` → [PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28) → [核验与逐项交付证据](docs/verification/GOV-01_CHECKS.md) → 管理文档整体审阅approved_by_user → 本次单独合并授权已取得。合并结果以PR和本机收据为准；Issue保持open，本次未另获关闭授权，合并后停止，不开始下一任务。
+GOV-01 / Issue #27已由用户整体审阅认可，PR #28已合并，原证据见[GOV-01核验](docs/verification/GOV-01_CHECKS.md)，其Issue未另获关闭授权。本次追踪：[Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29) → `docs/map-terms-24-issue-29` → [PR #30](https://github.com/wz901943-cmyk/farm-story/pull/30) → [文档核验](docs/verification/MAP-TERMS-24_CHECKS.md) → 本次单独合并授权已取得（本聊天用户，2026-10-24，“好，合并吧”）。实际合并状态见PR，合并后停止；逐项外观仍proposed，不开始灰盒／样板／正式素材，不自行关闭Issue #29。
 
 所有入口的旧正文保留在下方历史块。历史批准在原范围内继续有效；旧PR状态、旧“下一步”和被替代规则不用于推断当前授权。后续任务只维护此当前摘要及确有变化的登记，避免再向所有文档复制过程日志。
 
