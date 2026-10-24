@@ -1,0 +1,87 @@
+{
+  "purpose": "GOV-01 read-only audit; timestamped evidence, not live monitoring",
+  "checked_at_utc": "2026-10-24T05:44:28.912313+00:00",
+  "repository": "wz901943-cmyk/farm-story",
+  "main": "115dcf75d1bf16b855145252b63e993cd2cb87bf",
+  "branch_protected": false,
+  "workflows_count": 0,
+  "audit_start_open_prs": [
+    11
+  ],
+  "audit_start_ordinary_issues": [],
+  "issue": {
+    "number": 27,
+    "state": "open",
+    "url": "https://github.com/wz901943-cmyk/farm-story/issues/27"
+  },
+  "task_branch": "docs/gov-01-issue-27",
+  "task_pr": "pending_creation",
+  "human_acceptance": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_at": null,
+    "approval_evidence": null
+  },
+  "merge_authorization": "pending",
+  "protection_queries": {
+    "protection": {
+      "http_status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+      "detail_verification": "UNVERIFIED"
+    },
+    "rulesets": {
+      "http_status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+      "detail_verification": "UNVERIFIED"
+    },
+    "effective_rules": {
+      "http_status": 403,
+      "message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+      "detail_verification": "UNVERIFIED"
+    }
+  },
+  "pull_requests": {
+    "11": {
+      "url": "https://github.com/wz901943-cmyk/farm-story/pull/11",
+      "number": 11,
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "base": "main",
+      "base_sha": "4678a28d22d22c6517f8bbbced4f46c892203f93",
+      "head": "docs/gdd-color-01-v0-8",
+      "head_sha": "35b430da628eae953685702457b8a0de7efb1f8b",
+      "merge_commit_sha": null,
+      "updated_at": "2026-10-20T03:39:00Z",
+      "merged_at": null
+    },
+    "16": {
+      "url": "https://github.com/wz901943-cmyk/farm-story/pull/16",
+      "number": 16,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "base": "main",
+      "base_sha": "3e8636a47338fceed4665cc7eb2a61fe4ec1a84a",
+      "head": "docs/demo-color-01-plan",
+      "head_sha": "77122a6e41c28ca2abe809e196bf417bc94cee12",
+      "merge_commit_sha": "49b4814e7240c338dfd33e04f2b4e97951a6e55d",
+      "updated_at": "2026-10-22T08:49:13Z",
+      "merged_at": "2026-10-22T08:49:13Z"
+    },
+    "26": {
+      "url": "https://github.com/wz901943-cmyk/farm-story/pull/26",
+      "number": 26,
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "base": "main",
+      "base_sha": "945eb104d5376718d788fefa84baeb767f5d1dc8",
+      "head": "docs/demo-map-art-01-tiles",
+      "head_sha": "b07ed9456532d136738e2c138b8616462e99690c",
+      "merge_commit_sha": "115dcf75d1bf16b855145252b63e993cd2cb87bf",
+      "updated_at": "2026-10-24T05:05:20Z",
+      "merged_at": "2026-10-24T05:05:20Z"
+    }
+  }
+}

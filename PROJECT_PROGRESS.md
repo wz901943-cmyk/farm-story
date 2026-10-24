@@ -1,5 +1,41 @@
 # PROJECT_PROGRESS｜农场物语
 
+<a id="gov-current"></a>
+
+## 当前有效进度（GOV-01，2026-10-24）
+
+审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
+
+- 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
+- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`，本任务Draft PR待创建（提交后补入编号）；只做管理整改，人工验收=pending、合并授权=pending。
+- 开放 PR：[#11](https://github.com/wz901943-cmyk/farm-story/pull/11) open/unmerged（旧设计提案，不处理），以及本任务 PR（状态见上方链接）。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
+- 当前阻塞：GOV-01 待用户审阅，不阻塞本次文档交付；后续灰盒需先明确独立任务与实施授权。Actions 工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情 UNVERIFIED，不能称 CI 通过或已核全保护设置。
+- 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
+
+当前状态统一入口：[本页](PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次模板／规范改动仍待本PR审阅。
+
+### 设计与可玩版本分别判断
+
+| 层面 | 已有证据与边界 |
+|---|---|
+| 权威产品设计 | [Demo V0.1 GDD 索引](docs/gdd/README.md)，一图、四天主线＋一次补做日、四作物、六菜、六目标；批准只及各决定明确范围，不等于全部实现 |
+| 当前 main 功能 | 已有农事／局部添色、睡觉存读档、默认女主角和四方向工具；实际仍两春作、六槽、schema3、A/B档、Day3早晨回看终点。未将完整四日、料理／招待／交易／动物／夏作或全院绽放实现 |
+| 地图设计 | V4布局整体 approved_by_user；PR #25 merged。1920×1280、21个种植候选及参考坐标可在灰盒校准，不补签容量／碰撞／操作体验 |
+| 地图制作计划 | [v1.6九步计划](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)随PR #26 merged；连续地表＋局部瓦片＋独立物件，局部高低层次，线稿／色块与程序恢复遮罩；规格及性能仍待对应阶段验证 |
+| 人工认可 | 已有范围内的P0／两日闭环／院落／农事反馈／移动／锄地整体认可保留；不据此代签逐项、精确包／设备／时长，或新增工具／地图／料理的体验 |
+
+### 本机工作区与本次追踪
+
+活动工程 `D:/farm/farm-story` 保持 `feat/demo-garden-placement-01`、HEAD `aac37ca136ea4dd9b88e667e31fdad0239888149` 及原未提交试放；不是main，也不宣称干净。现有试放不等于新灰盒任务获批。本次在 `D:/farm/review/GOV-01-ISSUE-27-20261024-01` 隔离工作树操作，不切换或覆盖活动工程。
+
+[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27) → `docs/gov-01-issue-27` → 本任务Draft PR待创建（提交后补入编号） → [核验与逐项交付证据](docs/verification/GOV-01_CHECKS.md) → 人工验收 pending → 单独合并授权 pending。Issue保持open，PR保持Draft；不自行合并或关闭Issue。
+
+所有入口的旧正文保留在下方历史块。历史批准在原范围内继续有效；旧PR状态、旧“下一步”和被替代规则不用于推断当前授权。后续任务只维护此当前摘要及确有变化的登记，避免再向所有文档复制过程日志。
+
+<details>
+<summary>GOV-01 之前的完整历史快照（旧“当前／下一步”不作为执行入口）</summary>
+
+
 ## 当前：地图制作计划v1.6执行细节已补齐（2026-10-24）
 
 用户授权四项补充及旧状态整理。[制作计划](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)新增：第2步种植点／工具路径验证，第3步素材交付模板与六种季节／添色小样对照，第3／4步首批素材运行观察，第7步完整春夏对照。表格是待填写的工作模板，不代表运行、性能或人工验证已通过。
@@ -519,6 +555,8 @@ PR #15已按用户“可以，合并了吧下一步是什么”单独授权普�
 
 下文全部原文保留为历史快照，其中“PR #15未合并/待用户试玩”“竹床尚未修复”等不再代表当前状态。新方案不是完整院落添色交付，不宣称自然试玩达到淡彩/完整色彩。
 
+
+</details>
 
 </details>
 
