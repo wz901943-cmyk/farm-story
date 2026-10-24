@@ -1,5 +1,14 @@
 # 农场物语 · Farm Story
 
+## 当前地图计划：执行细节已补齐（2026-10-24）
+
+[制作计划v1.6](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)已整合局部瓦片、高低层次、分层添色流程，并增加种植点／工具衔接检查、素材交付模板、春夏×未恢复／部分恢复／全部恢复六种状态对照，以及首批素材运行记录。
+
+V4布局已获用户整体认可并由[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)合并；当前下一项是明确第2步灰盒任务。买卖统一通过货郎。计划文档更新在[Draft PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)，尚未合并或开始制作；具体尺寸和参数在灰盒／样板确定。以下旧正文按记录当时状态理解。
+
+<details>
+<summary>历史进度与制作过程（原文保留）</summary>
+
 ## 添色地图制作补充：先验证两层素材与恢复遮罩（2026-10-24）
 
 [制作计划](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)明确：第2步灰盒预留恢复范围；第3步按“整院风格草图→添色分区图→小场景线稿／色块→恢复遮罩小样→确认规范”推进，再于第4～6步逐批制作地表、设施和植物。
@@ -240,5 +249,7 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 
 PR #15已普通合并至main `90dc87d`，两日种植/收获/竹床睡觉存读档及边角修复已合入，原两日整体试玩认可有效。当前独立文档分支`docs/demo-color-01-plan`仅准备[菜地局部添色最小方案](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)和[文档核验](docs/verification/DEMO-COLOR-01_DOCUMENT_CHECKS.md)，待审建议尚未获编码或合并授权；不改游戏或已有存档。自然两日暂不触发需春日料理的淡彩阶段，完整四日Demo仍未交付。最新门禁见[项目进度](PROJECT_PROGRESS.md)；下方此前“待审/未合并/试玩pending”的工程状态为历史快照，不重复索取原认可或PR #15合并授权。
 
+
+</details>
 
 </details>
