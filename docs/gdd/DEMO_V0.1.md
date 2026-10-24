@@ -2,7 +2,7 @@
 
 ## 当前布局状态更正（2026-10-24）
 
-用户在 DEMO-MAP-REDESIGN-01 中明确撤回 V4 庭院布局认可；其建筑坐标、河道、道路、菜畦、21候选点和地图尺寸不再作为新方案默认约束。当前本次发布对象是[临河生活庭院综合修订 v2](../plans/maps/DEMO-MAP-REDESIGN-03/README.md)，追踪 [Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)。用户已确认“这一版更新到github”，仅发布设计与待审交付，不含PR合并、新图灰盒或正式美术。
+用户在 DEMO-MAP-REDESIGN-01 中明确撤回 V4 庭院布局认可；其建筑坐标、河道、道路、菜畦、21候选点和地图尺寸不再作为新方案默认约束。当前本次发布对象是[临河生活庭院综合修订 v2](../plans/maps/DEMO-MAP-REDESIGN-03/README.md)，追踪 [Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)。此前用户“这一版更新到github”授权设计发布；现用户“合并吧”另行授权技术复核无阻塞后仅普通合并[PR #34](https://github.com/wz901943-cmyk/farm-story/pull/34)并停止，不含新图灰盒或正式美术。
 
 下方带日期的V4认可、左右位置和V4点位引用保留为历史，不能继续约束新图。**本次只同步布局状态，产品功能正文、作物／食谱／六目标／输入与保存规则保持原文；精确空间、尺寸、容量和游戏实走未补签。**
 

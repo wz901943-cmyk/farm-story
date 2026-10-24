@@ -6,7 +6,7 @@
 
 - V4布局认可：已由本聊天用户明确撤回；原件、合并事实及历史保留，旧坐标／河道／道路／菜畦／点数／尺寸不再约束新图。
 - [DEMO-MAP-REDESIGN-03 v2](../plans/maps/DEMO-MAP-REDESIGN-03/README.md)：本次发布对象已由用户“好的，这一版更新到github上吧”确认；允许本版图纸、说明与必要索引的 GitHub 待审交付，追踪 [Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)。本次发布授权不再待问。
-- 精确尺寸／容量、最终空间细项、引擎实走与对应实现方案：pending，不由发布选择代签；PR合并与下一阶段实施未授权。
+- 精确尺寸／容量、最终空间细项、引擎实走与对应实现方案：pending，不由发布选择代签；用户本次“合并吧”单独授权技术复核无阻塞后普通合并[PR #34](https://github.com/wz901943-cmyk/farm-story/pull/34)；合并后停止，下一阶段实施未授权。
 - 已批准 Demo 功能、输入／存档、固定17色、线稿／色块与六目标添色规则保持；旧院落与工具的既有整体认可仅在原范围有效，不套用到新图。
 
 当前状态见[项目进度](../../PROJECT_PROGRESS.md#gov-current)，待决空间与参数见[未决登记](OPEN_QUESTIONS.md#gov-questions)。下方旧索引与批准原话保留；其中V4布局状态由本节覆盖，其余规则仍按各决定适用范围判断。

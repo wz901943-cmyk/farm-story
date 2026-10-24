@@ -2,7 +2,7 @@
 
 ## 当前执行起点：综合新布局 v2（2026-10-24）
 
-V4布局认可已撤回，旧图和记录保留，不再沿用其建筑坐标、河道、道路、菜畦、点数或地图尺寸。[综合修订 v2](maps/DEMO-MAP-REDESIGN-03/README.md)是本次用户明确选择的 GitHub 发布对象，追踪 [Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)。本轮只发布设计，不启动灰盒或素材。
+V4布局认可已撤回，旧图和记录保留，不再沿用其建筑坐标、河道、道路、菜畦、点数或地图尺寸。[综合修订 v2](maps/DEMO-MAP-REDESIGN-03/README.md)是本次用户明确选择的 GitHub 发布对象，追踪 [Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)。本版发布已完成；用户现“合并吧”单独授权复核无阻塞后普通合并[PR #34](https://github.com/wz901943-cmyk/farm-story/pull/34)并停止，不启动灰盒或素材。
 
 当前回到第1步新布局交付与审阅：五项空间修订已画入二维 SVG，待确认空间及灰盒前参数见[设计说明](maps/DEMO-MAP-REDESIGN-03/DESIGN_NOTES-v2.md)。第2步须另行确定候选尺度／通路／站位与授权，再用现有角色和工具实走；旧灰盒、旧平面预检不适用于新图。
 

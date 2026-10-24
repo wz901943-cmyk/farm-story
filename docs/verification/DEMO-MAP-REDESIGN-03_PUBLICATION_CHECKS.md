@@ -1,6 +1,6 @@
 # DEMO-MAP-REDESIGN-03｜设计发布核验
 
-2026-10-24；基线 main `a71b2dd236a95f35457250ebb31ab5891f89a76b`；[Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)，分支 `docs/demo-map-redesign-03-issue-33`。用户确认本版发布，不授权合并或新图实施。
+2026-10-24；基线 main `a71b2dd236a95f35457250ebb31ab5891f89a76b`；[Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33)，分支 `docs/demo-map-redesign-03-issue-33`。用户此前确认本版发布；现本聊天用户明确“合并吧”，单独授权最终复核无阻塞后仅普通合并PR #34并停止，不含新图实施。
 
 ## 核验口径
 
@@ -23,7 +23,7 @@
 | Godot／逻辑／Windows构建 | NOT_RUN：纯设计发布不适用，未启动游戏 |
 | CI | 候选树未配置Actions工作流，不称CI通过 |
 
-本轮详细本机收据位于 `D:/farm/artifacts/MAP-REDESIGN-03-PUBLISH-20261024-01`。远端文件与PR状态在发布后另行复核；不在本页预写发布成功。
+本轮详细本机收据位于 `D:/farm/artifacts/MAP-REDESIGN-03-PUBLISH-20261024-01`。此前发布已完成：PR #34为Draft/open，13项远端文件与1667471提交对应对象已匹配。本次同步新授权后，须按最终HEAD重新核远端，具体合并结果见PR，不预写成功。
 
 ## 保护与历史
 
@@ -31,4 +31,10 @@
 
 ## 仍未批准
 
-发布选择已确认；最终空间细项、精确尺度、容量、引擎碰撞与工具触达仍待对应阶段。提交Draft PR后停止，不自动合并、关闭Issue或开始灰盒。CI无通过声称。
+发布选择已确认；最终空间细项、精确尺度、容量、引擎碰撞与工具触达仍待对应阶段。此前Draft PR停止点已完成；本次只复核并按单独授权普通合并PR #34后停止，不关闭Issue或开始灰盒。CI无通过声称。
+
+## 本次合并复核口径
+
+本聊天用户2026-10-24明确“合并吧”。本轮只在原13项范围的9份既有Markdown中同步该独立授权与过期入口，SVG、PNG和原设计说明保持。只合并PR #34，不改其他PR或Issue状态，不开始下阶段。
+
+合并前读取：无远端reviews、review threads、comments、statuses、check-runs或workflow-runs；未配置Actions，不称CI通过。main接口protected=false；保护详情403，详情UNVERIFIED，不推断不可读规则。本轮重新检查范围／链接／历史／原件／保护文件及最终远端对象；游戏、逻辑、构建均NOT_RUN。合并以最终expected_head_sha锁定并采用普通Merge Commit，实际状态及最终受审提交以PR与本机合并收据为准。
