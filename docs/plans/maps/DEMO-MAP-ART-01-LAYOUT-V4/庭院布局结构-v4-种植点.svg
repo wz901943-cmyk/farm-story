@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2112" height="1660" viewBox="0 0 2112 1660">
+<rect width="100%" height="100%" fill="#FFF7E8"/>
+<text x="96" y="64" font-family="Microsoft YaHei,sans-serif" font-size="44" text-anchor="start" dominant-baseline="middle" fill="#5C4B40" font-weight="700">江南临河小院 · 布局结构草案</text>
+<text x="96" y="120" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">第1步 / 买卖统一通过货郎 / 灶台向北微调</text>
+<text x="96" y="154" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">浅色带表示通行预留范围，正式地面铺装后续设计。</text>
+<rect x="1690" y="42" width="326" height="52" rx="26" fill="#F0DFC1" stroke="none" stroke-width="2"/>
+<text x="1853" y="68" font-family="Microsoft YaHei,sans-serif" font-size="23" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">种植点参考版</text>
+<rect x="96" y="170" width="1920" height="1280" rx="14" fill="#FFF7E8" stroke="#F0DFC1" stroke-width="2"/>
+<polygon points="1916,170 2016,170 2016,1410 96,1410 96,1290 1916,1290" fill="#7D9AA5" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<rect x="96" y="1410" width="1920" height="40" rx="0" fill="#9AA77B" stroke="none" stroke-width="2"/>
+<polyline points="166,1320 331,1325" fill="none" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1276,1370 1426,1367" fill="none" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1546" y="1360" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#FFF7E8">院外河面</text>
+<text x="1964" y="675" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#FFF7E8">外河</text>
+<polyline points="96,1285 1911,1285 1911,170" fill="none" stroke="#81827A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1046,1170 1196,1070 1216,940 1226,745 1186,640 1021,610 1021,550" fill="none" stroke="#F0DFC1" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="706,960 736,1015 946,1020 1196,1070" fill="none" stroke="#F0DFC1" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="696,910 696,803 706,630 946,625" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1186,640 1361,572" fill="none" stroke="#F0DFC1" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="391,515 596,525 686,530 696,565 706,630" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1366,572 1466,635 1476,870 1636,900 1796,860 1856,860" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1196,1070 1326,1080 1376,1040" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1476,870 1546,905" fill="none" stroke="#F0DFC1" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1046,1170 1046,1260 1856,1260 1856,860" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1856,1205 1956,1205" fill="none" stroke="#F0DFC1" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1046,1260 946,1250 441,1250 441,1280" fill="none" stroke="#F0DFC1" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="236,290 1796,290 1796,304 236,304" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="236,290 250,290 250,1170 236,1170" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="236,1170 966,1170 966,1184 236,1184" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1126,1170 1796,1170 1796,1184 1126,1184" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1782,290 1796,290 1796,780 1782,780" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1782,900 1796,900 1796,1170 1782,1170" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<rect x="952" y="1154" width="16" height="48" rx="0" fill="#C94B3C" stroke="none" stroke-width="2"/>
+<rect x="1126" y="1154" width="16" height="48" rx="0" fill="#C94B3C" stroke="none" stroke-width="2"/>
+<text x="1046" y="1208" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">院门</text>
+<text x="1826" y="780" font-family="Microsoft YaHei,sans-serif" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">侧门</text>
+<rect x="716" y="320" width="440" height="205" rx="8" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polygon points="691,345 740,288 1134,288 1181,345" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<text x="936" y="415" font-family="Microsoft YaHei,sans-serif" font-size="34" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">主屋</text>
+<text x="936" y="459" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">建筑表现 · 无室内地图</text>
+<rect x="996" y="490" width="50" height="35" rx="0" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<rect x="746" y="540" width="160" height="48" rx="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<text x="826" y="564" font-family="Microsoft YaHei,sans-serif" font-size="21" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">檐下竹床</text>
+<rect x="1256" y="352" width="240" height="170" rx="10" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polygon points="1246,366 1272,334 1480,334 1506,366" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<text x="1376.0" y="437.0" font-family="Microsoft YaHei,sans-serif" font-size="27" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">开放灶台</text>
+<text x="1376.0" y="495" font-family="Microsoft YaHei,sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">面向院内操作</text>
+<rect x="316" y="335" width="150" height="135" rx="10" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polygon points="306,349 332,317 450,317 476,349" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<text x="391.0" y="402.5" font-family="Microsoft YaHei,sans-serif" font-size="27" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">鸡圈</text>
+<rect x="506" y="335" width="180" height="145" rx="10" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polygon points="496,349 522,317 670,317 696,349" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<text x="596.0" y="407.5" font-family="Microsoft YaHei,sans-serif" font-size="27" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">猪圈</text>
+<text x="486" y="270" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">养殖角落</text>
+<ellipse cx="836" cy="754" rx="112" ry="88" fill="#9AA77B" stroke="#6F855E" stroke-width="2"/>
+<ellipse cx="796" cy="735" rx="67" ry="61" fill="#9AA77B" stroke="none" stroke-width="2"/>
+<ellipse cx="882" cy="728" rx="60" ry="55" fill="#9AA77B" stroke="none" stroke-width="2"/>
+<rect x="823" y="780" width="26" height="60" rx="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<text x="836" y="726" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">大树</text>
+<ellipse cx="1006" cy="825" rx="75" ry="48" fill="#F0DFC1" stroke="#5C4B40" stroke-width="3"/>
+<rect x="886" y="810" width="30" height="30" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<rect x="1098" y="810" width="30" height="30" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<rect x="986" y="748" width="35" height="24" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<rect x="986" y="880" width="35" height="24" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<text x="1006" y="822" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">餐桌</text>
+<text x="976" y="935" font-family="Microsoft YaHei,sans-serif" font-size="28" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">树下待客区</text>
+<text x="976" y="971" font-family="Microsoft YaHei,sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">留出上菜、坐下与绕行的位置</text>
+<polyline points="771,945 764,929" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="771,945 779,925" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,955 789,939" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,955 804,935" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="821,940 814,924" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="821,940 829,920" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="794" y="1005" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">荠菜采集</text>
+<text x="486" y="557" font-family="Microsoft YaHei,sans-serif" font-size="29" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">A · 沿墙生活菜园</text>
+<text x="486" y="974" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">长短错落的窄畦 · 畦间留脚</text>
+<text x="1631" y="533" font-family="Microsoft YaHei,sans-serif" font-size="26" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">B · 灶旁小菜地</text>
+<polygon points="311,610 324,598 644,601 664,615 661,642 646,660 330,663 310,647" fill="#B88B61" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="341,640 334,620" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="341,640 347,617" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="341,640 342,613" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="397,637 390,617" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="397,637 403,614" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="397,637 398,610" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="453,642 446,622" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="453,642 459,619" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="453,642 454,615" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="509,638 502,618" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="509,638 515,615" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="509,638 510,611" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565,642 558,622" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565,642 571,619" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="565,642 566,615" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="621,639 614,619" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="621,639 627,616" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="621,639 622,612" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278" y="629.6666666666667" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">A1</text>
+<polygon points="356,723 370,718 640,723 659,735 656,766 640,783 371,788 356,773" fill="#B88B61" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="386" cy="758" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="386,752 377,739" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="386,752 396,740" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="442" cy="763" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="442,757 433,744" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="442,757 452,745" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="498" cy="761" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="498,755 489,742" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="498,755 508,743" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="554" cy="758" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="554,752 545,739" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="554,752 564,740" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="610" cy="764" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="610,758 601,745" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="610,758 620,746" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="324" y="754.8" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">A2</text>
+<polygon points="342,852 358,846 548,851 574,865 575,894 555,911 359,914 340,900" fill="#B88B61" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="371,891 364,871" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="371,891 377,868" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="371,891 372,864" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="427,888 420,868" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="427,888 433,865" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="427,888 428,861" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="483,893 476,873" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="483,893 489,870" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="483,893 484,866" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="539,890 532,870" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="539,890 545,867" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="539,890 540,863" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="308" y="880.5" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">A3</text>
+<polygon points="1587,615 1609,630 1617,690 1610,766 1598,787 1573,785 1559,762 1556,695 1560,641" fill="#B88B61" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1586,660 1579,640" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1586,660 1592,637" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1586,660 1587,633" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1588,715 1581,695" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1588,715 1594,692" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1588,715 1589,688" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1585,765 1578,745" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1585,765 1591,742" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1585,765 1586,738" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1586.3333333333333" y="810" font-family="Microsoft YaHei,sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">B1</text>
+<polygon points="1708,662 1730,676 1736,741 1729,811 1713,829 1685,820 1675,782 1677,713 1686,673" fill="#B88B61" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1706" cy="701" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="1706,695 1697,682" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1706,695 1716,683" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1709" cy="756" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="1709,750 1700,737" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1709,750 1719,738" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1704" cy="806" rx="4" ry="6" fill="#D99055" stroke="none" stroke-width="2"/>
+<polyline points="1704,800 1695,787" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1704,800 1714,788" fill="none" stroke="#6F855E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1706.3333333333333" y="852" font-family="Microsoft YaHei,sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">B2</text>
+<polyline points="1546,593 1756,593" fill="none" stroke="#B88B61" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1546,579 1546,609" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1606,579 1606,609" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1671,579 1671,609" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1746,579 1746,609" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1536" cy="570" rx="22" ry="22" fill="#7D9AA5" stroke="#5C4B40" stroke-width="2"/>
+<ellipse cx="1536" cy="564" rx="15" ry="6" fill="#FFF7E8" stroke="#5C4B40" stroke-width="2"/>
+<text x="1536" y="614" font-family="Microsoft YaHei,sans-serif" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">水缸</text>
+<ellipse cx="1546" cy="851" rx="21" ry="11" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<text x="1546" y="879" font-family="Microsoft YaHei,sans-serif" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">竹篮</text>
+<polygon points="1496,950 1606,960 1676,1030 1661,1130 1581,1155 1456,1135 1416,1070 1436,990" fill="#7D9AA5" stroke="#5C4B40" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="1506" cy="1005" rx="24" ry="14" fill="#6F855E" stroke="none" stroke-width="2"/>
+<ellipse cx="1518" cy="1000" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1596" cy="1035" rx="24" ry="14" fill="#6F855E" stroke="none" stroke-width="2"/>
+<ellipse cx="1608" cy="1030" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1536" cy="1106" rx="24" ry="14" fill="#6F855E" stroke="none" stroke-width="2"/>
+<ellipse cx="1548" cy="1101" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<text x="1546" y="1059" font-family="Microsoft YaHei,sans-serif" font-size="29" text-anchor="middle" dominant-baseline="middle" fill="#FFF7E8" font-weight="700">院内荷塘</text>
+<text x="1541" y="1121" font-family="Microsoft YaHei,sans-serif" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#FFF7E8">岸边留采集站位</text>
+<rect x="1206" y="1178" width="170" height="42" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<text x="1291" y="1199" font-family="Microsoft YaHei,sans-serif" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">货郎买卖</text>
+<text x="1556" y="1257" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">沿河石板路</text>
+<rect x="1826" y="1170" width="145" height="70" rx="0" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<polyline points="1841,1172 1841,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1863,1172 1863,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1885,1172 1885,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1907,1172 1907,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1929,1172 1929,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1951,1172 1951,1238" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1896" y="1148" font-family="Microsoft YaHei,sans-serif" font-size="23" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">小码头</text>
+<rect x="396" y="1270" width="90" height="165" rx="9" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polyline points="402,1276 402,1429" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="480,1276 480,1429" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="541" y="1350" font-family="Microsoft YaHei,sans-serif" font-size="23" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">景观小桥</text>
+<text x="541" y="1384" font-family="Microsoft YaHei,sans-serif" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">保留边缘水乡景色</text>
+<text x="1646" y="257" font-family="Microsoft YaHei,sans-serif" font-size="26" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">竹影柴火角</text>
+<polygon points="1643,445 1653,422 1735,422 1747,443 1725,457 1664,458" fill="#9AA77B" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1671,440 1666,331" fill="none" stroke="#6F855E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1665.6,409.48 1673.6,409.48" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1669.6,409.48 1645.6,394.48" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1648.6,397.48 1623.6,387.48 1637.6,403.48" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1669.6,409.48 1693.6,394.48" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1690.6,397.48 1715.6,387.48 1701.6,403.48" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1664.35,382.23 1672.35,382.23" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1668.35,382.23 1644.35,367.23" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1647.35,370.23 1622.35,360.23 1636.35,376.23" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1668.35,382.23 1692.35,367.23" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1689.35,370.23 1714.35,360.23 1700.35,376.23" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1663.1,354.98 1671.1,354.98" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1667.1,354.98 1643.1,339.98" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1646.1,342.98 1621.1,332.98 1635.1,348.98" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1667.1,354.98 1691.1,339.98" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1688.1,342.98 1713.1,332.98 1699.1,348.98" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1697,440 1701,313" fill="none" stroke="#6F855E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1694.12,404.44 1702.12,404.44" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1698.12,404.44 1674.12,389.44" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1677.12,392.44 1652.12,382.44 1666.12,398.44" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1698.12,404.44 1722.12,389.44" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1719.12,392.44 1744.12,382.44 1730.12,398.44" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1695.12,372.69 1703.12,372.69" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1699.12,372.69 1675.12,357.69" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1678.12,360.69 1653.12,350.69 1667.12,366.69" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1699.12,372.69 1723.12,357.69" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1720.12,360.69 1745.12,350.69 1731.12,366.69" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1696.12,340.94 1704.12,340.94" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1700.12,340.94 1676.12,325.94" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1679.12,328.94 1654.12,318.94 1668.12,334.94" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1700.12,340.94 1724.12,325.94" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1721.12,328.94 1746.12,318.94 1732.12,334.94" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1721,440 1726,344" fill="none" stroke="#6F855E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1718.4,413.12 1726.4,413.12" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1722.4,413.12 1698.4,398.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1701.4,401.12 1676.4,391.12 1690.4,407.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1722.4,413.12 1746.4,398.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1743.4,401.12 1768.4,391.12 1754.4,407.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1719.65,389.12 1727.65,389.12" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1723.65,389.12 1699.65,374.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1702.65,377.12 1677.65,367.12 1691.65,383.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1723.65,389.12 1747.65,374.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1744.65,377.12 1769.65,367.12 1755.65,383.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1720.9,365.12 1728.9,365.12" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1724.9,365.12 1700.9,350.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1703.9,353.12 1678.9,343.12 1692.9,359.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1724.9,365.12 1748.9,350.12" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1745.9,353.12 1770.9,343.12 1756.9,359.12" fill="#6F855E" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<rect x="1551" y="461" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1559" cy="469" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1571" y="461" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1579" cy="469" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1591" y="461" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1599" cy="469" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1611" y="461" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1619" cy="469" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1561" y="442" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1569" cy="450" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1581" y="442" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1589" cy="450" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1601" y="442" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1609" cy="450" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1572" y="423" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1580" cy="431" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<rect x="1592" y="423" width="27" height="16" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="1"/>
+<ellipse cx="1600" cy="431" rx="5" ry="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="1"/>
+<text x="1585" y="501" font-family="Microsoft YaHei,sans-serif" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">灶边备柴</text>
+<text x="478" y="1020" font-family="Microsoft YaHei,sans-serif" font-size="26" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">农具整理角</text>
+<polyline points="281,1003 281,1118" fill="none" stroke="#B88B61" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="346,1003 346,1118" fill="none" stroke="#B88B61" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="276,1021 351,1021" fill="none" stroke="#B88B61" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="279,1089 348,1089" fill="none" stroke="#B88B61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="293,1107 288,1034" fill="none" stroke="#B88B61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="280,1034 297,1034 299,1041 282,1043" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="317,1107 319,1034" fill="none" stroke="#B88B61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="311,1034 328,1034 330,1041 313,1043" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="338,1107 343,1034" fill="none" stroke="#B88B61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="335,1034 352,1034 354,1041 337,1043" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="406" cy="1080" rx="33" ry="18" fill="#B88B61" stroke="#5C4B40" stroke-width="2"/>
+<ellipse cx="406" cy="1074" rx="28" ry="10" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2"/>
+<polyline points="388,1080 391,1091" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="401,1080 404,1091" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="414,1080 417,1091" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="426,1080 429,1091" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="496" cy="1095" rx="40" ry="23" fill="#F0DFC1" stroke="#B88B61" stroke-width="3"/>
+<ellipse cx="496" cy="1095" rx="32" ry="16" fill="#F0DFC1" stroke="#B88B61" stroke-width="1"/>
+<polyline points="474,1089.0 516,1089.0" fill="none" stroke="#B88B61" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="474,1095.0 516,1095.0" fill="none" stroke="#B88B61" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="474,1101.0 516,1101.0" fill="none" stroke="#B88B61" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="550,1107 573,1105 575,1117 553,1119" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="559,1129 579,1130 576,1140 557,1138" fill="#81827A" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<text x="1346" y="712" font-family="Microsoft YaHei,sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">花草小景</text>
+<polygon points="1316,735 1366,740 1396,780 1400,830 1378,874 1331,877 1304,845 1300,785" fill="#9AA77B" stroke="none" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1324,792 1324,774" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1324,787 1315,780" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1317" cy="778" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1331" cy="778" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1324" cy="772" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1324" cy="784" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1324" cy="778" rx="4" ry="4" fill="#D4A260" stroke="none" stroke-width="2"/>
+<polyline points="1361,815 1361,797" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1361,810 1352,803" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1354" cy="801" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1368" cy="801" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1361" cy="795" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1361" cy="807" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1361" cy="801" rx="4" ry="4" fill="#D4A260" stroke="none" stroke-width="2"/>
+<polyline points="1337,858 1337,840" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1337,853 1328,846" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1330" cy="844" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1344" cy="844" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1337" cy="838" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1337" cy="850" rx="5" ry="5" fill="#D9A4AA" stroke="none" stroke-width="2"/>
+<ellipse cx="1337" cy="844" rx="4" ry="4" fill="#D4A260" stroke="none" stroke-width="2"/>
+<polyline points="1374,773 1369,761" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1374,773 1381,757" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1380,853 1375,841" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1380,853 1387,837" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1321,827 1316,815" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1321,827 1328,811" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1376,883 1393,880 1406,892 1396,901 1380,898" fill="#81827A" stroke="#5C4B40" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="1351,909 1370,905 1387,911 1381,921 1358,924" fill="#81827A" stroke="#5C4B40" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="596,1279 616,1276 629,1285 621,1292 601,1292" fill="#81827A" stroke="#5C4B40" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="828,1281 847,1278 862,1287 856,1295 834,1294" fill="#81827A" stroke="#5C4B40" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="331,1213 326,1203" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="331,1213 331,1197" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="331,1213 337,1201" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="596,1213 591,1203" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="596,1213 596,1197" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="596,1213 602,1201" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,1213 791,1203" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,1213 796,1197" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,1213 802,1201" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="326,1287 317,1260" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="317" cy="1258" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="326,1287 326,1250" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="326" cy="1248" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="326,1287 335,1256" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="335" cy="1254" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="696,1287 687,1260" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="687" cy="1258" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="696,1287 696,1250" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="696" cy="1248" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="696,1287 705,1256" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="705" cy="1254" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="906,1287 897,1260" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="897" cy="1258" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="906,1287 906,1250" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="906" cy="1248" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<polyline points="906,1287 915,1256" fill="none" stroke="#6F855E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="915" cy="1254" rx="2" ry="6" fill="#B88B61" stroke="none" stroke-width="2"/>
+<text x="701" y="1202" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">墙脚点草 · 岸边疏植</text>
+<image x="1113.376712328767" y="978.4931506849315" width="45" height="72" href="data:image/png;base64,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"/>
+<polyline points="1136,1055 1196,1055" fill="none" stroke="#5C4B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1204" y="1055" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">现有女主角 · 72高</text>
+<text x="1076" y="1100" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40" font-weight="700">入院留白</text>
+<polyline points="416,480 1696,480 1696,1200 416,1200 416,480" fill="none" stroke="#81827A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10"/>
+<text x="1126" y="195" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">虚线框仅比较1280×720取景范围，不代表镜头实施</text>
+<ellipse cx="341" cy="630" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="341,678 341,630" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="341" cy="678" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="397" cy="627" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="397,675 397,627" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="397" cy="675" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="453" cy="632" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="453,680 453,632" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="453" cy="680" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="509" cy="628" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="509,676 509,628" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="509" cy="676" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="565" cy="632" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="565,680 565,632" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="565" cy="680" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="621" cy="629" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="621,677 621,629" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="621" cy="677" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="386" cy="752" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="386,800 386,752" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="386" cy="800" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="442" cy="757" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="442,805 442,757" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="442" cy="805" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="498" cy="755" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="498,803 498,755" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="498" cy="803" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="554" cy="752" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="554,800 554,752" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="554" cy="800" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="610" cy="758" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="610,806 610,758" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="610" cy="806" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="371" cy="881" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="371,929 371,881" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="371" cy="929" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="427" cy="878" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="427,926 427,878" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="427" cy="926" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="483" cy="883" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="483,931 483,883" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="483" cy="931" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="539" cy="880" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="539,928 539,880" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="539" cy="928" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1586" cy="650" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1538,650 1586,650" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1538" cy="650" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1588" cy="705" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1540,705 1588,705" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1540" cy="705" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1585" cy="755" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1537,755 1585,755" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1537" cy="755" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1706" cy="695" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1754,695 1706,695" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1754" cy="695" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1709" cy="750" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1757,750 1709,750" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1757" cy="750" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<ellipse cx="1704" cy="800" rx="8" ry="8" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<polyline points="1752,800 1704,800" fill="none" stroke="#3F7D6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1752" cy="800" rx="10" ry="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2"/>
+<text x="1126" y="235" font-family="Microsoft YaHei,sans-serif" font-size="21" text-anchor="middle" dominant-baseline="middle" fill="#5C4B40">21个候选位置只用于排布检查，未确定最终容量</text>
+<polyline points="96,1480 2016,1480" fill="none" stroke="#F0DFC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="118" cy="1523" rx="20" ry="20" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="3"/>
+<text x="118" y="1523" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#3F7D6A" font-weight="700">A</text>
+<text x="154" y="1517" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="start" dominant-baseline="middle" fill="#5C4B40" font-weight="700">采菜 → 做饭 → 上桌</text>
+<text x="154" y="1555" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">沿墙菜园与灶旁菜地共用灶台</text>
+<ellipse cx="767" cy="1523" rx="20" ry="20" fill="#FFF7E8" stroke="#7D9AA5" stroke-width="3"/>
+<text x="767" y="1523" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#7D9AA5" font-weight="700">B</text>
+<text x="803" y="1517" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="start" dominant-baseline="middle" fill="#5C4B40" font-weight="700">入院 → 休息保存</text>
+<text x="803" y="1555" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">主路绕过桌椅，檐下留醒来位置</text>
+<ellipse cx="1416" cy="1523" rx="20" ry="20" fill="#FFF7E8" stroke="#D4A260" stroke-width="3"/>
+<text x="1416" y="1523" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#D4A260" font-weight="700">C</text>
+<text x="1452" y="1517" font-family="Microsoft YaHei,sans-serif" font-size="25" text-anchor="start" dominant-baseline="middle" fill="#5C4B40" font-weight="700">院内 → 门前买卖</text>
+<text x="1452" y="1555" font-family="Microsoft YaHei,sans-serif" font-size="19" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">货郎停在门外路边，统一买入与卖出</text>
+<text x="96" y="1612" font-family="Microsoft YaHei,sans-serif" font-size="22" text-anchor="start" dominant-baseline="middle" fill="#5C4B40">候选画布 1920×1280  ·  无6×6／36格约束  ·  几何预检不代替第2步灰盒实走  ·  非游戏截图</text>
+</svg>
