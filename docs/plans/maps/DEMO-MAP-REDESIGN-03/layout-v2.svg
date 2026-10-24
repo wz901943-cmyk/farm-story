@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+  <title id="title">DEMO-MAP-REDESIGN-03｜临河生活庭院二维平面布局修订 v2</title>
+  <desc id="desc">单一综合候选，正交顶视，无比例。自然河岸与相连荷塘浅湾、紧凑经营中心、独立休闲环线。SVG坐标仅为图面排版，不对应Godot地图、格子、种植点、碰撞或存档参数。V4不作设计依据。等待人工审阅。</desc>
+  <metadata>{"task": "DEMO-MAP-REDESIGN-03", "status": "proposed_pending_user_acceptance", "date": "2026-10-24", "projection": "orthographic_top_down", "units": "diagram_only", "game_map_size": null, "cell_size": null, "plant_count": null, "collision": "NOT_DESIGNED", "engine": "NOT_RUN", "v4_geometry_reused": false, "source": "DEMO-MAP-REDESIGN-02 composite v1", "revision": "v2"}</metadata>
+  <defs>
+    <marker id="arrowDaily" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#C94B3C" />
+    </marker>
+    <marker id="arrowLeisure" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#3F7D6A" />
+    </marker>
+    <marker id="arrowInk" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5C4B40" />
+    </marker>
+    <clipPath id="mapClip">
+      <rect x="45" y="190" width="1360" height="895" rx="18" />
+    </clipPath>
+  </defs>
+  <style>text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif} .road{fill:none;stroke:#F0DFC1;stroke-width:54;stroke-linecap:round;stroke-linejoin:round} .route{fill:none;stroke-linecap:round;stroke-linejoin:round} .daily{stroke:#C94B3C;stroke-width:5} .leisure{stroke:#3F7D6A;stroke-width:4;stroke-dasharray:10 9} .facility{stroke:#5C4B40;stroke-width:2} </style>
+  <g id="sheet" inkscape:groupmode="layer" inkscape:label="图纸与说明">
+    <rect x="0" y="0" width="1800" height="1260" rx="0" fill="#FFF7E8" stroke="none" stroke-width="2" />
+    <text id="label-3" x="58" y="49" font-size="18" font-weight="600" text-anchor="start" fill="#3F7D6A" data-label="true">农场物语  /  空间规划</text>
+    <text id="label-4" x="58" y="102" font-size="38" font-weight="750" text-anchor="start" fill="#5C4B40" data-label="true">临河生活庭院 · 二维平面布局</text>
+    <text id="label-5" x="58" y="141" font-size="19" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">DEMO-MAP-REDESIGN-03  ·  综合布局修订 v2  ·  2026-10-24</text>
+    <rect x="1290" y="56" width="450" height="64" rx="12" fill="#F0DFC1" stroke="none" stroke-width="2" />
+    <text id="label-7" x="1515" y="96" font-size="20" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">正交顶视  /  无比例  /  待人工审阅</text>
+    <path d="M58 164 H1742" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g clip-path="url(#mapClip)">
+    <g id="land" inkscape:groupmode="layer" inkscape:label="连续陆地与自然边界">
+      <path d="M170 277 C240 240 285 270 340 240 C410 211 460 237 510 221 C585 200 640 234 705 223 C785 205 850 227 910 245 C1020 247 1130 300 1200 385 L1290 610 L1360 870 Q1330 995 1220 1030 C1120 1070 1050 1020 970 1045 C900 1070 850 1030 785 1043 C700 1070 640 1012 565 1035 C495 1050 450 1017 385 1028 C325 1040 300 998 235 984 C170 966 190 899 147 865 C99 830 142 765 111 713 C78 658 112 604 101 550 C76 483 135 450 128 395 C121 340 149 322 170 277 Z" fill="#9AA77B" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0.25" id="site-land" />
+      <path d="M161 293 C127 340 147 397 120 455 M111 535 C98 590 123 622 111 674 M139 750 C117 804 150 834 173 860 M219 950 C272 965 296 1005 355 1005 M601 1036 C680 1018 720 1061 795 1043" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 10" />
+      <path d="M280 260 L349 245 L395 252 M458 238 L516 232" fill="none" stroke="#81827A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M259 993 L337 1017 L397 1018 M553 1020 L628 1029 L678 1020" fill="none" stroke="#81827A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="water" inkscape:groupmode="layer" inkscape:label="主河流、连通浅湾与小水渠">
+      <path d="M900 180 C970 270 1145 245 1190 315 C1250 380 1150 400 1150 485 C1150 525 1180 555 1190 590 L1105 590 C1090 560 1040 535 985 548 C925 552 895 590 895 635 C895 690 945 725 995 722 C1045 720 1090 680 1105 650 L1190 650 C1200 675 1185 685 1190 700 C1240 760 1160 805 1220 930 C1250 990 1280 1030 1310 1090 L1445 1090 C1410 1020 1370 960 1365 890 C1340 810 1400 750 1360 655 C1320 570 1260 535 1280 485 C1310 430 1400 380 1360 290 C1320 200 1170 190 1110 160 L900 160 Z" fill="#7D9AA5" stroke="#5C4B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="water-body" />
+      <path d="M945 709 Q936 737 952 750 L966 757" fill="none" stroke="#5C4B40" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M945 709 Q936 737 952 750 L966 757" fill="none" stroke="#7D9AA5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" id="water-channel" />
+      <path d="M1032 215 C1080 259 1198 251 1250 300" fill="none" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)" />
+      <path d="M1285 410 C1225 466 1237 492 1281 549" fill="none" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)" />
+      <path d="M1295 768 Q1250 833 1298 922" fill="none" stroke="#FFF7E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)" />
+      <path d="M963 659 q18 -12 36 0 M1007 690 q17 -11 34 0 M1024 585 q18 -12 36 0" fill="none" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="965" cy="608" r="14" fill="#6F855E" stroke="none" stroke-width="2" />
+      <circle cx="1024" cy="651" r="17" fill="#6F855E" stroke="none" stroke-width="2" />
+      <circle cx="1064" cy="605" r="11" fill="#6F855E" stroke="none" stroke-width="2" />
+      <path d="M1220 622 H1095" fill="none" stroke="#FFF7E8" stroke-width="2.5" marker-end="url(#arrowInk)" />
+    </g>
+    <g id="paths" inkscape:groupmode="layer" inkscape:label="连续道路、畦间通道与养殖直达支路">
+      <path d="M468 1090 L468 995 Q465 922 555 897 L687 852 Q736 824 741 753 L750 650 L750 610" fill="none" id="entry-lane" stroke="#F0DFC1" stroke-width="68" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M524 454 Q585 468 635 420 Q662 469 650 533 L640 590 L750 610 Q788 647 835 710" fill="none" id="daily-ground" stroke="#F0DFC1" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M290 508 Q281 571 285 620 L283 877 Q370 890 468 923" fill="none" id="sideyard-lane" stroke="#F0DFC1" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M750 650 H640 Q485 642 285 650" fill="none" id="sideyard-direct" stroke="#F0DFC1" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" data-route="access" />
+      <path d="M510 552 L510 622 Q510 640 487 650 Q465 672 465 714 L465 815" fill="none" id="garden-aisle" stroke="#F0DFC1" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" data-route="access" />
+      <path d="M790 885 Q932 907 1042 801 Q1095 758 1154 695 L1154 682 M1154 557 L1154 548 Q1154 520 1110 456 L1150 456" fill="none" id="leisure-out" stroke="#F0DFC1" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M1110 456 Q1008 499 934 505 Q855 511 850 580 L850 670 Q811 704 780 745 Q751 804 790 885" fill="none" id="leisure-return" stroke="#F0DFC1" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M835 710 Q870 754 892 803 L940 850" fill="none" id="hosting-approach" stroke="#F0DFC1" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M640 590 Q659 713 641 830 L687 852" fill="none" id="garden-east" stroke="#F0DFC1" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M468 941 H548 V976" fill="none" id="trade-spur" stroke="#F0DFC1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" data-route="access" />
+      <path d="M285 650 L285 588 L252 588" fill="none" stroke="#F0DFC1" stroke-width="30" stroke-linecap="round" data-route="access" />
+      <path d="M285 650 L283 755 L260 755" fill="none" stroke="#F0DFC1" stroke-width="30" stroke-linecap="round" data-route="access" />
+    <path id="shore-stand-spur" d="M1056 786 L1026 771" fill="none" stroke="#F0DFC1" stroke-width="32" stroke-linecap="round" data-route="access" /></g>
+    <g id="zones" inkscape:groupmode="layer" inkscape:label="功能区域：俯视轮廓">
+      <path d="M315 298 L565 298 L565 329 L609 329 L609 405 L546 405 L546 435 L315 435 Z" fill="#81827A" stroke="#5C4B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="house" data-obstacle="true" />
+      <path d="M329 312 H550 M329 421 H533" fill="none" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M504 435 H545" fill="none" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="588" y="349" width="100" height="50" rx="5" fill="#F0DFC1" stroke="#5C4B40" stroke-width="2" id="outdoor-rest" data-obstacle="true" />
+      <path d="M598 359 V389 M678 359 V389" fill="none" stroke="#B88B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="bed-nw" d="M338 552 C376 538 412 553 448 546 Q480 541 491 565 L491 601 Q470 620 430 614 C394 608 371 626 339 613 Q321 593 338 552 Z" fill="#B88B61" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round" data-obstacle="true" data-bed="true" />
+      <path id="bed-ne" d="M547 563 Q584 550 610 567 L614 600 Q590 621 542 612 Q526 596 534 576 Z" fill="#B88B61" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round" data-obstacle="true" data-bed="true" />
+      <path id="bed-sw" d="M341 705 Q382 685 422 700 Q445 714 441 752 L433 796 Q396 816 350 800 C329 783 325 736 341 705 Z" fill="#B88B61" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round" data-obstacle="true" data-bed="true" />
+      <path id="bed-se" d="M497 708 C533 690 557 708 587 697 Q616 699 614 728 L605 776 Q575 802 531 790 Q492 791 484 764 L486 728 Z" fill="#B88B61" stroke="#5C4B40" stroke-width="2" stroke-linejoin="round" data-obstacle="true" data-bed="true" />
+      <rect x="151" y="512" width="114" height="93" rx="12" fill="#C98265" stroke="#5C4B40" stroke-width="2" id="chicken-zone" />
+      <rect x="164" y="525" width="34" height="64" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M155 588 H168 M243 588 H260" fill="none" stroke="#FFF7E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M164 683 Q193 670 254 680 L263 798 Q218 830 159 807 Z" fill="#C98265" stroke="#5C4B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="pig-zone" />
+      <rect x="170" y="690" width="35" height="98" rx="4" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M248 755 L260 755" fill="none" stroke="#FFF7E8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="664" y="510" width="142" height="68" rx="8" fill="#C98265" stroke="#5C4B40" stroke-width="2" id="kitchen" data-obstacle="true" />
+      <rect x="676" y="520" width="45" height="43" rx="4" fill="#81827A" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="698" cy="541" r="11" fill="#FFF7E8" stroke="#5C4B40" stroke-width="2" />
+      <path d="M732 529 H791 M732 546 H791" fill="none" stroke="#F0DFC1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M740 716 C797 685 884 711 919 760 Q956 814 919 870 C874 920 786 912 756 870 Q719 815 740 716 Z" fill="#F0DFC1" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="hosting-space" />
+      <circle cx="850" cy="804" r="83" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="808.5" cy="816.45" r="48.13999999999999" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="889.84" cy="818.94" r="49.8" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="850" cy="804" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <rect x="815" y="771" width="92" height="48" rx="5" fill="#B88B61" stroke="#5C4B40" stroke-width="2" id="dining-table" data-obstacle="true" />
+      <rect x="827" y="755" width="26" height="10" rx="2" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <rect x="827" y="825" width="26" height="10" rx="2" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M753 858 Q777 840 817 851 L826 880 Q794 905 761 891 Z" fill="#6F855E" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="herb-patch" />
+      <rect id="trade-stopping-space" x="526" y="924" width="184" height="100" rx="18" fill="#F0DFC1" />
+      <rect x="576" y="950" width="116" height="60" rx="9" fill="#D4A260" stroke="#5C4B40" stroke-width="2" id="peddler" data-obstacle="true" />
+      <circle cx="594" cy="1007" r="6" fill="#5C4B40" stroke="none" stroke-width="2" />
+      <circle cx="672" cy="1007" r="6" fill="#5C4B40" stroke="none" stroke-width="2" />
+      <rect x="407" y="1010" width="16" height="44" rx="0" fill="#81827A" stroke="#5C4B40" stroke-width="2" />
+      <rect x="513" y="1010" width="16" height="44" rx="0" fill="#81827A" stroke="#5C4B40" stroke-width="2" />
+    </g>
+    <g id="bridge-dock" inkscape:groupmode="layer" inkscape:label="湾口桥面、两端陆地桥头与码头">
+      <rect x="1126" y="535" width="56" height="36" rx="6" fill="#F0DFC1" stroke="#6F855E" stroke-width="1.5" id="bridge-north-land" />
+      <rect x="1126" y="669" width="56" height="36" rx="6" fill="#F0DFC1" stroke="#6F855E" stroke-width="1.5" id="bridge-south-land" />
+      <rect x="1132" y="557" width="44" height="125" rx="0" fill="#B88B61" stroke="#5C4B40" stroke-width="2" id="bridge-deck" />
+      <path d="M1138 566 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 582 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 598 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 614 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 630 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 646 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 662 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1138 678 H1170" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1135 562 V677 M1173 562 V677" fill="none" stroke="#5C4B40" stroke-width="2" />
+      <rect x="1110" y="430" width="125" height="52" rx="0" fill="#B88B61" stroke="#5C4B40" stroke-width="2" id="dock-deck" />
+      <path d="M1122 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1140 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1158 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1176 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1194 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1212 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+      <path d="M1230 438 V474" fill="none" stroke="#F0DFC1" stroke-width="2" />
+    </g>
+    <g id="landscape" inkscape:groupmode="layer" inkscape:label="树竹与生活杂物预留">
+      <circle cx="217" cy="295" r="34" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="200.0" cy="300.1" r="19.72" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="233.32" cy="301.12" r="20.4" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="217" cy="295" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="252" cy="316" r="27" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="238.5" cy="320.05" r="15.659999999999998" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="264.96" cy="320.86" r="16.2" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="252" cy="316" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="159" cy="383" r="32" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="143.0" cy="387.8" r="18.56" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="174.36" cy="388.76" r="19.2" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="159" cy="383" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="175" cy="440" r="23" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="163.5" cy="443.45" r="13.34" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="186.04" cy="444.14" r="13.799999999999999" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="175" cy="440" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="119" cy="603" r="24" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="107.0" cy="606.6" r="13.919999999999998" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="130.52" cy="607.32" r="14.399999999999999" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="119" cy="603" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="139" cy="898" r="30" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="124.0" cy="902.5" r="17.4" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="153.4" cy="903.4" r="18.0" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="139" cy="898" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="210" cy="949" r="27" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="196.5" cy="953.05" r="15.659999999999998" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="222.96" cy="953.86" r="16.2" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="210" cy="949" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="718" cy="275" r="29" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="703.5" cy="279.35" r="16.82" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="731.92" cy="280.22" r="17.4" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="718" cy="275" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="763" cy="281" r="24" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="751.0" cy="284.6" r="13.919999999999998" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="774.52" cy="285.32" r="14.399999999999999" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="763" cy="281" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="810" cy="285" r="28" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="796.0" cy="289.2" r="16.24" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="823.44" cy="290.04" r="16.8" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="810" cy="285" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="743.0" cy="968.0" r="22" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="732.0" cy="971.3" r="12.76" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="753.56" cy="971.96" r="13.2" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="743.0" cy="968.0" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="789.0" cy="1000.0" r="26" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="776.0" cy="1003.9" r="15.079999999999998" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="801.48" cy="1004.68" r="15.6" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="789.0" cy="1000.0" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="1010" cy="976" r="29" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="995.5" cy="980.35" r="16.82" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="1023.92" cy="981.22" r="17.4" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="1010" cy="976" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <circle cx="1137" cy="901" r="32" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="1121.0" cy="905.8" r="18.56" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="1152.36" cy="906.76" r="19.2" fill="#9AA77B" stroke="none" stroke-width="2" />
+      <circle cx="1137" cy="901" r="6" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M245 285 V246 M245 263 l-13 -11 M245 271 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M268 267 V228 M268 245 l-13 -11 M268 253 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M286 292 V253 M286 270 l-13 -11 M286 278 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M722 263 V224 M722 241 l-13 -11 M722 249 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M751 253 V214 M751 231 l-13 -11 M751 239 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M786 263 V224 M786 241 l-13 -11 M786 249 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M194 885 V846 M194 863 l-13 -11 M194 871 l13 -12" fill="none" stroke="#6F855E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="620" y="525" width="28" height="45" rx="3" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M625 532 L643 541 M625 545 L643 554" fill="none" stroke="#F0DFC1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="335" y="844" width="95" height="22" rx="3" fill="#B88B61" stroke="#5C4B40" stroke-width="2" />
+      <path d="M350 849 V861 M371 849 V861 M392 849 V861 M413 849 V861" fill="none" stroke="#FFF7E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="routes" inkscape:groupmode="layer" inkscape:label="两条主要路线：可独立隐藏编辑">
+      <path id="daily-0" d="M635 420 Q662 469 650 533 L640 590" class="route daily" marker-end="url(#arrowDaily)" data-route="daily" />
+      <path id="daily-1" d="M640 590 L750 610" class="route daily" marker-end="url(#arrowDaily)" data-route="daily" />
+      <path id="daily-2" d="M750 610 Q788 647 835 710" class="route daily" marker-end="url(#arrowDaily)" data-route="daily" />
+      <path id="leisure-0" d="M790 885 Q932 907 1042 801" class="route leisure" marker-end="url(#arrowLeisure)" data-route="leisure" />
+      <path id="leisure-1" d="M1042 801 Q1095 758 1154 695 L1154 548" class="route leisure" marker-end="url(#arrowLeisure)" data-route="leisure" />
+      <path id="leisure-2" d="M1154 548 Q1154 520 1110 456" class="route leisure" marker-end="url(#arrowLeisure)" data-route="leisure" />
+      <path id="leisure-3" d="M1110 456 Q1008 499 934 505 Q855 511 850 580" class="route leisure" marker-end="url(#arrowLeisure)" data-route="leisure" />
+      <path id="leisure-4" d="M850 580 L850 670 Q811 704 780 745 Q751 804 790 885" class="route leisure" marker-end="url(#arrowLeisure)" data-route="leisure" />
+      <path d="M750 650 H565" fill="none" stroke="#D4A260" stroke-width="3" stroke-dasharray="5 7" marker-end="url(#arrowInk)" />
+      <path d="M375 650 H285" fill="none" stroke="#D4A260" stroke-width="3" stroke-dasharray="5 7" marker-end="url(#arrowInk)" />
+    </g>
+    <g id="stands" inkscape:groupmode="layer" inkscape:label="互动站位示意：非碰撞参数">
+      <circle cx="524" cy="454" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="524" cy="454" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="635" cy="420" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="635" cy="420" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="640" cy="590" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="640" cy="590" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="750" cy="610" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="750" cy="610" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="835" cy="710" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="835" cy="710" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="790" cy="885" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="790" cy="885" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="1026" cy="771" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="1026" cy="771" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="283" cy="755" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="283" cy="755" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="285" cy="588" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="285" cy="588" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="548" cy="976" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="548" cy="976" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="1110" cy="456" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+      <circle cx="1110" cy="456" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+      <circle cx="1154" cy="548" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" id="north-bridge-stand" />
+      <circle cx="1154" cy="548" r="3" fill="#3F7D6A" />
+      <circle cx="1154" cy="695" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" id="south-bridge-stand" />
+      <circle cx="1154" cy="695" r="3" fill="#3F7D6A" />
+      <circle cx="511" cy="620" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" id="garden-north-aisle-stand" />
+      <circle cx="511" cy="620" r="3" fill="#3F7D6A" />
+      <circle cx="465" cy="790" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" id="garden-south-aisle-stand" />
+      <circle cx="465" cy="790" r="3" fill="#3F7D6A" />
+    </g>
+    <g id="labels" inkscape:groupmode="layer" inkscape:label="功能标注与引线">
+      <text id="label-199" x="435" y="358" font-size="22" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">主屋</text>
+      <text id="label-200" x="435" y="383" font-size="16" font-weight="450" text-anchor="middle" fill="#5C4B40" data-label="true">建筑占位 · 无室内地图</text>
+      <text id="label-201" x="640" y="327" font-size="20" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">屋外休息点</text>
+      <text id="label-202" x="468" y="530" font-size="21" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">生活菜园 · 错落菜畦</text>
+      <text id="label-203" x="470" y="838" font-size="16" font-weight="450" text-anchor="middle" fill="#5C4B40" data-label="true">畦间留通道 · 种植点与格子待定</text>
+      <text id="label-204" x="207" y="550" font-size="20" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">鸡舍</text>
+      <text id="label-205" x="210" y="729" font-size="20" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">猪圈</text>
+      <text id="label-206" x="217" y="640" font-size="18" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">养殖侧院</text>
+      <text id="label-207" x="730" y="556" font-size="21" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">灶台</text>
+      <text id="label-208" x="704" y="650" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">料理操作留白</text>
+      <text id="label-209" x="883" y="922" font-size="21" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">树下餐桌 · 待客区</text>
+      <text id="label-210" x="679" y="900" font-size="20" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">荠菜采集</text>
+      <path d="M724 894 L774 880" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-212" x="1000" y="624" font-size="24" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">荷塘浅湾</text>
+      <text id="label-213" x="1000" y="649" font-size="16" font-weight="450" text-anchor="middle" fill="#5C4B40" data-label="true">莲藕／莲子 · 与主河相连</text>
+      <text id="label-214" x="1032" y="812" font-size="18" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">岸上采集站位</text>
+      <path d="M1035 789 L1026 781" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-216" x="1210" y="593" font-size="20" font-weight="700" text-anchor="start" fill="#5C4B40" data-label="true">小桥 · 跨湾口</text>
+      <text id="label-217" x="1210" y="620" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">水道在桥下连续相通</text>
+      <path d="M1200 596 L1176 610" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-219" x="1123" y="400" font-size="21" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">码头</text>
+      <path d="M1138 407 L1163 430" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-221" x="1242" y="364" font-size="26" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true" transform="rotate(18 1242 364)">主河流</text>
+      <text id="label-222" x="974" y="211" font-size="18" font-weight="600" text-anchor="start" fill="#5C4B40" data-label="true">上游 · 向画外延伸</text>
+      <text id="label-223" x="982" y="750" font-size="17" font-weight="600" text-anchor="start" fill="#5C4B40" data-label="true">小水渠预留</text>
+      <path d="M977 752 L968 756" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-225" x="634" y="987" font-size="19" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">货郎</text>
+      <text id="label-226" x="473" y="1001" font-size="19" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">院门</text>
+      <text id="label-227" x="378" y="893" font-size="18" font-weight="650" text-anchor="middle" fill="#5C4B40" data-label="true">农具预留</text>
+      <text id="label-228" x="589" y="503" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">柴堆</text>
+      <path d="M619 507 L632 525" fill="none" stroke="#5C4B40" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <text id="label-230" x="232" y="221" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">竹林／短墙边界</text>
+      <path d="M430 1065 Q337 1090 195 1060" fill="none" stroke="#5C4B40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)" />
+      <text id="label-232" x="190" y="1033" font-size="19" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">通往村镇方向</text>
+      <path d="M1310 1017 L1345 1074" fill="none" stroke="#5C4B40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)" />
+      <text id="label-234" x="1120" y="1052" font-size="18" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">下游／未来世界方向</text>
+      <text x="470" y="661" font-size="17" font-weight="650" text-anchor="middle" fill="#5C4B40" id="r3-label-299" data-label="true">养殖直达支路</text>
+      <text x="1040" y="530" font-size="18" font-weight="650" text-anchor="middle" fill="#5C4B40" id="r3-label-300" data-label="true">连通水道</text>
+      <path d="M1088 534 L1115 605" fill="none" stroke="#5C4B40" stroke-width="1.3" />
+      <text x="1210" y="519" font-size="16" font-weight="600" text-anchor="start" fill="#5C4B40" id="r3-label-302" data-label="true">北桥头 · 陆地</text>
+      <path d="M1200 522 L1178 548" fill="none" stroke="#5C4B40" stroke-width="1.3" />
+      <text x="1210" y="714" font-size="16" font-weight="600" text-anchor="start" fill="#5C4B40" id="r3-label-304" data-label="true">南桥头 · 陆地</text>
+      <path d="M1200 709 L1178 694" fill="none" stroke="#5C4B40" stroke-width="1.3" />
+      <text x="620" y="940" font-size="17" font-weight="600" text-anchor="middle" fill="#5C4B40" id="r3-label-306" data-label="true">交易停留区</text>
+      <text x="602" y="1054" font-size="16" font-weight="600" text-anchor="middle" fill="#5C4B40" id="r3-label-307" data-label="true">交互站位</text>
+      <path d="M573 1037 L551 987" fill="none" stroke="#5C4B40" stroke-width="1.3" />
+      <text x="468" y="1074" font-size="17" font-weight="600" text-anchor="middle" fill="#5C4B40" id="r3-label-309" data-label="true">进出通道</text>
+    </g>
+  </g>
+  <g id="legend" inkscape:groupmode="layer" inkscape:label="图例、路线与添色空间说明">
+    <rect x="1433" y="194" width="309" height="891" rx="16" fill="#F0DFC1" stroke="none" stroke-width="2" fill-opacity="0.48" />
+    <text id="label-239" x="1457" y="233" font-size="23" font-weight="700" text-anchor="start" fill="#5C4B40" data-label="true">读图图例</text>
+    <rect x="1458" y="249" width="23" height="20" rx="4" fill="#9AA77B" stroke="none" stroke-width="2" />
+    <text id="label-241" x="1494" y="265" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">草地／自然边界</text>
+    <rect x="1458" y="285" width="23" height="20" rx="4" fill="#7D9AA5" stroke="none" stroke-width="2" />
+    <text id="label-243" x="1494" y="301" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">主河／荷塘浅湾</text>
+    <rect x="1458" y="321" width="23" height="20" rx="4" fill="#81827A" stroke="none" stroke-width="2" />
+    <text id="label-245" x="1494" y="337" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">主屋／短段围墙</text>
+    <rect x="1458" y="357" width="23" height="20" rx="4" fill="#B88B61" stroke="none" stroke-width="2" />
+    <text id="label-247" x="1494" y="373" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">菜园／木构平台</text>
+    <rect x="1458" y="393" width="23" height="20" rx="4" fill="#C98265" stroke="none" stroke-width="2" />
+    <text id="label-249" x="1494" y="409" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">养殖／料理设施</text>
+    <rect x="1458" y="429" width="23" height="20" rx="4" fill="#F0DFC1" stroke="none" stroke-width="2" />
+    <text id="label-251" x="1494" y="445" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">道路／开放操作区</text>
+    <circle cx="1470" cy="477" r="10" fill="#FFF7E8" stroke="#3F7D6A" stroke-width="2" class="stand" />
+    <circle cx="1470" cy="477" r="3" fill="#3F7D6A" stroke="none" stroke-width="2" />
+    <text id="label-254" x="1494" y="483" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">可站立互动位置示意</text>
+    <path d="M1458 514 H1718" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.25" />
+    <path d="M1459 545 H1508" fill="none" stroke="#C94B3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDaily)" />
+    <text id="label-257" x="1521" y="551" font-size="17" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">日常经营 · 短路线</text>
+    <text id="label-258" x="1459" y="583" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">主屋／休息 → 菜园</text>
+    <text id="label-259" x="1459" y="610" font-size="17" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">→ 灶台 → 树下餐桌</text>
+    <path d="M1459 646 H1508" fill="none" stroke="#3F7D6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrowLeisure)" />
+    <text id="label-261" x="1521" y="652" font-size="17" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">水岸休闲 · 环路线</text>
+    <text id="label-262" x="1459" y="684" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">荠菜 → 荷塘岸边 → 小桥</text>
+    <text id="label-263" x="1459" y="711" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">→ 码头 → 回到生活区</text>
+    <text id="label-264" x="1459" y="748" font-size="16" font-weight="600" text-anchor="start" fill="#5C4B40" data-label="true">侧院支路直达，不穿菜畦。</text>
+    <path d="M1458 773 H1718" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.25" />
+    <text id="label-266" x="1459" y="808" font-size="21" font-weight="700" text-anchor="start" fill="#5C4B40" data-label="true">添色空间预留</text>
+    <text id="label-267" x="1459" y="844" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">菜园、灶台、待客区、荷湾</text>
+    <text id="label-268" x="1459" y="871" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">保留各自恢复范围的空间。</text>
+    <text id="label-269" x="1459" y="898" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">道路、岸路及可见河面</text>
+    <text id="label-270" x="1459" y="925" font-size="16" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">纳入六目标后的全图恢复。</text>
+    <text id="label-271" x="1459" y="986" font-size="16" font-weight="600" text-anchor="start" fill="#5C4B40" data-label="true">色块仅表示功能分区，</text>
+    <text id="label-272" x="1459" y="1012" font-size="16" font-weight="600" text-anchor="start" fill="#5C4B40" data-label="true">不代表已解锁或已实现。</text>
+    <text id="label-273" x="1459" y="1052" font-size="17" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">北 ↑  ·  非比例规划示意</text>
+  </g>
+  <g id="footer" inkscape:groupmode="layer" inkscape:label="设计意图与边界">
+    <path d="M58 1110 H1742" fill="none" stroke="#5C4B40" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <text id="label-277" x="58" y="1151" font-size="23" font-weight="650" text-anchor="start" fill="#5C4B40" data-label="true">C 的自然边界  +  B 的紧凑经营  +  A 的开阔河岸</text>
+    <text id="label-278" x="58" y="1185" font-size="19" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">湾口水道清楚、侧院支路直达、菜畦通道连通、交易避开门洞；经营路线不依赖桥。</text>
+    <text id="label-279" x="58" y="1221" font-size="18" font-weight="500" text-anchor="start" fill="#5C4B40" data-label="true">图纸坐标仅供排版；尺寸、通行参数与种植点均待审。未创建场景、碰撞箱或玩法代码。</text>
+    <text id="label-280" x="1742" y="1221" font-size="18" font-weight="650" text-anchor="end" fill="#3F7D6A" data-label="true">待人工审阅</text>
+  </g>
+</svg>

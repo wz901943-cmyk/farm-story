@@ -1,5 +1,16 @@
 # 农场物语 · Farm Story
 
+## 当前入口（2026-10-24）
+
+[查看新庭院二维布局 v2](docs/plans/maps/DEMO-MAP-REDESIGN-03/README.md) · [项目当前进度](PROJECT_PROGRESS.md#gov-current) · [GDD](docs/gdd/README.md) · [路线](docs/plans/DEMO_V0.1_ROADMAP.md#gov-roadmap)
+
+当前是 [DEMO-MAP-REDESIGN-03 / Issue #33](https://github.com/wz901943-cmyk/farm-story/issues/33) 的设计发布。用户已撤回 V4 布局认可，并确认本版用于 GitHub 待审交付；V4 原件与历史保留，不继续作为坐标、河道、道路、菜畦、点数或尺寸约束。
+
+本版仅图纸与文档；精确空间参数和新图灰盒仍未定，用户本次“合并吧”已单独授权技术复核无阻塞后普通合并[PR #34](https://github.com/wz901943-cmyk/farm-story/pull/34)，实际结果见PR；合并后停止。当前可玩功能仍是两春作农事、田地添色、角色／工具与睡觉存读档，Day3仅回看。详细状态与停止点统一见进度页；旧入口完整保留如下。
+
+<details>
+<summary>此前入口与完整历史（V4认可已被撤回，旧“当前／下一步”不作为本轮依据）</summary>
+
 ## 当前入口
 
 先看[项目当前进度](PROJECT_PROGRESS.md#gov-current)、[GDD索引](docs/gdd/README.md)和[制作路线](docs/plans/DEMO_V0.1_ROADMAP.md#gov-roadmap)。执行任务前读[AGENTS](AGENTS.md)，设计状态查[决策登记](docs/registers/DECISION_REGISTER.md#gov-decisions)，待决项查[未决登记](docs/registers/OPEN_QUESTIONS.md#gov-questions)。
@@ -269,6 +280,8 @@ Godot 导入后运行 farming.tscn 主入口，或解压本次 Windows 包并保
 
 PR #15已普通合并至main `90dc87d`，两日种植/收获/竹床睡觉存读档及边角修复已合入，原两日整体试玩认可有效。当前独立文档分支`docs/demo-color-01-plan`仅准备[菜地局部添色最小方案](docs/plans/DEMO-COLOR-01_IMPLEMENTATION_PLAN.md)和[文档核验](docs/verification/DEMO-COLOR-01_DOCUMENT_CHECKS.md)，待审建议尚未获编码或合并授权；不改游戏或已有存档。自然两日暂不触发需春日料理的淡彩阶段，完整四日Demo仍未交付。最新门禁见[项目进度](PROJECT_PROGRESS.md)；下方此前“待审/未合并/试玩pending”的工程状态为历史快照，不重复索取原认可或PR #15合并授权。
 
+
+</details>
 
 </details>
 
