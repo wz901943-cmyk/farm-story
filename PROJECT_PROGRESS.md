@@ -4,7 +4,7 @@
 
 用户授权四项补充及旧状态整理。[制作计划](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)新增：第2步种植点／工具路径验证，第3步素材交付模板与六种季节／添色小样对照，第3／4步首批素材运行观察，第7步完整春夏对照。表格是待填写的工作模板，不代表运行、性能或人工验证已通过。
 
-[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)已closed/merged，V4布局整体认可有效，main仍945eb104d5376718d788fefa84baeb767f5d1dc8。下一项为明确第2步独立灰盒任务，当前未开始。现有[PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)仍Draft/open/unmerged，包含原四份Markdown；运行代码、资源、V4图像／坐标、活动工程未提交内容及旧档保持，发布后停止。以下旧进度原文保留为历史。
+[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)已closed/merged，V4布局整体认可有效，该次合并基线为945eb104d5376718d788fefa84baeb767f5d1dc8。下一项为明确第2步独立灰盒任务，当前未开始。用户已明确“好，合并吧”，单独授权审核无阻塞后普通合并[PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)，实际状态以PR为准。范围仍为原四份Markdown；合并后停止，运行代码、资源、V4图像／坐标、活动工程未提交内容及旧档保持，不开始灰盒或素材。以下旧进度原文保留为历史。
 
 <details>
 <summary>历史进度与制作过程（原文保留）</summary>

@@ -4,7 +4,7 @@
 
 [制作计划v1.6](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)已整合局部瓦片、高低层次、分层添色流程，并增加种植点／工具衔接检查、素材交付模板、春夏×未恢复／部分恢复／全部恢复六种状态对照，以及首批素材运行记录。
 
-V4布局已获用户整体认可并由[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)合并；当前下一项是明确第2步灰盒任务。买卖统一通过货郎。计划文档更新在[Draft PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)，尚未合并或开始制作；具体尺寸和参数在灰盒／样板确定。以下旧正文按记录当时状态理解。
+V4布局已获用户整体认可并由[PR #25](https://github.com/wz901943-cmyk/farm-story/pull/25)合并；当前下一项是明确第2步灰盒任务。买卖统一通过货郎。制作计划见[PR #26](https://github.com/wz901943-cmyk/farm-story/pull/26)。用户已单独授权审核后普通合并本PR，实际状态以PR为准，合并后停止；灰盒与素材尚未开始，具体尺寸和参数在对应阶段确定。以下旧正文按记录当时状态理解。
 
 <details>
 <summary>历史进度与制作过程（原文保留）</summary>
