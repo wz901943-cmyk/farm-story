@@ -7,4 +7,4 @@
 - 地图制作：已合并的[制作计划v1.6](../plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md)及[V4布局](../plans/maps/DEMO-MAP-ART-01-LAYOUT-V4/README.md)。它们不等于灰盒／正式素材已完成。
 - 历史参考：[旧GDD V0.7.1](GDD_V0.7.1.md)已被Demo方向替代；[PR #11](https://github.com/wz901943-cmyk/farm-story/pull/11)中的V0.8八域提案仍开放、未合并，不作为当前开发依据，本次不处理它。
 
-本页只做导航，不改GDD中的已批准设计，也不将设计目标标成实现或人工验收。GOV-01追踪见[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)、[Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)及[核验](../verification/GOV-01_CHECKS.md)。
+本页只做导航，不改GDD中的已批准设计，也不将设计目标标成实现或人工验收。GOV-01追踪见[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)、[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)及[核验](../verification/GOV-01_CHECKS.md)。

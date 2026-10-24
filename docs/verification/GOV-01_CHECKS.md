@@ -1,5 +1,14 @@
 # GOV-01｜审计与验证记录
 
+## 2026-10-24本次审阅认可与独立合并授权
+
+用户本聊天明确：“我审阅过了，可以合并”。据此记录GOV-01管理文档整体审阅approved_by_user，reviewer=本聊天用户、reviewed_at=2026-10-24（仅日期精度）、approval_evidence=该原话及所指PR #28。另授权技术复核无阻塞后仅以普通Merge Commit合并PR #28，合并后停止。实际状态见[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，不预写成功。
+
+本轮仅在原13项管理文件范围内同步上述真实授权及会过期的入口文案；13项之外345项基线Git对象、两份GDD正文、全部游戏代码／资源／玩家档和原活动工作树保持。Markdown、相对链接／锚点、状态一致性、历史与范围检查按本次最终HEAD复核，结果及合并前后SHA／父提交／树绑定见本机 `D:/farm/artifacts/PR28-review-merge-20261024-01/merge_receipt.json`；引擎／游戏／逻辑／构建均NOT_RUN，未配置CI不称CI通过。
+
+下文是GOV-01初次Draft交付时的完整核验快照，原pending／Draft／未授权合并只表示当时状态，由本次明确反馈覆盖；旧收据不改写。该认可仅针对管理文档整体，不补签游戏体验／逐项清单，不关闭Issue #27，不开始灰盒或其他系统。
+
+
 任务：[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)；分支 `docs/gov-01-issue-27`；PR：[Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)。
 基线main：`115dcf75d1bf16b855145252b63e993cd2cb87bf`，2026-10-24。游戏／引擎／逻辑／Windows构建 NOT_RUN（本次纯管理整改）。
 

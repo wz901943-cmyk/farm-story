@@ -30,9 +30,9 @@
 
 ## 4. PR、人工验收与合并门禁
 
-- PR使用[PR模板](.github/PULL_REQUEST_TEMPLATE.md)，关联已有Issue并复用其范围，说明实际变化、真实检查、风险与未解决项。GOV-01只交一个Draft PR，提交后停止，不合并；其他任务按各自停止点。
+- PR使用[PR模板](.github/PULL_REQUEST_TEMPLATE.md)，关联已有Issue并复用其范围，说明实际变化、真实检查、风险与未解决项。各任务按明确的交付停止点执行；另获指定PR的单独合并授权时，只完成该PR收尾，合并后停止。
 - `approved`／`principle_approved`／`proposed`／`pending`／`conditional_pass`／`superseded` 的范围见[登记口径](docs/registers/DECISION_REGISTER.md#gov-decisions)。设计采纳、已实现、技术检查、整体体验、逐项验收、PR合并分别记；未获证据的reviewer／reviewed_at／approval_evidence=null。
 - Codex不得自行代签人工验收或单独合并授权；已有整体认可在原范围继续有效，不补签精确包／设备／时长或逐项清单。合并不自动开启下一任务。
-- 本任务PR用 `Refs #27` 保留人工门禁，不自动关闭Issue。后续任务是否关闭Issue以对应完成条件和用户授权为准，不以“PR已提交”或仅技术PASS判任务已人工验收。
+- PR用 `Refs #<Issue编号>` 保留人工门禁，不自动关闭Issue。后续任务是否关闭Issue以对应完成条件和用户授权为准，不以“PR已提交”或仅技术PASS判任务已人工验收。
 - 每个PR须有其单独有效合并授权；若获授权，合并前后重新核main、base、最终HEAD、差异范围、review／threads／checks及保护条件，锁定expected_head_sha，采用普通Merge Commit，记录父提交／树和真实状态，仅合并指定PR后停止。未授权保持待审。
 - 用户说“停止”立即停止。任何下阶段（灰盒／素材／料理等）必须有明确任务范围与对应实施授权；文档批准或合并不能代替。

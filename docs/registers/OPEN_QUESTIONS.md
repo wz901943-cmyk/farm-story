@@ -7,12 +7,12 @@
 审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
 
 - 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
-- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`，[Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)；只做管理整改，人工验收=pending、合并授权=pending。
-- 开放 PR：[#11](https://github.com/wz901943-cmyk/farm-story/pull/11) open/unmerged（旧设计提案，不处理），以及本任务 PR（状态见上方链接）。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
-- 当前阻塞：GOV-01 待用户审阅，不阻塞本次文档交付；后续灰盒需先明确独立任务与实施授权。Actions 工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情 UNVERIFIED，不能称 CI 通过或已核全保护设置。
+- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`；用户已明确“我审阅过了，可以合并”，管理文档整体审阅=approved_by_user，本次单独授权审核无阻塞后仅普通合并[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，合并后停止。实际合并状态以PR为准，不预写成功。
+- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged（旧设计提案，不处理）；本次GOV-01的[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)状态见链接，不能将它的初次Draft快照当实时状态。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
+- 当前阻塞：GOV-01管理文档整体审阅与本次独立合并授权已取得；后续灰盒仍需先明确独立任务与实施授权。Actions工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情UNVERIFIED，不能称CI通过或已核全保护设置。
 - 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
 
-当前状态统一入口：[项目当前进度](../../PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次模板／规范改动仍待本PR审阅。
+当前状态统一入口：[项目当前进度](../../PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次管理文档已获整体审阅认可（reviewer=本聊天用户，reviewed_at=2026-10-24，仅日期精度），不补签游戏体验或下阶段实施；原Draft／pending记录按其日期理解。
 
 本表保留原DQ编号，拆分“方向已定”与“仍待”，不把整项一并关闭。[有效决策](DECISION_REGISTER.md#gov-decisions)提供批准证据；本次不新增游戏规则或冻结参数。
 
@@ -32,7 +32,7 @@
 | DQ-13 | 买入／卖出统一货郎，独立收购箱已取消；饲料／食材来源、采纳价格表不再待方向选择 | pending：推车或挑担造型、站位／到离／补货、成交数量与确认、输入隔离、失败／重入／保存不重复结算；不重开收购箱决定 |
 | Q-02 / Q-15 / Q-16 | Windows首发；不设固定发售年／周更配额 | pending：最低设备／帧率／正式兼容验证、音频来源许可、英文名／定价／Steam功能；按对应独立任务处理 |
 | Q-03 / Q-17 | 审计Actions工作流0；main `protected=false`，保护详情／ruleset／有效规则403 | UNVERIFIED：不可读规则详情；pending：仓库强制门禁／CI方案独立授权。本次不配置、不把文档约定当平台强制执行 |
-| GOV-01 | Issue #27已建立，管理整改获授权 | pending：本PR用户审阅与单独合并授权；reviewer／reviewed_at／approval_evidence=null，不自行关闭Issue |
+| GOV-01 | Issue #27已建立；本聊天用户2026-10-24明确“我审阅过了，可以合并”，管理文档整体approved_by_user，本次单独合并授权已取得 | 仅审核无阻塞后普通合并PR #28并停止，状态见PR；不补签游戏或逐项体验，不另行关闭Issue，不开始灰盒 |
 
 旧Q-09～13／Q-18中属于旧大游戏的深度农业、婚姻、战斗、多地图等为 superseded，不列当前Demo待开发清单；Q-01引擎已定，Q-04／05／06／07／08／14分别按当前操作、存档与美术来源判断，旧原型数值不覆盖后续批准。本表无证据的技术／人工结果保持pending或UNVERIFIED，不以旧日志猜测。
 
