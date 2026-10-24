@@ -1,6 +1,6 @@
 # GOV-01｜审计与验证记录
 
-任务：[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)；分支 `docs/gov-01-issue-27`；PR：本任务Draft PR待创建（提交后补入编号）。
+任务：[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)；分支 `docs/gov-01-issue-27`；PR：[Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)。
 基线main：`115dcf75d1bf16b855145252b63e993cd2cb87bf`，2026-10-24。游戏／引擎／逻辑／Windows构建 NOT_RUN（本次纯管理整改）。
 
 ## 审计发现与处理
@@ -29,7 +29,7 @@
 
 ### GitHub真实状态
 
-API读取main ref、branch、全量分页Issues及开放PR、workflows、main checks／runs、保护／ruleset／有效规则；特别单独读取PR #11／#16／#26信息。开工时普通Issues=0、开放PR仅#11；Issue #27创建于2026-10-24T05:46:22Z，先于本次仓库编辑。远端状态为时间点快照，查询时间和SHA见JSON，不作为持续监控。
+API读取main ref、branch、全量分页Issues及开放PR、workflows、main checks／runs、保护／ruleset／有效规则；特别单独读取PR #11／#16／#26信息。开工时普通Issues=0、开放PR仅#11；Issue #27创建于2026-10-24T05:46:22Z，先于本次仓库编辑。交付复核时开放PR为#11与本次Draft #28，普通Issue仅#27且open。远端状态为时间点快照，查询时间和SHA见JSON，不作为持续监控。
 
 | 对象 | 真实状态 | 关键SHA |
 |---|---|---|
@@ -53,10 +53,10 @@ GDD两正文、全部ADR／游戏代码／资源／配置／玩家档／V4图像
 |---|---|---|
 | 文档／模板格式 | `python D:/farm/work/gov01_check_20261024.py final` | PASS；新增正文标题空行、表列数、代码围栏、details、空白及Issue YAML键／七项字段、PR门禁字段；历史原文保持，不用格式化重写它 |
 | 相对链接／锚点 | 同一脚本遍历全部358项中的Markdown，含历史归档 | PASS；942项有效相对路径、23项Markdown锚点；外部URL不冒称逐页内容校验，关键GitHub状态另用API核实 |
-| 五入口状态一致性 | 同脚本＋逐项人工式技术阅读（Codex，不是用户批准） | PASS；五当前块的main、阶段、Issue／分支／PR、开放／合并、阻塞／下一项及pending门禁，与远端证据／计划交叉核对；设计数值与实际六槽分开 |
+| 五入口状态一致性 | 同脚本＋Codex逐项技术审阅（不代替用户批准） | PASS；五当前块的main、阶段、Issue／分支／PR、开放／合并、阻塞／下一项及pending门禁，与远端证据／计划交叉核对；设计数值与实际六槽分开 |
 | Git范围／历史 | 同脚本，`git diff --check 115dcf75d1bf16b855145252b63e993cd2cb87bf`、完整diff审阅 | PASS；13项范围、345项范围外Git对象与工作树差异检查、AGENTS原字节归档、旧PR模板仅去行尾空格及5份完整历史正文验证 |
 | 活动工程／用户档／设计源／旧包 | 本次编辑前后执行保护快照，逐文件SHA-256及集合比较 | PASS；935项文件、19个旧交付目录，原分支／HEAD／status／main引用保持 |
-| GitHub交付 | 推送后只读比对PR base／head／Draft／文件列表及每项远端blob，复读main与其他PR | 待发布后复核（NOT_RUN）；结果由发布收据绑定，不预写合并／人工通过 |
+| GitHub交付 | 推送后只读比对PR base／head／Draft／文件列表及每项远端blob，复读main与其他PR | PASS（已核首个发布提交；最终HEAD另绑定收据）；结果由发布收据绑定，不预写合并／人工通过 |
 | 游戏／引擎／逻辑测试／Windows Debug和Release构建启动 | NOT_RUN | 纯管理整改，不适用；未运行游戏、不创建玩家档、不称旧测试本轮通过 |
 | 人工文档审阅／游戏体验 | NOT_RUN | GOV-01人工验收pending；reviewer=null、reviewed_at=null、approval_evidence=null；合并授权pending |
 
@@ -71,7 +71,7 @@ GDD两正文、全部ADR／游戏代码／资源／配置／玩家档／V4图像
 | 五份状态一致、设计／待定／历史分明 | 五份当前摘要与历史details、两个登记的状态分拆；当前入口固定为PROJECT_PROGRESS，不改批准设计 |
 | 精简AGENTS不丢规则／历史 | 新规范4段执行流程、旧333行原字节归档；D盘、范围保护、来源许可、真实测试、人工／合并与停止点保留 |
 | 轻量Issue与PR模板一致 | 七项任务模板＋PR引用Issue，仅补实际变化／证据；人工／合并pending分开，没有Projects或仓库设置变更 |
-| 独立分支、真实检查、同步与PR | Issue27 → docs/gov-01-issue-27 → 本任务Draft PR待创建（提交后补入编号） → 本核验／发布收据 → 人工验收pending → 单独合并授权pending |
+| 独立分支、真实检查、同步与PR | Issue27 → docs/gov-01-issue-27 → [Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28) → 本核验／发布收据 → 人工验收pending → 单独合并授权pending |
 | 严格限制与提交后停止 | 仅13项管理文件，main不变、活动原改动不动、其他PR不动；不运行游戏、不开始灰盒、不代签、不合并、不自行关闭Issue |
 
 ## 仍存在的缺口与下一项

@@ -7,7 +7,7 @@
 审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
 
 - 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
-- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`，本任务Draft PR待创建（提交后补入编号）；只做管理整改，人工验收=pending、合并授权=pending。
+- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`，[Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)；只做管理整改，人工验收=pending、合并授权=pending。
 - 开放 PR：[#11](https://github.com/wz901943-cmyk/farm-story/pull/11) open/unmerged（旧设计提案，不处理），以及本任务 PR（状态见上方链接）。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
 - 当前阻塞：GOV-01 待用户审阅，不阻塞本次文档交付；后续灰盒需先明确独立任务与实施授权。Actions 工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情 UNVERIFIED，不能称 CI 通过或已核全保护设置。
 - 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
@@ -28,7 +28,7 @@
 
 活动工程 `D:/farm/farm-story` 保持 `feat/demo-garden-placement-01`、HEAD `aac37ca136ea4dd9b88e667e31fdad0239888149` 及原未提交试放；不是main，也不宣称干净。现有试放不等于新灰盒任务获批。本次在 `D:/farm/review/GOV-01-ISSUE-27-20261024-01` 隔离工作树操作，不切换或覆盖活动工程。
 
-[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27) → `docs/gov-01-issue-27` → 本任务Draft PR待创建（提交后补入编号） → [核验与逐项交付证据](docs/verification/GOV-01_CHECKS.md) → 人工验收 pending → 单独合并授权 pending。Issue保持open，PR保持Draft；不自行合并或关闭Issue。
+[Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27) → `docs/gov-01-issue-27` → [Draft PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28) → [核验与逐项交付证据](docs/verification/GOV-01_CHECKS.md) → 人工验收 pending → 单独合并授权 pending。Issue保持open，PR保持Draft；不自行合并或关闭Issue。
 
 所有入口的旧正文保留在下方历史块。历史批准在原范围内继续有效；旧PR状态、旧“下一步”和被替代规则不用于推断当前授权。后续任务只维护此当前摘要及确有变化的登记，避免再向所有文档复制过程日志。
 

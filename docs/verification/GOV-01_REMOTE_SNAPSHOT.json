@@ -1,6 +1,6 @@
 {
   "purpose": "GOV-01 read-only audit; timestamped evidence, not live monitoring",
-  "checked_at_utc": "2026-10-24T05:44:28.912313+00:00",
+  "checked_at_utc": "2026-10-24T06:06:09.955213+00:00",
   "repository": "wz901943-cmyk/farm-story",
   "main": "115dcf75d1bf16b855145252b63e993cd2cb87bf",
   "branch_protected": false,
@@ -15,7 +15,13 @@
     "url": "https://github.com/wz901943-cmyk/farm-story/issues/27"
   },
   "task_branch": "docs/gov-01-issue-27",
-  "task_pr": "pending_creation",
+  "task_pr": {
+    "number": 28,
+    "url": "https://github.com/wz901943-cmyk/farm-story/pull/28",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
   "human_acceptance": {
     "status": "pending",
     "reviewer": null,
@@ -83,5 +89,20 @@
       "updated_at": "2026-10-24T05:05:20Z",
       "merged_at": "2026-10-24T05:05:20Z"
     }
-  }
+  },
+  "audit_started_at_utc": "2026-10-24T05:44:28.912313+00:00",
+  "current_open_prs": [
+    11,
+    28
+  ],
+  "current_ordinary_issues": [
+    {
+      "number": 27,
+      "state": "open"
+    }
+  ],
+  "own_reviews_count": 0,
+  "own_checks_count": 0,
+  "own_statuses_count": 0,
+  "own_workflow_runs_count": 0
 }
