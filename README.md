@@ -4,17 +4,17 @@
 
 先看[项目当前进度](PROJECT_PROGRESS.md#gov-current)、[GDD索引](docs/gdd/README.md)和[制作路线](docs/plans/DEMO_V0.1_ROADMAP.md#gov-roadmap)。执行任务前读[AGENTS](AGENTS.md)，设计状态查[决策登记](docs/registers/DECISION_REGISTER.md#gov-decisions)，待决项查[未决登记](docs/registers/OPEN_QUESTIONS.md#gov-questions)。
 
-审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
+本次文档审计基线：2026-10-24，main `e0f34c9b71af71b30aaca2a4706f21c566967738`（PR #28已合并）；后续变化须重新读取GitHub，本摘要不作为持续监控。
 
-- 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
-- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`；用户已明确“我审阅过了，可以合并”，管理文档整体审阅=approved_by_user，本次单独授权审核无阻塞后仅普通合并[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，合并后停止。实际合并状态以PR为准，不预写成功。
-- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged（旧设计提案，不处理）；本次GOV-01的[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)状态见链接，不能将它的初次Draft快照当实时状态。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
-- 当前阻塞：GOV-01管理文档整体审阅与本次独立合并授权已取得；后续灰盒仍需先明确独立任务与实施授权。Actions工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情UNVERIFIED，不能称CI通过或已核全保护设置。
+- 当前阶段：V4布局已认可、地图计划v1.6已合并；本次v1.7补24节气视觉对照与复用方法，文档待审。灰盒、恢复分区图、样板与正式素材尚未实施。
+- 当前任务：[MAP-TERMS-24 / Issue #29](https://github.com/wz901943-cmyk/farm-story/issues/29)，分支 `docs/map-terms-24-issue-29`，本次Draft PR待创建；用户已同意补表与复用方法，逐项新外观proposed，文档人工审阅=pending、合并授权=pending。
+- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged，不处理；本次待审PR见上方链接。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26)、[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)均closed/merged，不沿用其合并授权。
+- 当前阻塞：本次节气视觉文档待审；灰盒实施仍需独立任务与具体授权。Actions工作流0；main接口 `protected=false`，保护详情／rulesets／有效规则403，详情UNVERIFIED，不称CI通过。
 - 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
 
-当前状态统一入口：[项目当前进度](PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次管理文档已获整体审阅认可（reviewer=本聊天用户，reviewed_at=2026-10-24，仅日期精度），不补签游戏体验或下阶段实施；原Draft／pending记录按其日期理解。
+当前状态统一入口：[项目当前进度](PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；GOV-01已获整体认可并合并；本次只授权补充节气视觉规划，不补签逐项样板／游戏体验或下一阶段实施。
 
-本页与路线／登记仅保留入口摘要；详细当前状态以进度页为统一入口。本轮证据与限制见[GOV-01核验](docs/verification/GOV-01_CHECKS.md)。游戏设计目标与当前试玩功能须分开阅读；下方完整旧正文仅供追溯。
+本页与路线／登记仅保留入口摘要；详细当前状态以进度页为统一入口。本轮节气视觉补充及限制见[文档核验](docs/verification/MAP-TERMS-24_CHECKS.md)，具体候选见[第3步24节气表](docs/plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md#map-terms24)。游戏设计目标与当前试玩功能须分开阅读；下方完整旧正文仅供追溯。
 
 <details>
 <summary>GOV-01 之前的完整历史快照（旧“当前／下一步”不作为执行入口）</summary>
