@@ -1,5 +1,41 @@
 # 决策登记表｜Decision Register
 
+<a id="gov-decisions"></a>
+
+## 当前有效决策索引（GOV-01）
+
+审计基线：2026-10-24，main `115dcf75d1bf16b855145252b63e993cd2cb87bf`；后续变化须重新读取 GitHub，不能把本快照当实时监控。
+
+- 当前阶段：V4布局已认可、地图制作计划v1.6已合并；灰盒、恢复分区图、样板与正式素材尚未实施。
+- 当前任务：[GOV-01 / Issue #27](https://github.com/wz901943-cmyk/farm-story/issues/27)，分支 `docs/gov-01-issue-27`；用户已明确“我审阅过了，可以合并”，管理文档整体审阅=approved_by_user，本次单独授权审核无阻塞后仅普通合并[PR #28](https://github.com/wz901943-cmyk/farm-story/pull/28)，合并后停止。实际合并状态以PR为准，不预写成功。
+- 开放 PR：历史遗留[#11](https://github.com/wz901943-cmyk/farm-story/pull/11)仍open/unmerged（旧设计提案，不处理）；本次GOV-01的[#28](https://github.com/wz901943-cmyk/farm-story/pull/28)状态见链接，不能将它的初次Draft快照当实时状态。[#16](https://github.com/wz901943-cmyk/farm-story/pull/16)、[#26](https://github.com/wz901943-cmyk/farm-story/pull/26) 均 closed/merged。
+- 当前阻塞：GOV-01管理文档整体审阅与本次独立合并授权已取得；后续灰盒仍需先明确独立任务与实施授权。Actions工作流为0；main接口 `protected=false`，保护详情／rulesets／有效规则返回403，详情UNVERIFIED，不能称CI通过或已核全保护设置。
+- 下一项独立任务建议：明确地图第2步灰盒实走任务及新种植点与现有工具接口衔接方案；本次不实施、不自动授权。
+
+当前状态统一入口：[项目当前进度](../../PROJECT_PROGRESS.md#gov-current)。设计、实现、测试、人工认可及合并是不同状态；本次管理文档已获整体审阅认可（reviewer=本聊天用户，reviewed_at=2026-10-24，仅日期精度），不补签游戏体验或下阶段实施；原Draft／pending记录按其日期理解。
+
+### 状态口径
+
+`approved`／`approved_by_user` 仅表示有证据的相应批准范围；`principle_approved` 只及原则；`proposed` 是建议；`pending` 是待决或待验收；`superseded` 表示已被后续明确决定替代。`conditional_pass` 仍带原条件。实现、技术检查、人工体验、PR合并独立记录，merged不等于全设计完成。未知reviewer／reviewed_at／approval_evidence保留null；历史整体认可不重复索取，也不补签未覆盖事项。
+
+| 主题／依据 | 当前有效结论 | 未自动批准的范围 |
+|---|---|---|
+| [DEMO-BASELINE-01](../decisions/DEMO-BASELINE-01.md)＋[当前GDD](../gdd/DEMO_V0.1.md) | approved；Demo替代旧大游戏方向，按后续确认采用一图／四日＋一次补做／四作物／六菜 | 不恢复恋爱婚姻、战斗、Boss、多地图或八域旧方案；PR #11开放不代表设计有效 |
+| [PLAT-01](../decisions/PLAT-01.md)、[T0-01](../decisions/ADR-T0-01.md) | Windows首发；Godot4.7.2标准版＋GDScript＋Compatibility已批准 | 不推断最低设备／帧率／插件／升级或手机移植已批准 |
+| T0-02～06，见[ADR目录](../decisions/) | 各原文中的架构、状态一致性、测试／人工门禁、来源许可原则在适用范围继续有效 | 旧P0无生长／无存档、旧固定网格不是当前Demo扩展授权；地图新点位适配仍需方案 |
+| [DEMO-DESIGN-REVIEW-01](../decisions/DEMO-DESIGN-REVIEW-01.md) | approved_by_user；36格背包／堆叠99／25%同种返种、配给／价格／产出表为可调Demo起点；完成后欣赏→睡觉保存→字幕、读档回彩院；料理退出保料／已上桌结算后再睡 | 实际仍六槽，不在本轮实施扩容或数值；Day5仍未齐仅 observation_open，不推断输赢／自动补齐／Day6 |
+| [DEMO-COLOR-03](../decisions/DEMO-COLOR-03.md)、[04](../decisions/DEMO-COLOR-04_LAYERED_INK.md)、[FARM-FEEDBACK](../decisions/DEMO-FARM-FEEDBACK-01.md) | approved范围：常显线稿＋色块显露；首次成功锄地恢复本种植位置，首次真实收获另记CY-G01；灶台／招待／莲子首次与六目标全图绽放分别记录；仅睡觉保存 | 旧分值、旧“收获才局部上色”、旧小聚额外门槛 superseded；猪圈局部恢复仍候选；全院／设施精确遮罩未冻结 |
+| 春饼本机方案准备（本机提交 `b8ecb65cf9aedbd04c02a446984d2a3e0a373fb6`，未进入main） | 用户已选春饼三步方向：压面皮→放韭菜／胡萝卜→卷装盘；面粉共用有限库存，当前是方案准备 | 具体布局／鼠标手势／异常界面／存档扩展仍 proposed，不当料理已实现或完整方案已批准；原计划留原本机分支，本次不夹带发布 |
+| [V4布局](../plans/maps/DEMO-MAP-ART-01-LAYOUT-V4/README.md)＋[制作计划v1.6](../plans/DEMO-MAP-ART-01_PRODUCTION_PLAN.md) | V4整体 approved_by_user、PR #25 merged；PR #26 merged，制作流程有效。货郎统一买卖，独立收购箱 superseded；新菜畦不受6×6／36格约束 | 21候选、1920×1280、台阶／瓦片规格／容量是后续灰盒与样板校准项；未开始灰盒或正式素材 |
+| [美术规范](../assets/ART_STYLE_GUIDE.md) | 已选简笔平涂、暖棕线条、固定17色；线稿／色块分开，浇水人物和水壶一体，锄头独立；原图与候选保留 | 不声称AI原PNG逐像素精确；本次不制作／替换任何资源 |
+| GOV-01 / Issue #27 | 管理整改交付后，本聊天用户2026-10-24明确“我审阅过了，可以合并”；管理文档整体approved_by_user，仅PR #28本次独立合并授权已取得 | 审核无阻塞后普通合并并停止；不改游戏、CI、保护、其他PR，不补签游戏体验，不自动关闭Issue或开始下一阶段 |
+
+本表只校准索引，不改写GDD或ADR原文；每条以链接中的批准原话、范围与后续明确替代为依据。待决部分统一见[未决登记](OPEN_QUESTIONS.md#gov-questions)。下方旧索引与全部过程原文保留；旧“待审”不撤销后来的有效批准。
+
+<details>
+<summary>GOV-01 之前的完整历史快照（旧“当前／下一步”不作为执行入口）</summary>
+
+
 2026-10-22添色实施收尾：用户“可以，你审阅好就可以开始了”授权受委托技术审阅后开发/验证/Windows试玩包/待审实现PR，见[审阅与范围](../verification/DEMO-COLOR-01_TECHNICAL_REVIEW.md)。本切片已实现分层田格、真实成功收获后3秒墨洇、独立连续动画、schema 2/独立D盘档、Day 2睡觉保存到Day 3早晨终点并读档保色；真实执行与失败轮次见[实现核验](../verification/DEMO-COLOR-01_IMPLEMENTATION_CHECKS.md)。新模型88项、场景21项、旧14组682项、进程边界4项、双包资源各14项、原生EXE四次32项及GPU观察器5项通过；用户试玩pending/null，实现PR不合并。新包D:/farm/artifacts/DEMO-COLOR-01-IMPL-20261022-01/delivery，旧包/旧档/旧认可保留。分支feat/demo-color-01基于未合并文档PR #16头4d32008，暂以该文档分支为实现PR base；main3e8636a、PR #16/#11不合并。不做夏季经营或其他系统。下方旧未授权编码/待审/未实现/仅隔离含色保存是准备阶段快照，按对应范围历史理解；未覆盖的全院/料理/终局方案仍待实施。
 
 2026-10-22最新边界采纳：Day 3早晨作为新添色切片终点，见[DEMO-COLOR-05](../decisions/DEMO-COLOR-05_DAY3_SAVE_BOUNDARY.md)。用户选中“Day 2收获上色→晚上睡觉保存→Day 3醒来→退出重进颜色仍在；夏季经营后续接，旧两日版本保留”的建议，回复“可以，按照你这个来”。据此同步方案与原Draft PR #16；仅睡觉保存/3秒/成功收获触发保持，不开放Day 4或夏季经营。旧“新切片停Day 2/含色仅隔离验证/不加Day 3”被覆盖；实际游戏仍delivery-v4/两日六槽，本轮未编码/运行/构建/合并，technical_review=pending，技术人工字段null。
@@ -244,3 +280,5 @@ PR #9已按用户单独授权普通合并，main f7b7867b6cf38b5218da22db918c45f
 | DEMO-COLOR-01实施/新体验/本次PR合并 | pending | 本方案审阅reviewer/reviewed_at/approval_evidence均null；不开始编码或代签体验，不自动合并 |
 
 下文原表保留历史状态；两日整体认可、修复及PR #15合并事实以上表为准。
+
+</details>
